@@ -10,6 +10,9 @@
 [Design doc](design_doc.md) · [Оценка и результаты](docs/EVALUATION.md) ·
 [Данные](docs/DATASET.md) · [Workflow и API](docs/WORKFLOW.md) · [ADR](adr/)
 
+КТ4: [задачи и интерфейсы команды](docs/KT4_PLAN.md). Ветка содержит каркас;
+новые интеграции пока не подключены к запуску КТ3. Окружение: `uv sync --locked --extra kt4`.
+
 ## Установка и проверка
 
 Python 3.11+ со встроенным SQLite FTS5, macOS/Linux; Windows — через WSL.

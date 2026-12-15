@@ -265,15 +265,24 @@ class ReadbackTests(unittest.TestCase):
                 {'trace_id': row['trace_id'], 'id': 'child', 'parent_observation_id': 'root',
                  'name': 'llm', 'type': 'GENERATION', 'output': 'test'}]
             calls = []
+            camel = [False]
             def pages(**kwargs):
                 calls.append(kwargs)
                 index = 1 if kwargs.get('cursor') else 0
-                return SimpleNamespace(data=[Observation(observations[index])],
+                item = dict(observations[index])
+                if camel[0]:
+                    item['traceId'] = item.pop('trace_id')
+                    item['parentObservationId'] = item.pop('parent_observation_id')
+                return SimpleNamespace(data=[Observation(item)],
                                        meta=SimpleNamespace(cursor='next' if index == 0 else None))
             client = SimpleNamespace(api=SimpleNamespace(observations=SimpleNamespace(get_many=pages)))
             records = readback(client, root / 'sessions', root / 'readback')
             self.assertEqual(records, [row])
             self.assertEqual(len(calls), 2)
+            camel[0] = True
+            self.assertEqual(readback(client, root / 'sessions', root / 'readback-camel'), [row])
+            observations[0].update(parent_observation_id='sdk-virtual-parent', is_root_observation=True)
+            self.assertEqual(readback(client, root / 'sessions', root / 'readback-logical-root'), [row])
             observations[0]['output'] = json.dumps({'telemetry': {**row, 'mode': 'fixture'}, 'result': result})
             with self.assertRaisesRegex(ValueError, 'differs'):
                 readback(client, root / 'sessions', root / 'bad')

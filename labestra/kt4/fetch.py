@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from dataset_tools.validation import check, read_json
@@ -19,7 +20,12 @@ def fetch_trace(client, trace_id):
     while True:
         page = client.api.observations.get_many(trace_id=trace_id, fields=FIELDS,
                                                  limit=1000, cursor=cursor)
-        rows.extend(item.model_dump(mode='json', by_alias=False) for item in page.data)
+        for item in page.data:
+            raw = item.model_dump(mode='json', by_alias=False)
+            # Some SDK releases serialize aliases even with by_alias=False.
+            # Normalize only envelope keys; preserve user input/output/metadata.
+            rows.append({re.sub(r'(?<!^)(?=[A-Z])', '_', key).lower(): value
+                         for key, value in raw.items()})
         cursor = page.meta.cursor
         if not cursor:
             break
@@ -28,7 +34,8 @@ def fetch_trace(client, trace_id):
     check(rows and all(o['trace_id'] == trace_id for o in rows), 'Trace not ingested yet or wrong trace')
     ids = {o['id'] for o in rows}
     check(len(ids) == len(rows), 'Duplicate observations')
-    check(all(o['parent_observation_id'] is None or o['parent_observation_id'] in ids for o in rows),
+    check(all(o['parent_observation_id'] is None or o['parent_observation_id'] in ids
+              or o.get('is_root_observation') is True for o in rows),
           'Incomplete trace hierarchy')
     return rows
 
@@ -43,7 +50,8 @@ def readback(client, sessions, output):
         manifest = read_json(path.with_name('manifest.json'))
         check(manifest['artifact_sha256']['telemetry.json'] == digest(path), 'Telemetry artifact changed')
         observations = fetch_trace(client, row['trace_id'])
-        roots = [o for o in observations if o['name'] == 'request' and o['parent_observation_id'] is None]
+        roots = [o for o in observations if o['name'] == 'request' and
+                 (o['parent_observation_id'] is None or o.get('is_root_observation') is True)]
         check(len(roots) == 1, 'Expected one request root')
         body = roots[0]['output']
         if isinstance(body, str):

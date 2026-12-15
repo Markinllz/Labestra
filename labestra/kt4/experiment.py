@@ -56,8 +56,15 @@ def validate_frozen(root, config, *, private=None, require_current_code=True):
         check(isinstance(spec['name'], str) and spec['name'].strip() and
               type(spec['version']) is int and spec['version'] > 0 and
               spec['sha256'] == digest(root / 'prompts' / (name + '.txt')), 'Invalid prompt version/hash')
-    path, live = model_config(root, config)
-    check(config['model_config_sha256'] == digest(path), 'Model config changed')
+    if require_current_code:
+        path, live = model_config(root, config)
+        check(config['model_config_sha256'] == digest(path), 'Model config changed')
+    else:
+        body = config.get('model_config_content')
+        check(isinstance(body, str) and hashlib.sha256(body.encode('utf-8')).hexdigest() ==
+              config['model_config_sha256'], 'Missing or changed archived model config')
+        live = json.loads(body)
+        check_public_config(live)
     check(live['mode'] == 'live' and live['model']['model_id'] and live['model']['base_url'], 'Set live model')
     check(live['workflow']['token_bound_verified'] is True, 'Verify token reservation policy on dev')
     check(live['pricing']['currency'] == live['limits']['currency'] and
@@ -94,6 +101,7 @@ def freeze(root, draft, output, private=None):
     config.update(status='frozen', frozen_at_utc=datetime.now(timezone.utc).isoformat(),
                   code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
                   file_sha256=code_hashes(root), model_config_sha256=digest(path),
+                  model_config_content=path.read_bytes().decode('utf-8'),
                   public_manifest_sha256=info['public_manifest_sha256'],
                   reviewed_gold_sha256={s: digest(root / f'eval/review/gold.{s}.jsonl') for s in ('dev', 'visible')})
     if private:

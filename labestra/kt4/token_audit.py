@@ -20,10 +20,12 @@ def token_estimator(model_id):
     return count, encoding.name
 
 
-def audit(sessions, model_id, counter, tokenizer_name):
+def audit(sessions, model_id, counter, tokenizer_name, *, preflight=False):
     rows = []
     for path in sorted(sessions.rglob('recording.json')):
         config = read_json(path.with_name('config.json'))
+        source_mode = read_json(path.with_name('manifest.json'))['mode']
+        check(source_mode == ('fixture' if preflight else 'live'), 'Use fixture only for explicit preflight')
         calls = read_json(path)['calls']
         fragments = []
         for call in calls:
@@ -32,9 +34,9 @@ def audit(sessions, model_id, counter, tokenizer_name):
             if call['kind'] != 'model':
                 continue
             request = call['request']
-            check(request['model_id'] == model_id, 'Mixed model/tokenizer audit')
+            check(preflight or request['model_id'] == model_id, 'Mixed model/tokenizer audit')
             messages = request['messages']
-            reply = call['response'] or (call['error'] or {}).get('completion') or {}
+            reply = {} if preflight else (call['response'] or (call['error'] or {}).get('completion') or {})
             row = {'run': path.parent.name, 'sequence': call['sequence'], 'prompt': call['name'],
                    'byte_reservation': request.get('input_token_bound', input_bound(messages)), 'tokenizer_estimate': counter(messages),
                    'actual_input_tokens': reply.get('input_tokens'), 'model_version': reply.get('model_version')}
@@ -61,6 +63,8 @@ def audit(sessions, model_id, counter, tokenizer_name):
             rows.append(row)
     check(rows, 'No recorded model calls')
     return {'model_id': model_id, 'tokenizer': tokenizer_name, 'records': rows,
+            'mode': 'preflight' if preflight else 'live-audit',
+            'reservation_covers_tokenizer_sample': all(r['byte_reservation'] >= r['tokenizer_estimate'] for r in rows),
             'policy': 'Tokenizer count includes estimated framing; provider usage is measured separately. '
                       'Experiment reservations remain the conservative byte policy.'}
 
@@ -70,11 +74,12 @@ def main():
     parser.add_argument('--sessions', type=Path, required=True)
     parser.add_argument('--model-id', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--preflight', action='store_true', help='Count fixture request text with the selected model tokenizer; no measured usage')
     args = parser.parse_args()
     try:
         check(not args.output.exists(), 'Choose a new output file')
         counter, name = token_estimator(args.model_id)
-        result = audit(args.sessions, args.model_id, counter, name)
+        result = audit(args.sessions, args.model_id, counter, name, preflight=args.preflight)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open('x', encoding='utf-8') as stream:
             stream.write(encoded(result))

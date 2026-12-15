@@ -39,6 +39,7 @@ def frozen_config(directory):
     value.update(status='frozen', frozen_at_utc='2026-12-15T12:00:00Z',
         code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         file_sha256=code_hashes(ROOT), model_config=str(model), model_config_sha256=digest(model),
+        model_config_content=model.read_bytes().decode('utf-8'),
         public_manifest_sha256=digest(ROOT / 'data/manifest.json'),
         reviewed_gold_sha256={s: digest(ROOT / f'eval/review/gold.{s}.jsonl') for s in ('dev', 'visible')})
     value['evaluation'].update(rubric_sha256=digest(ROOT / 'labestra/kt4/rubric.txt'), j1_selection_policy='top3')
@@ -216,6 +217,17 @@ class FreezeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_frozen(ROOT, config)
 
+    def test_offline_analysis_uses_archived_config_without_local_credentials_file(self):
+        with tempfile.TemporaryDirectory() as name:
+            config = frozen_config(Path(name))
+            Path(config['model_config']).unlink()
+            validate_frozen(ROOT, config, require_current_code=False)
+            with self.assertRaises((ValueError, OSError)):
+                validate_frozen(ROOT, config)
+            config['model_config_content'] += ' '
+            with self.assertRaisesRegex(ValueError, 'archived'):
+                validate_frozen(ROOT, config, require_current_code=False)
+
     def test_changed_prompt_or_code_is_rejected(self):
         with tempfile.TemporaryDirectory() as name:
             config = frozen_config(Path(name))
@@ -282,3 +294,23 @@ class ReadbackTests(unittest.TestCase):
         specs['answer']['sha256'] = '0' * 64
         with self.assertRaisesRegex(ValueError, 'differs'):
             load(client, ROOT, specs)
+
+
+class TokenPreflightTests(unittest.TestCase):
+    def test_fixture_usage_is_never_presented_as_provider_measurement(self):
+        from labestra.kt4.token_audit import audit
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / 'manifest.json').write_text('{"mode":"fixture"}')
+            (root / 'config.json').write_text('{"workflow":{"max_input_tokens_per_call":1000}}')
+            recorder = Recording()
+            recorder.add('model', 'plan', {'model_id': 'fixture/scripted-v1',
+                'messages': [{'role': 'user', 'text': 'test'}], 'response_format': 'json_object'},
+                {'input_tokens': 999, 'model_version': 'fixture'})
+            (root / 'recording.json').write_text(json.dumps(recorder.payload()))
+            report = audit(root, 'openai/gpt-4.1-mini', lambda m: 5, 'test-counter', preflight=True)
+            self.assertEqual(report['mode'], 'preflight')
+            self.assertIsNone(report['records'][0]['actual_input_tokens'])
+            self.assertIsNone(report['records'][0]['model_version'])
+            with self.assertRaises(ValueError):
+                audit(root, 'openai/gpt-4.1-mini', lambda m: 5, 'test-counter')

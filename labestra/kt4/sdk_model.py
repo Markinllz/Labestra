@@ -62,6 +62,7 @@ class SDKModel:
             raise ValueError('API base URL must be HTTPS without credentials/query/fragment')
         self.model_id = model_id
         self.base_url = base_url.rstrip('/')
+        self.response_schema = None
 
     async def complete(self, messages: list[dict[str, str]], *, max_tokens: int,
                        temperature: float, timeout: float) -> ModelReply:
@@ -97,6 +98,7 @@ class SDKModel:
                               fingerprint or reported_model or 'unreported',
                               ttft, request_id, finish_reason)
 
+        started = time.monotonic()
         try:
             # One client per call gives the invocation ownership of all sockets.
             # No redirects or hidden SDK retries; the Runtime owns retry policy.
@@ -104,14 +106,15 @@ class SDKModel:
                 api_key=key, base_url=self.base_url, max_retries=0,
                 http_client=DefaultAsyncHttpxClient(follow_redirects=False),
             ) as client:
-                started = time.monotonic()
                 async with asyncio.timeout(timeout):
                     async with client.chat.completions.with_streaming_response.create(
                         model=self.model_id,
                         messages=[{'role': m['role'], 'content': m['text']} for m in messages],
                         max_tokens=max_tokens, temperature=temperature, timeout=timeout,
                         stream=True, stream_options={'include_usage': True},
-                        response_format={'type': 'json_object'},
+                        response_format=({'type': 'json_schema', 'json_schema': {
+                            'name': 'labestra_response', 'strict': True, 'schema': self.response_schema}}
+                            if self.response_schema is not None else {'type': 'json_object'}),
                     ) as response:
                         request_id = response.headers.get('x-request-id') or None
                         # SDK decodes SSE/JSON. Parse dictionaries to avoid its

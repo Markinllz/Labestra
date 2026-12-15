@@ -173,11 +173,28 @@ class ArchiveTests(unittest.TestCase):
             sessions(self.base, live, self.refs)
         manifest = {k: result[k] for k in ('run_id', 'mode', 'variant')}
         manifest.update(session_id='s1', participant='owner', data_manifest_sha256=self.refs['manifest'],
-                        scientific_evaluation=True, usage_kind='measured')
+                        scientific_evaluation=True, usage_kind='measured',
+                        trace_id=row['trace_id'], repeat_index=row['repeat_index'], split=row['split'])
+        row.update(e2e_seconds=result['duration_seconds'],
+                   **{k: result['usage'][k] for k in ('input_tokens', 'output_tokens', 'cost', 'currency', 'steps')})
+        live[0].update(row)
         for part, obj in [('manifest', manifest), ('result', result), ('input', asdict(sample['case']))]:
             (self.base / f'{part}.json').write_text(json.dumps(obj))
+        for name, value in {'config.json': {}, 'telemetry.json': row, 'recording.json': {},
+                            'initial_corpora.json': [], 'corpora.json': []}.items():
+            (self.base / name).write_text(json.dumps(value))
+        for name in ('events.jsonl', 'observations.jsonl'):
+            (self.base / name).write_text('')
+        manifest['artifact_sha256'] = {p.name: digest(p) for p in self.base.iterdir()
+            if p.name in {'input.json', 'result.json', 'config.json', 'telemetry.json', 'recording.json',
+                          'initial_corpora.json', 'corpora.json', 'events.jsonl', 'observations.jsonl'}}
+        (self.base / 'manifest.json').write_text(json.dumps(manifest))
         records = sessions(self.base, live, self.refs)
         self.assertEqual(quality(records, {})[sample['run_id']]['recall_at_20'], 1.)
+        with self.assertRaisesRegex(ValueError, 'resources'):
+            sessions(self.base, [dict(row, cost=row['cost'] + 1)], self.refs)
+        with self.assertRaisesRegex(ValueError, 'resources'):
+            sessions(self.base, [dict(row, e2e_seconds=row['e2e_seconds'] + 1)], self.refs)
         with self.assertRaisesRegex(ValueError, 'mismatched'):
             sessions(self.base, [dict(row, status='failed')], self.refs)
         with self.assertRaises(ValueError):
@@ -244,10 +261,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertIsNone(summary['quality']['accepted']['value'])
 
     def test_frozen_rubric_and_experiment_isolation(self):
-        config = read_json(ROOT / 'configs/kt4.experiment.example.json')
+        from test_kt4_integration import frozen_config
+        config = frozen_config(self.base)
         path = self.base / 'experiment.json'
-        config.update(status='frozen', frozen_at_utc='2026-12-15T12:00:00Z',
-                      public_manifest_sha256=self.refs['manifest'])
+        config['evaluation']['rubric_sha256'] = None
         path.write_text(json.dumps(config))
         with self.assertRaisesRegex(ValueError, 'rubric'):
             references(experiment=path)

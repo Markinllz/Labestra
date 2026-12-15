@@ -25,6 +25,8 @@ def references(private=None, experiment=None):
     seed = settings['blind_packet_seed']
     check(type(seed) is int, 'expected integer blind_packet_seed')
     if experiment:
+        from .experiment import validate_frozen
+        validate_frozen(ROOT, config, private=private, require_current_code=False)
         text(config['experiment_id'], 'experiment_id')
         check(config['status'] == 'frozen' and config['frozen_at_utc'] and config['repeats'] == 3
               and settings['rubric_sha256'] == digest(RUBRIC) and settings['rubric_version'] == VERSION
@@ -49,6 +51,7 @@ def references(private=None, experiment=None):
     return {'experiment_id': config['experiment_id'] if experiment else None,
             'experiment_sha256': digest(experiment) if experiment else None,
             'cases': cases, 'gold': gold, 'corpora': corpora, 'seed': seed,
+            'experiment': config if experiment else None,
             'fragments': {f.fragment_id: f for f in load_fragments(ROOT / 'data/fragments.jsonl')},
             'manifest': info['public_manifest_sha256']}
 
@@ -56,7 +59,7 @@ def references(private=None, experiment=None):
 def _record(result, manifest, inputs, refs):
     case = refs['cases'][result['case_id']]
     check(all(inputs[k] == getattr(case, k) for k in ('case_id', 'split', 'phase', 'question',
-              'search_query', 'collection_id', 'corpus_revision_id')), 'input differs from frozen task')
+              'search_query', 'collection_id', 'corpus_revision_id', 'history', 'category', 'group_id')), 'input differs from frozen task')
     check(manifest['data_manifest_sha256'] == refs['manifest'] and manifest['scientific_evaluation'] is True
           and manifest['usage_kind'] == 'measured' and result['mode'] == 'live'
           and all(manifest[k] == result[k] for k in ('run_id', 'variant', 'mode')),
@@ -145,7 +148,29 @@ def sessions(directory, live, refs):
               ('case_id', 'variant', 'mode', 'status', 'stop_reason')), 'duplicate or mismatched run')
         manifest = read_json(path.with_name('manifest.json'))
         for key in ('trace_id', 'repeat_index', 'split'):
-            check(manifest.get(key, row[key]) == row[key], 'mismatched trace metadata')
+            check(manifest.get(key) == row[key], 'mismatched trace metadata')
+        resource = result['usage']
+        check(row['e2e_seconds'] == result['duration_seconds'] and
+              all(row[k] == resource[k] for k in ('input_tokens', 'output_tokens', 'cost', 'currency', 'steps')),
+              'telemetry resources differ from saved result')
+        check(row['usage_complete'] == (resource['input_tokens'] is not None and
+              resource['output_tokens'] is not None and resource['cost'] is not None),
+              'usage completeness mismatch')
+        required = {'input.json', 'result.json', 'config.json', 'telemetry.json', 'recording.json',
+                    'observations.jsonl', 'events.jsonl', 'initial_corpora.json', 'corpora.json'}
+        hashes = manifest.get('artifact_sha256', {})
+        check(required <= hashes.keys(), 'missing artifact hashes')
+        for name, fingerprint in hashes.items():
+            check(Path(name).name == name and digest(path.with_name(name)) == fingerprint, 'artifact hash mismatch')
+        check(read_json(path.with_name('telemetry.json')) == row, 'export differs from recorded telemetry')
+        experiment = refs.get('experiment')
+        if experiment:
+            check(manifest['code_revision'] == experiment['code_commit'] and
+                  manifest['file_sha256'] == experiment['file_sha256'] and
+                  manifest['config_sha256'] == experiment['model_config_sha256'] and
+                  manifest['experiment_sha256'] == refs['experiment_sha256'] and
+                  manifest['prompt_versions'] == experiment['observability']['prompt_versions'],
+                  'run differs from frozen experiment')
         events = path.with_name('events.jsonl')
         if events.exists():
             check(not any(e['name'] == 'input_revised' for e in read_jsonl(events)), 'revised input')

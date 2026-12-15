@@ -10,15 +10,15 @@
 [Design doc](design_doc.md) · [Оценка и результаты](docs/EVALUATION.md) ·
 [Данные](docs/DATASET.md) · [Workflow и API](docs/WORKFLOW.md) · [ADR](adr/)
 
-КТ4: [задачи и интерфейсы команды](docs/KT4_PLAN.md). Ветка содержит каркас;
-новые интеграции пока не подключены к запуску КТ3. Окружение: `uv sync --locked --extra kt4`.
+КТ4: [запуск, Langfuse и replay](docs/KT4_RUNBOOK.md) · [передача результатов](docs/KT4_HANDOFF.md).
 
 ## Установка и проверка
 
 Python 3.11+ со встроенным SQLite FTS5, macOS/Linux; Windows — через WSL.
-Внешние Python-зависимости не требуются.
+Зависимости КТ4 управляются через uv и зафиксированы в `uv.lock`.
 
 ```bash
+uv sync --locked --extra kt4
 ./run.sh check
 ./run.sh scenarios --output runs/local/scenarios.json
 .venv/bin/python -m labestra.submission
@@ -27,8 +27,24 @@ Python 3.11+ со встроенным SQLite FTS5, macOS/Linux; Windows — ч�
 `check` создаёт `.venv`, проверяет данные и запускает тесты. Остальные команды
 выполняют шесть многошаговых сценариев и пересчитывают сохранённые результаты.
 API-ключ и доступ к модели для этих проверок не нужны.
+Платформенная доставка трейсов и совместимость live-модели проверяются отдельно на dev.
 
-## Запуск
+## Запуск КТ4
+
+Общая команда для baseline и системы:
+
+```bash
+./run.sh kt4 run --variant system --fixture --participant smoke \
+  --split dev --case-id dev-01 --case-id dev-04 --session-id smoke
+```
+
+Для baseline заменить `--variant system` на `--variant baseline` и выбрать новый
+session ID. Fixture проверяет соединение частей без API; реальные измерения
+выполняются через тот же интерфейс с live-конфигом и Langfuse.
+[Полная инструкция](docs/KT4_RUNBOOK.md) включает промпты, freeze, holdout,
+readback сервера, токенизацию, оценивание и replay без сети.
+
+## Запуск КТ3
 
 Baseline на публичном наборе:
 
@@ -50,7 +66,7 @@ Baseline на публичном наборе:
 не сохраняются в Git. `.env` автоматически не загружается. Повторный session-id
 отклоняется; результаты сохраняются в `runs/local/<session-id>/`.
 
-## Результаты
+## Сохранённые результаты КТ3
 
 Оба варианта измерены на одинаковых 24 visible-заданиях с одним config.
 

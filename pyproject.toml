@@ -10,4 +10,6 @@ kt4 = [
     "pydantic",
     "langfuse",
     "ir-measures",
+    "tiktoken",
+    "tenacity",
 ]

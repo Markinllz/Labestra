@@ -31,10 +31,13 @@ def configure(args):
 
 def package(session, output):
     """Only runner artifacts; no environment, source snapshots, gold or other files."""
-    allowed = {'input.json', 'config.json', 'result.json', 'manifest.json', 'corpora.json', 'events.jsonl'}
+    allowed = {'input.json', 'config.json', 'result.json', 'manifest.json', 'corpora.json', 'events.jsonl',
+               'recording.json', 'initial_corpora.json', 'telemetry.json', 'observations.jsonl'}
     if not (session / 'summary.json').is_file():
         raise ValueError('Укажите папку сессии с summary.json')
     files = [session / 'summary.json']
+    if (session / 'live-export.jsonl').is_file():
+        files.append(session / 'live-export.jsonl')
     for child in sorted(session.iterdir()):
         if child.is_dir() and not child.is_symlink():
             files.extend(p for p in child.iterdir() if p.name in allowed and p.is_file() and not p.is_symlink())

@@ -100,6 +100,17 @@ class SDKModelTests(unittest.IsolatedAsyncioTestCase):
             return await self.model.complete(self.messages, max_tokens=50,
                                              temperature=0, timeout=timeout)
 
+    async def test_explicit_native_schema_is_sent_without_fallback(self):
+        from labestra.kt4.response_schema import PlanResponse
+        self.model.response_schema = PlanResponse.model_json_schema()
+        await self.invoke([chunk('{"action":"plan","text":"Ready"}', finish='stop'),
+                           chunk(choices=False, usage={'prompt_tokens': 10, 'completion_tokens': 5})])
+        body = json.loads(self.requests[0].content)
+        self.assertEqual(body['response_format']['type'], 'json_schema')
+        self.assertEqual(body['response_format']['json_schema']['schema'], self.model.response_schema)
+        self.assertTrue(body['response_format']['json_schema']['strict'])
+        self.assertEqual(len(self.requests), 1)
+
     async def test_sdk_request_stream_usage_and_metadata(self):
         chunks = [chunk(), chunk(''), chunk('{"action":"plan",'),
                   chunk('"text":"Готово"}'), chunk(finish='stop'),

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labestra · Проверка ответов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182a36;background:#f3f5f6;font:16px/1.55 system-ui}
+main{max-width:920px;margin:auto;padding:16px}article,aside,main>details{background:white;border:1px solid #d6dfe2;border-radius:12px;padding:20px;margin:12px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{background:#18374a;color:white;padding:14px 0}
+header nav{max-width:920px;padding:0 16px;margin:auto}strong{margin-right:auto}button,select,textarea{font:inherit;padding:7px 12px;border:1px solid #97aab3;border-radius:6px;background:white;color:#18374a}
+button,summary,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}#download{background:#13695c;color:white;border:0}
+label{display:block;margin:10px 0}textarea{width:100%;min-height:84px}h1{font-size:22px;line-height:1.35}h2{font-size:17px;color:#116558;margin:22px 0 8px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+pre{font:14px/1.55 system-ui;background:#f4f6f7;padding:12px}summary{color:#295c85}section{border-top:1px solid #d6dfe2;padding:10px 0}
+small{display:block;color:#546876}#message{color:#983f20}#counter{font-variant-numeric:tabular-nums}
+</style>
+<header><nav><strong>Labestra · Проверка J2</strong><span id="counter"></span><button id="download">Скачать оценки</button></nav></header>
+<main><aside id="note"></aside><details><summary>Правила оценки</summary><p><!--RUBRIC--></p></details>
+<nav><button id="prev">←</button><select aria-label="Карточка" id="pick"></select><button id="next">→</button></nav>
+<article id="card"></article><p role="alert" id="message"></p></main>
+<script type="application/json" id="payload"><!--DATA--></script>
+<script>
+const $=id=>document.getElementById(id)
+const {cards,packet_sha256,reviewer,preview}=JSON.parse($('payload').textContent)
+const key='review-'+packet_sha256+'-'+reviewer
+let index=0, state={}
+if(!preview)try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function add(parent,tag,content){
+  const node=document.createElement(tag)
+  if(content!==undefined)node.textContent=content
+  parent.append(node)
+  return node
+}
+$('note').textContent=preview?'Демонстрация на ответах КТ3. Оценки не сохраняются.':
+  'Проверяющий — '+reviewer+'. Черновик хранится в этом браузере. Стиль ответа может раскрыть его происхождение.'
+$('download').disabled=preview
+for(const c of cards)add($('pick'),'option',c.id)
+function save(){
+  const n=cards.filter(c=>state[c.id]?.done).length
+  $('counter').textContent='Готово '+n+' / '+cards.length
+  cards.forEach((c,i)=>$('pick').options[i].textContent=c.id+(state[c.id]?.done?' ✓':''))
+  if(!preview)try{localStorage.setItem(key,JSON.stringify(state))}catch{$('message').textContent='Браузер не сохраняет черновик. Оставьте форму открытой до выгрузки.'}
+}
+function show(i){
+  index=i
+  $('pick').selectedIndex=i
+  $('prev').disabled=!i
+  $('next').disabled=i===cards.length-1
+  $('message').textContent=''
+  const c=cards[i], panel=$('card'), s=state[c.id]??={labels:{},rationale:''}
+  panel.replaceChildren()
+  function changed(){s.done=false;save()}
+  add(panel,'small',c.id+'  /  Вопрос')
+  add(panel,'h1',c.question)
+  add(panel,'h2','Ответ')
+  add(panel,'p',c.answer||'Ответ отсутствует')
+  for(const line of c.limits)add(panel,'small',line)
+  const units=[]
+  function ask(node,id,title){
+    units.push(id)
+    const input=add(add(node,'label',title+'  '),'select')
+    for(const [v,t] of [['','Выберите'],['true','Да'],['false','Нет']])add(input,'option',t).value=v
+    input.value=String(s.labels[id]??'')
+    input.onchange=()=>{if(input.value)s.labels[id]=input.value==='true';else delete s.labels[id];changed()}
+  }
+  function sources(node,links,claim){
+    links.forEach((link,j)=>{
+      const d=add(node,'details')
+      add(d,'summary',link.source+' · '+link.location+' · '+link.relation)
+      add(d,'pre',link.text)
+      if(claim!==undefined)ask(node,'link.'+claim+'.'+j,'Фрагмент обосновывает указанную связь?')
+    })
+  }
+  add(panel,'h2','Утверждения и основания')
+  if(!c.claims.length)add(panel,'p','Утверждений с разметкой нет.')
+  c.claims.forEach((claim,j)=>{
+    const node=add(panel,'section')
+    add(node,'p',claim.text)
+    sources(node,claim.links,j)
+    ask(node,'claim.'+j,'Утверждение корректно в контексте вопроса?')
+  })
+  add(panel,'h2','Границы ответа')
+  for(const line of c.scope)add(panel,'p',line)
+  if(c.answerable){
+    add(panel,'h2','Обязательные выводы')
+    c.required.forEach((gold,j)=>{
+      const node=add(panel,'section')
+      add(node,'p',gold.text)
+      add(node,'small',Object.values(gold.conditions).join(' · '))
+      sources(node,gold.links)
+      ask(node,'gold.'+j,'Вывод отражён с существенными условиями?')
+    })
+    ask(panel,'accepted','Ответ можно принять без исправлений?')
+  }else add(panel,'p','Содержательный ответ не требуется. Проверьте выданные утверждения и поясните решение.')
+  const reason=add(add(panel,'label','Обоснование'),'textarea')
+  reason.value=s.rationale
+  reason.oninput=()=>{s.rationale=reason.value;changed()}
+  const button=add(panel,'button','Подтвердить и продолжить')
+  button.onclick=()=>{
+    if(!s.rationale.trim()||units.some(k=>typeof s.labels[k]!=='boolean'))return $('message').textContent='Заполните все оценки и обоснование.'
+    if(!c.claims.length&&Object.values(s.labels).some(Boolean))return $('message').textContent='Нет утверждений для покрытия выводов.'
+    if(s.labels.accepted&&(units.some(k=>!s.labels[k])||c.claims.some(k=>!k.links.length)))return $('message').textContent='Проверьте условия принятия в правилах оценки.'
+    s.done=true;save()
+    const next=cards.findIndex(c=>!state[c.id]?.done)
+    if(next>=0){show(next);window.scrollTo(0,0)}else $('message').textContent='Все карточки проверены.'
+  }
+  save()
+}
+$('pick').onchange=()=>show($('pick').selectedIndex)
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('download').onclick=()=>{
+  if(preview)return
+  if(cards.some(c=>!state[c.id]?.done))return $('message').textContent='Подтвердите каждую карточку.'
+  const body=cards.map(c=>JSON.stringify({packet_sha256,card_id:c.id,reviewer_id:reviewer,
+    labels:state[c.id].labels,rationale:state[c.id].rationale})).join('\n')+'\n'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([body],{type:'application/x-ndjson'}))
+  a.download='ratings-'+reviewer+'.jsonl'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+show(0)
+</script></html>

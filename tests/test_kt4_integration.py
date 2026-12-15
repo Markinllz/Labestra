@@ -228,6 +228,22 @@ class FreezeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'archived'):
                 validate_frozen(ROOT, config, require_current_code=False)
 
+    def test_private_gate_reads_counts_from_sealed_gold(self):
+        with tempfile.TemporaryDirectory() as name:
+            directory = Path(name)
+            config = frozen_config(directory)
+            private = directory / 'private'
+            private.mkdir()
+            (private / 'manifest.json').write_text('{}')
+            config['private_manifest_sha256'] = digest(private / 'manifest.json')
+            stats = {'private': {'sealed_gold': {'holdout': {'cases': 12, 'reviewed': 12}},
+                                 'holdout_corpora': 6}}
+            with patch('labestra.kt4.experiment.audit', return_value=stats):
+                validate_frozen(ROOT, config, private=private)
+                stats['private']['sealed_gold']['holdout']['reviewed'] = 11
+                with self.assertRaisesRegex(ValueError, 'reviewed gold'):
+                    validate_frozen(ROOT, config, private=private)
+
     def test_changed_prompt_or_code_is_rejected(self):
         with tempfile.TemporaryDirectory() as name:
             config = frozen_config(Path(name))

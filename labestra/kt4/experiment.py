@@ -85,7 +85,7 @@ def validate_frozen(root, config, *, private=None, require_current_code=True):
         private = Path(private)
         check(config['private_manifest_sha256'] == digest(private / 'manifest.json'), 'Private manifest changed')
         info = audit(root, private)
-        check(info['private']['sealed_gold']['holdout']['reviewed'] == info['private']['holdout']['cases'],
+        check(info['private']['sealed_gold']['holdout']['reviewed'] == info['private']['sealed_gold']['holdout']['cases'],
               'Holdout needs reviewed gold')
     return live
 

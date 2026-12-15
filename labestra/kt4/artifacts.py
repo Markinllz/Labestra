@@ -39,7 +39,7 @@ def references(private=None, experiment=None):
     paths = [(ROOT / 'eval/visible/tasks.jsonl', ROOT / 'eval/review/gold.visible.jsonl',
               ROOT / 'data/corpora.jsonl')]
     if private:
-        check(info['private']['sealed_gold']['holdout']['reviewed'] == info['private']['holdout']['cases'],
+        check(info['private']['sealed_gold']['holdout']['reviewed'] == info['private']['sealed_gold']['holdout']['cases'],
               'holdout needs reviewed gold')
         paths.append((private / 'holdout/tasks.jsonl', private / 'gold/holdout.jsonl',
                       private / 'holdout/corpora.jsonl'))

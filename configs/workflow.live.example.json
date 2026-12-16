@@ -4,7 +4,8 @@
     "provider": "openai-compatible",
     "api_format": "chat_completions",
     "base_url": null,
-    "model_id": null
+    "model_id": null,
+    "structured_output": "json_object"
   },
   "collection_id": "labestra-retrieval-2026-11-v1",
   "limits": {
@@ -41,5 +42,8 @@
     "human_time_limit_seconds": 240,
     "policy": "fixed English query; no LLM; top 20 sources; top 10 fragments, max 3 per source"
   },
-  "session_max_cost": null
+  "session_max_cost": null,
+  "observability": {
+    "prompt_versions": {}
+  }
 }

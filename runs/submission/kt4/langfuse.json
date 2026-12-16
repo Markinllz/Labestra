@@ -1,0 +1,649 @@
+{
+  "$langfuseDashboard": true,
+  "version": 1,
+  "name": "Labestra · kt4-v1",
+  "description": "Live · все повторы. Полный расчёт SLI и знаменатели в dashboard.html.",
+  "filters": [],
+  "widgets": [
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 0,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · baseline · Запуски",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "count",
+            "agg": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-baseline-r1",
+              "kt4-v1-visible-baseline-r2",
+              "kt4-v1-visible-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 4,
+      "y": 0,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · baseline · E2E P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-baseline-r1",
+              "kt4-v1-visible-baseline-r2",
+              "kt4-v1-visible-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 8,
+      "y": 0,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · baseline · E2E P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-baseline-r1",
+              "kt4-v1-visible-baseline-r2",
+              "kt4-v1-visible-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 4,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · system · Запуски",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "count",
+            "agg": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-system-r1",
+              "kt4-v1-visible-system-r2",
+              "kt4-v1-visible-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 4,
+      "y": 4,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · system · E2E P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-system-r1",
+              "kt4-v1-visible-system-r2",
+              "kt4-v1-visible-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 8,
+      "y": 4,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · system · E2E P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-system-r1",
+              "kt4-v1-visible-system-r2",
+              "kt4-v1-visible-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 8,
+      "x_size": 6,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · system · TTFT P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "observations",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "timeToFirstToken",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-system-r1",
+              "kt4-v1-visible-system-r2",
+              "kt4-v1-visible-system-r3"
+            ]
+          },
+          {
+            "column": "type",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "GENERATION"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 6,
+      "y": 8,
+      "x_size": 6,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "visible · system · TTFT P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "observations",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "timeToFirstToken",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-visible-system-r1",
+              "kt4-v1-visible-system-r2",
+              "kt4-v1-visible-system-r3"
+            ]
+          },
+          {
+            "column": "type",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "GENERATION"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 12,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · baseline · Запуски",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "count",
+            "agg": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-baseline-r1",
+              "kt4-v1-holdout-baseline-r2",
+              "kt4-v1-holdout-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 4,
+      "y": 12,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · baseline · E2E P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-baseline-r1",
+              "kt4-v1-holdout-baseline-r2",
+              "kt4-v1-holdout-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 8,
+      "y": 12,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · baseline · E2E P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-baseline-r1",
+              "kt4-v1-holdout-baseline-r2",
+              "kt4-v1-holdout-baseline-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 16,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · system · Запуски",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "count",
+            "agg": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-system-r1",
+              "kt4-v1-holdout-system-r2",
+              "kt4-v1-holdout-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 4,
+      "y": 16,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · system · E2E P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-system-r1",
+              "kt4-v1-holdout-system-r2",
+              "kt4-v1-holdout-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 8,
+      "y": 16,
+      "x_size": 4,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · system · E2E P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "traces",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "latency",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-system-r1",
+              "kt4-v1-holdout-system-r2",
+              "kt4-v1-holdout-system-r3"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 20,
+      "x_size": 6,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · system · TTFT P50",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "observations",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "timeToFirstToken",
+            "agg": "p50"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-system-r1",
+              "kt4-v1-holdout-system-r2",
+              "kt4-v1-holdout-system-r3"
+            ]
+          },
+          {
+            "column": "type",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "GENERATION"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    },
+    {
+      "type": "widget",
+      "x": 6,
+      "y": 20,
+      "x_size": 6,
+      "y_size": 4,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "minVersion": 1,
+        "name": "holdout · system · TTFT P95",
+        "description": "Labestra KT4 · kt4-v1",
+        "view": "observations",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "timeToFirstToken",
+            "agg": "p95"
+          }
+        ],
+        "filters": [
+          {
+            "column": "sessionId",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "kt4-v1-holdout-system-r1",
+              "kt4-v1-holdout-system-r2",
+              "kt4-v1-holdout-system-r3"
+            ]
+          },
+          {
+            "column": "type",
+            "type": "stringOptions",
+            "operator": "any of",
+            "value": [
+              "GENERATION"
+            ]
+          }
+        ],
+        "chartType": "NUMBER",
+        "chartConfig": {
+          "type": "NUMBER"
+        }
+      }
+    }
+  ]
+}

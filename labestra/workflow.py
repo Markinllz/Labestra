@@ -1,6 +1,7 @@
 """Participant 3: bounded J1/J2 using the runner's single execution budget."""
 
 from dataclasses import dataclass, field, replace
+import asyncio
 import hashlib
 import json
 import math
@@ -93,7 +94,12 @@ def validate_draft(value: dict, fragments: list[Fragment]):
     return claims
 
 
-def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
+def run_system(case, tools, config, run_id, *, services=None):
+    """Compatibility entry point: one event loop per request, never per LLM step."""
+    return asyncio.run(run_system_async(case, tools, config, run_id, services=services))
+
+
+async def run_system_async(case: Case, tools: SearchTools, config: dict, run_id: str, *,
                services: WorkflowServices | None = None) -> RunResult:
     """Four original inputs plus explicit in-process services from the runner.
 
@@ -102,6 +108,7 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
     if services is None:
         raise ValueError('Runner must supply WorkflowServices; see docs/WORKFLOW.md')
     rt = services.runtime
+    estimate = getattr(rt, "input_bound", input_bound)
     if (rt.run_id != run_id or rt.limits != case.limits or
         getattr(tools, 'runtime', None) is not rt):
         raise ValueError('Use one run_id, resolved Limits and Runtime for search and LLM')
@@ -143,14 +150,15 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
         return [{'role': 'system', 'text': prompts[name]},
                 {'role': 'user', 'text': json.dumps(payload, ensure_ascii=False)}]
 
-    def generate(name, payload, validator):
+    async def generate(name, payload, validator):
         nonlocal repairs_left
         messages = messages_for(name, payload)
-        if input_bound(messages) > context_limit:
+        if estimate(messages) > context_limit:
             raise StopRun('failed', 'context_overflow')
         while True:
             interact('before_llm')
-            text = rt.llm(services.model, messages, max_tokens=output_limit,
+            rt.prompt_name = name
+            text = await rt.allm(services.model, messages, max_tokens=output_limit,
                           temperature=temperature, timeout=llm_timeout)
             interact('after_llm')
             try:
@@ -164,10 +172,14 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
                 rt.emit('format_repair', output={'reason': 'invalid_json_or_evidence'})
                 repair_payload = {**payload, 'repair': 'Regenerate JSON matching the schema and evidence IDs.'}
                 messages = messages_for(name, repair_payload)
-                if input_bound(messages) > context_limit:
+                if estimate(messages) > context_limit:
                     raise StopRun('failed', 'context_overflow')
 
     def valid_plan(value):
+        if getattr(rt, 'structured_validation', False):
+            from .kt4.response_schema import PlanResponse
+            PlanResponse.model_validate(value)
+            return
         if (set(value) != {'action', 'text'} or
             value['action'] not in ('plan', 'clarify', 'refuse') or not nonempty(value['text'])):
             raise ValueError('invalid_plan')
@@ -187,8 +199,9 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
             raise StopRun('failed', 'invalid_workflow_config')
         if rt.mode == 'live' and settings.get('token_bound_verified') is not True:
             raise StopRun('failed', 'token_bound_not_verified')
-        prompts = {name: (PROMPTS / (name + '.txt')).read_text(encoding='utf-8')
-                   for name in ('plan', 'answer')}
+        prompts = getattr(rt, 'prompt_texts', None) or {
+            name: (PROMPTS / (name + '.txt')).read_text(encoding='utf-8')
+            for name in ('plan', 'answer')}
         rt.emit('prompt_manifest', output={name: {'text': text, 'sha256':
             hashlib.sha256(text.encode('utf-8')).hexdigest()} for name, text in prompts.items()})
         for revision in range(21):
@@ -198,18 +211,18 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
                 if (not nonempty(case.question) or len(case.question) > 10000 or
                     not isinstance(case.search_query, str) or case.phase not in ('J1', 'J2')):
                     raise StopRun('failed', 'invalid_case')
-                if case.split == 'holdout':
+                if case.split == 'holdout' and not getattr(rt, 'allow_holdout', False):
                     raise StopRun('failed', 'holdout_disabled_for_kt3')
                 if not case.search_query.strip():
                     return finish('needs_clarification', 'search_query_required',
                                   'Уточните задачу и задайте английскую поисковую фразу.')
                 payload = {'question': case.question, 'search_query': case.search_query,
                            'history': case.history}
-                if input_bound(messages_for('plan', payload)) > context_limit:
+                if estimate(messages_for('plan', payload)) > context_limit:
                     payload['history'] = []
                     limitations.append('История исключена из контекста из-за лимита.')
                 if case.phase == 'J1':
-                    plan = generate('plan', payload, valid_plan)
+                    plan = await generate('plan', payload, valid_plan)
                     if plan['action'] == 'clarify':
                         return finish('needs_clarification', 'model_requested_clarification', plan['text'])
                     if plan['action'] == 'refuse':
@@ -271,7 +284,7 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
                              'location': fragment.location, 'snapshot_sha256': fragment.snapshot_sha256,
                              'text': fragment.text}
                     candidate = {**payload, 'fragments': payload['fragments'] + [entry]}
-                    if input_bound(messages_for('answer', candidate)) + 128 <= context_limit:
+                    if estimate(messages_for('answer', candidate)) + 128 <= context_limit:
                         payload = candidate
                         included.append(fragment)
                 if len(included) < len(exact):
@@ -283,8 +296,13 @@ def run_system(case: Case, tools: SearchTools, config: dict, run_id: str, *,
                     interact('before_publish')
                     return finish('completed', 'insufficient_evidence', 'Недостаточно доступного контекста.',
                                   evidence='insufficient_evidence')
-                value = generate('answer', payload, lambda v: validate_draft(v, included))
-                claims = validate_draft(value, included)
+                def answer_claims(value):
+                    if getattr(rt, 'structured_validation', False):
+                        from .kt4.response_schema import validate_answer
+                        return validate_answer(value, included).to_claims()
+                    return validate_draft(value, included)
+                value = await generate('answer', payload, answer_claims)
+                claims = answer_claims(value)
                 limitations.extend(value['limitations'])
                 interact('before_publish')
                 return finish('completed', 'draft_ready' if value['evidence_status'] == 'sufficient'

@@ -1,0 +1,28 @@
+{
+  "experiment_id": "kt4-v1",
+  "status": "draft",
+  "frozen_at_utc": null,
+  "code_commit": null,
+  "public_manifest_sha256": null,
+  "private_manifest_sha256": null,
+  "model_config": "configs/local.live.json",
+  "model_config_sha256": null,
+  "baseline_policy": "extractive-v1",
+  "repeats": 3,
+  "datasets": {
+    "dev": "eval/dev/tasks.jsonl",
+    "visible": "eval/visible/tasks.jsonl",
+    "holdout": null
+  },
+  "evaluation": {
+    "rubric_version": "kt4-v1",
+    "blind_packet_seed": 20261211,
+    "rubric_sha256": null,
+    "j1_selection_policy": null
+  },
+  "observability": {
+    "provider": "langfuse",
+    "prompt_versions": {},
+    "record_calls": true
+  }
+}

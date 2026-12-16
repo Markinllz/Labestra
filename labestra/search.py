@@ -137,6 +137,18 @@ class LocalSearch:
             self._db.close()
             _fail("io_error", "Не удалось создать индекс SQLite FTS5")
 
+    def close(self):
+        database = getattr(self, '_db', None)
+        if database is not None:
+            database.close()
+            self._db = None
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
+
     @contextmanager
     def _deadline(self):
         deadline = time.monotonic() + self._timeout

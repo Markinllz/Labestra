@@ -1,0 +1,25 @@
+{
+  "run_id": "kt4-v1-visible-system-r1-visible-19",
+  "case_id": "visible-19",
+  "variant": "system",
+  "mode": "live",
+  "status": "failed",
+  "answer": "",
+  "claims": [],
+  "limitations": [],
+  "evidence_status": "not_assessed",
+  "stop_reason": "invalid_model_output",
+  "usage": {
+    "input_tokens": 8382,
+    "output_tokens": 1316,
+    "llm_calls": 2,
+    "search_calls": 1,
+    "steps": 4,
+    "cost": 0.0054584,
+    "currency": "USD"
+  },
+  "duration_seconds": 18.914294750080444,
+  "human_active_seconds": null,
+  "retrieved_source_ids": [],
+  "corpus_revision_id": "visible-corpus-dc3b31a73c09"
+}

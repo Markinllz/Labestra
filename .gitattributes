@@ -4,3 +4,5 @@ data/snapshots/*.txt -text whitespace=-blank-at-eof
 data/*.json text eol=lf
 data/*.jsonl text eol=lf
 eval/**/tasks.jsonl text eol=lf
+runs/submission/kt4/** linguist-generated=true
+runs/submission/kt4/README.md linguist-generated=false

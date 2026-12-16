@@ -229,6 +229,11 @@ class Runtime:
             return reply.text
 
 
+    async def allm(self, model, messages, **settings):
+        """KT3 compatibility; KT4 overrides this with cancellable async I/O."""
+        return self.llm(model, messages, **settings)
+
+
 class TrackedSearch:
     def __init__(self, runtime, raw, timeout):
         self.runtime, self.raw, self.timeout = runtime, raw, timeout

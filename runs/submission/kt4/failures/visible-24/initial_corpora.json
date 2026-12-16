@@ -1,0 +1,76 @@
+[
+  {
+    "corpus_revision_id": "dev-corpus-cbf143f9d311",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2021.naacl-main.466"
+    ]
+  },
+  {
+    "corpus_revision_id": "dev-corpus-49afd6428c0a",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2021.acl-short.123"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-9a484e0b5b25",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2020.emnlp-main.550"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-f730929a7083",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2021.emnlp-main.496"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-f45d50bdd5ab",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2024.eacl-demo.16"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-ac4933dbbdde",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2024.naacl-long.20"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-cb073f4cb86a",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2020.emnlp-main.550",
+      "acl:2021.emnlp-main.496"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-49c4c3939152",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2024.eacl-demo.16",
+      "acl:2024.naacl-long.20"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-dc3b31a73c09",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2021.eacl-main.74",
+      "acl:2024.tacl-1.9"
+    ]
+  },
+  {
+    "corpus_revision_id": "visible-corpus-f6df0bff3f9c",
+    "collection_id": "labestra-retrieval-2026-11-v1",
+    "source_ids": [
+      "acl:2020.emnlp-main.550",
+      "acl:2021.eacl-main.74"
+    ]
+  }
+]

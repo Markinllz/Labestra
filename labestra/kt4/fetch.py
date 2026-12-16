@@ -1,11 +1,13 @@
 """Read back native Langfuse observations and verify a local live cohort."""
 
 import argparse
+from datetime import datetime, timedelta
+from types import SimpleNamespace
 import json
 import re
 from pathlib import Path
 
-from dataset_tools.validation import check, read_json
+from dataset_tools.validation import check, read_json, read_jsonl
 from labestra.runner import encoded, digest
 from .replay import clean
 from .runner import jsonl
@@ -40,10 +42,49 @@ def fetch_trace(client, trace_id):
     return rows
 
 
-def readback(client, sessions, output):
+def bulk_client(client, paths):
+    """Fetch a bounded cohort in a few cursor pages instead of one query per trace."""
+    bounds, wanted = [], set()
+    for path in paths:
+        row = read_json(path)
+        if row['mode'] != 'live':
+            continue
+        manifest = read_json(path.with_name('manifest.json'))
+        local = path.with_name('observations.jsonl')
+        check(manifest['artifact_sha256']['observations.jsonl'] == digest(local), 'Local observations changed')
+        wanted.add(row['trace_id'])
+        bounds.extend(datetime.fromisoformat(o['started_at_utc']) for o in read_jsonl(local))
+    check(bounds and all(t.tzinfo is not None for t in bounds), 'Actual observation timestamps required')
+    groups, cursor, seen = {}, None, set()
+    while True:
+        page = client.api.observations.get_many(fields=FIELDS, limit=1000, cursor=cursor,
+            from_start_time=min(bounds) - timedelta(seconds=1),
+            to_start_time=max(bounds) + timedelta(seconds=2))
+        for item in page.data:
+            raw = item.model_dump(mode='json', by_alias=False)
+            trace_id = raw.get('trace_id', raw.get('traceId'))
+            if trace_id in wanted:
+                groups.setdefault(trace_id, []).append(item)
+        cursor = page.meta.cursor
+        if not cursor:
+            break
+        check(cursor not in seen, 'Repeated Langfuse pagination cursor')
+        seen.add(cursor)
+
+    def get_many(*, trace_id, **kwargs):
+        return SimpleNamespace(data=groups.get(trace_id, []), meta=SimpleNamespace(cursor=None))
+
+    # The same per-trace hierarchy and exact output checks remain in readback.
+    return SimpleNamespace(api=SimpleNamespace(observations=SimpleNamespace(get_many=get_many)))
+
+
+def readback(client, sessions, output, *, bulk=False):
     check(not output.exists(), 'Choose a new export directory')
     records, native = [], []
-    for path in sorted(sessions.rglob('telemetry.json')):
+    paths = sorted(sessions.rglob('telemetry.json'))
+    if bulk:
+        client = bulk_client(client, paths)
+    for path in paths:
         row = read_json(path)
         if row['mode'] != 'live':
             continue
@@ -75,11 +116,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sessions', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--bulk', action='store_true', help='fetch the full time-bounded cohort with cursor pagination')
     args = parser.parse_args()
     client = None
     try:
         client = client_from_env()
-        rows = readback(client, args.sessions, args.output)
+        rows = readback(client, args.sessions, args.output, bulk=args.bulk)
         print(args.output, len(rows), 'live runs verified against Langfuse')
     except (OSError, ValueError, KeyError, TypeError):
         parser.exit(2, 'Readback failed. Check ingestion, project access and local cohort.\n')

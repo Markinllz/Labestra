@@ -1,0 +1,38 @@
+{
+  "model_id": "openai/gpt-4.1-mini",
+  "tokenizer": "o200k_base",
+  "records": [
+    {
+      "run": "dev-01",
+      "sequence": 2,
+      "prompt": "plan",
+      "byte_reservation": 3081,
+      "tokenizer_estimate": 240,
+      "actual_input_tokens": 295,
+      "model_version": "openai/gpt-4.1-mini",
+      "native_schema_reservation": 1346,
+      "tokenizer_note": "Text-only framing estimate; native schema is additionally reserved in bytes.",
+      "byte_overestimate": 2786,
+      "tokenizer_error": -55
+    },
+    {
+      "run": "dev-04",
+      "sequence": 6,
+      "prompt": "answer",
+      "byte_reservation": 10811,
+      "tokenizer_estimate": 2189,
+      "actual_input_tokens": 2408,
+      "model_version": "openai/gpt-4.1-mini",
+      "native_schema_reservation": 1346,
+      "tokenizer_note": "Text-only framing estimate; native schema is additionally reserved in bytes.",
+      "byte_overestimate": 8403,
+      "tokenizer_error": -219,
+      "available_fragments": 3,
+      "included_by_bytes": 3,
+      "fits_by_tokenizer_estimate": 3
+    }
+  ],
+  "mode": "live-audit",
+  "reservation_covers_tokenizer_sample": true,
+  "policy": "Tokenizer count includes estimated framing; provider usage is measured separately. Experiment reservations remain the conservative byte policy."
+}

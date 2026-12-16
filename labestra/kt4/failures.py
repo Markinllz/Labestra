@@ -32,6 +32,11 @@ def collect(report, sessions):
         relevant = [o for o in observations if o.get('level') == 'ERROR']
         if not relevant:
             relevant = [o for o in observations if o['type'] == 'generation']
+        if not relevant:
+            # Extractive baseline has no generations. Its actual decision and
+            # quotes are recorded by extractive_answer; keep that evidence.
+            relevant = [o for o in observations
+                        if o['name'] == 'extractive_answer' and o.get('output') is not None]
         check(relevant, 'Trace lacks evidence; improve instrumentation before claiming a cause')
         selected = relevant[-1]
         reason = case['reason']

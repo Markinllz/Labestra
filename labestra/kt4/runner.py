@@ -105,6 +105,9 @@ async def run_one(case, config, metadata, raw, corpora, *, model=None, client=No
         result = replace(result, mode=metadata.mode, duration_seconds=rt.duration,
                          human_active_seconds=rt.human_wait_seconds if getattr(callback, 'is_human', False) else None)
         row = export_row(metadata, result, rt, experiment_id)
+        if result.status in ('failed', 'budget_exceeded', 'cancelled'):
+            span.update(level='ERROR' if result.status == 'failed' else 'WARNING',
+                        status_message=result.stop_reason)
         span.update(output={'result': asdict(result), 'telemetry': row, 'state_write': {'corpora': [asdict(c) for c in services.created_corpora]},
                             'resources': rt.snapshot()})
     if replay:

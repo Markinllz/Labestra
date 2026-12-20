@@ -262,6 +262,9 @@ async def run_system_async(case: Case, tools: SearchTools, config: dict, run_id:
                     corpus.collection_id != case.collection_id):
                     raise StopRun('failed', 'invalid_corpus')
                 selected_id = corpus.corpus_revision_id
+                payload.update({'corpus_revision_id': selected_id, 'fragments': [], 'history': []})
+                if estimate(messages_for('answer', payload)) > context_limit:
+                    raise StopRun('failed', 'context_overflow')
                 interact('before_search')
                 hits = tools.search_fragments(case.search_query, corpus)
                 ids = [f.fragment_id for f in hits]
@@ -276,8 +279,6 @@ async def run_system_async(case: Case, tools: SearchTools, config: dict, run_id:
                 exact = tools.read_fragments(ids, corpus)
                 if exact != hits or any(f.source_id not in corpus.source_ids for f in exact):
                     raise StopRun('failed', 'invalid_read_result')
-                payload.update({'corpus_revision_id': selected_id, 'fragments': []})
-                payload['history'] = []
                 included = []
                 for fragment in exact:
                     entry = {'fragment_id': fragment.fragment_id, 'source_id': fragment.source_id,

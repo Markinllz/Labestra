@@ -57,6 +57,15 @@ class ExecutionRuntime(Runtime):
         with self.telemetry.span(name, {'input': serial(inputs), 'state': self.snapshot()}) as obs:
             obs.update(output=serial(output), metadata={'event_type': kwargs.get('kind', 'state')})
 
+    def _reserve(self, kind, timeout, input_tokens=0, output_tokens=0):
+        try:
+            return super()._reserve(kind, timeout, input_tokens, output_tokens)
+        except StopRun as exc:
+            self.emit('reservation_rejected', inputs={
+                'operation': kind, 'input_tokens': input_tokens, 'output_tokens': output_tokens,
+                'timeout_seconds': timeout}, output={'status': exc.status, 'reason': exc.reason})
+            raise
+
     def tool(self, name, operation, inputs, *, timeout, kind='search'):
         request = serial(inputs)
         def invoke():

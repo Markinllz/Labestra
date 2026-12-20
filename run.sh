@@ -24,6 +24,7 @@ case "$command" in
   check)
     "$python" -m dataset_tools.validation
     exec "$python" -m unittest discover -s tests -v "$@" ;;
+  demo) exec "$python" -m labestra.demo "$@" ;;
   kt4) exec "$python" -m labestra.kt4.runner "$@" ;;
   verify) exec "$python" -m labestra.kt4.submission "$@" ;;
   configure|pack) exec "$python" -m labestra.launch "$command" "$@" ;;
@@ -31,5 +32,5 @@ case "$command" in
   fixture) exec "$python" -m labestra --fixture-actions "$@" ;;
   scenarios) exec "$python" -m labestra.scenarios "$@" ;;
   evaluate) exec "$python" -m labestra.evaluate "$@" ;;
-  *) echo 'Команды: ./run.sh check | configure | baseline | system | fixture | scenarios | evaluate | pack | kt4 | verify'; ;;
+  *) echo 'Команды: ./run.sh check | demo | configure | baseline | system | fixture | scenarios | evaluate | pack | kt4 | verify'; ;;
 esac

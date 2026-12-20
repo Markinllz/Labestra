@@ -13,3 +13,5 @@ kt4 = [
     "tiktoken",
     "tenacity",
 ]
+
+demo = ["openai", "pydantic", "langfuse", "ir-measures", "tiktoken", "tenacity", "streamlit==1.68.0"]

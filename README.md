@@ -7,7 +7,7 @@
 - **J2:** вопрос и корпус → поиск фрагментов → ответ с основаниями.
 - **Baseline:** тот же поиск и извлечение цитат без LLM.
 
-Интерфейс — CLI. Стек: Python, SQLite FTS5/BM25, OpenAI SDK, Pydantic и Langfuse.
+Интерфейсы — CLI и Streamlit. Стек: Python, SQLite FTS5/BM25, OpenAI SDK, Pydantic и Langfuse.
 
 ## Установка и проверка
 
@@ -35,6 +35,18 @@ uv sync --locked --extra kt4
 
 Для baseline заменить `--variant system` на `--variant baseline` и выбрать новый
 session ID. Подключение модели и реальные прогоны — [RUNNING.md](docs/RUNNING.md).
+
+## Веб-интерфейс
+
+```bash
+uv sync --locked --extra demo
+./run.sh demo
+```
+
+Открыть `http://localhost:8501`. Поиск, выбор источников, цитаты и сохранённый
+реальный dev-пример работают без API-ключей. Страница покрывает ручной выбор
+корпуса и J2; LLM-планирование J1 остаётся в CLI.
+Настройка live-ответов и публикации — [RUNNING.md](docs/RUNNING.md#веб-интерфейс).
 
 ## Результаты
 

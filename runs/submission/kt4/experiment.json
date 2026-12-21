@@ -1,0 +1,106 @@
+{
+  "experiment_id": "kt4-v1",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-15T14:00:28.988535+00:00",
+  "code_commit": "361ff437a553483d4e86a3ca114f5a87ba70349a",
+  "public_manifest_sha256": "6a6587f3a98e8197a6c8834beb612970b7d371f7b2bcd05d9a79790b9a36ab9c",
+  "private_manifest_sha256": "de12c1730c0ab3fa29f85c96605372174407e52d022f71d56db30523de31d784",
+  "model_config": "configs/local.openrouter.kt4.json",
+  "model_config_sha256": "b575d814fcdd67e92bf4b1974196766644c6b2298bc3349dd1c8ddb9e67ff679",
+  "baseline_policy": "extractive-v1",
+  "repeats": 3,
+  "datasets": {
+    "dev": "eval/dev/tasks.jsonl",
+    "visible": "eval/visible/tasks.jsonl",
+    "holdout": "eval/private/holdout/tasks.jsonl"
+  },
+  "evaluation": {
+    "rubric_version": "kt4-v1",
+    "blind_packet_seed": 20261211,
+    "rubric_sha256": "ca25e3a94b0c9052c9c31fbcf9508536406497dbdb114af0ae7f57f38bb1a562",
+    "j1_selection_policy": "top3"
+  },
+  "observability": {
+    "provider": "langfuse",
+    "prompt_versions": {
+      "plan": {
+        "name": "labestra-plan",
+        "version": 1,
+        "sha256": "bf516a60eb4bd229edeae87309bc7bd0172ba91bb118e5efadff43dedd87d23b"
+      },
+      "answer": {
+        "name": "labestra-answer",
+        "version": 1,
+        "sha256": "d59fd4e4537d8d9f40a9abf37c299561c4ab0e5ea42301b5d7e549c6ea53458e"
+      }
+    },
+    "record_calls": true
+  },
+  "protocol_stage": "final_reviewed_gold",
+  "holdout_gold_review_pending": false,
+  "file_sha256": {
+    "dataset_tools/__init__.py": "42b9c8118fea18c882be537f855609c3ba8e5f70ec29bab28a0d90cd3bc089ae",
+    "dataset_tools/acquire.py": "5432777ce4e1c745ec66c3c74ab494af2e3ffe99e6d34892933cd1bab393fd3d",
+    "dataset_tools/freeze.py": "0a90410403307d122d4eb089688fa31afa9c25905ca02e6a50a5dd79d45efc8a",
+    "dataset_tools/identifiers.py": "b7fade161708f3abafe94217ea2feed2ebdefdd3fce488cadb91f1663ba614f5",
+    "dataset_tools/kt4.py": "0506812cc375796c4fa4d8d4c7a06605c9c161dbb5cfbdab3f5d5f3ac2d1d4bd",
+    "dataset_tools/review.py": "18135b227534318f6b33e2635b36baf90e0e0949c2b2353f4f6befdb9b9a3d68",
+    "dataset_tools/validation.py": "2e5b19eb1940ff64f28752cdc59add22b1bc40619cc23821e16e5ab4b8969420",
+    "labestra/__init__.py": "3eb07892eb34551f57fa9dc1ff12e28853f2365be74322b216d5d6e097eae2ef",
+    "labestra/__main__.py": "3371e5aefb63db9d4dbf67dcf569ab0f9f9435e3611e63d907de91f7ba9ced77",
+    "labestra/baseline.py": "51872e061c50e2cdacdf7845a902d16c6189001e468d5c06afc91049e2e8c2c6",
+    "labestra/comparison.py": "783192f1139bdcf66a069e48ec9683e1b5b50973301ad7b91518e2bfab1a1fd6",
+    "labestra/data.py": "01615059c528516d36096c459b3f64006d7dda898d06eb18c0f1cb86f4f46d3c",
+    "labestra/evaluate.py": "e61030dc9630b54af52b8d79436d93cfb0e9541811c4b2d23149459316d93a3d",
+    "labestra/kt4/__init__.py": "db5bab403897517c20981ce1bb66957d567e0063037e98d3e06212647dcecf13",
+    "labestra/kt4/artifacts.py": "6f71add319f2e08b3b9a081ae129d2207e3c66758f973fd99b175a4948c1b92b",
+    "labestra/kt4/contracts.py": "3bc69eab90711972b01426e1bd54386ac3ebaa99452dc96c8f1f42a64de037f8",
+    "labestra/kt4/dashboard.py": "73c4fbf1acc977dc44149414b79e14fbc5ebd34a37dbaae46982eff670f6d868",
+    "labestra/kt4/experiment.py": "6e744c3cbb7851364882bd0ae1911f2b8d4ec27d1c2495cf019e863fb1789ec3",
+    "labestra/kt4/failures.py": "7db129ef07543c4a8426108441e3a6a8125622b2b4b4e0f5de7dbe2b7bdec502",
+    "labestra/kt4/fetch.py": "58dbb1eceb0d577dfec063355e0391076d511e28c8aef05af40403c0c12e9230",
+    "labestra/kt4/langfuse_dashboard.py": "2d5567a29b8c336c28bc72fb093ce7579af6ad89f0c837c0e8fcf5bb110632ea",
+    "labestra/kt4/metrics.py": "e958dad472750829670d3ad8216f23a8d270cd7bdfe50949ab67da4309c177b3",
+    "labestra/kt4/prompts.py": "d5095d60c47607e584374aec4103761bcc32168a83861ef7e3c28a6e14f0e1f7",
+    "labestra/kt4/replay.py": "767f0ff3295ac272696affa9d697d009e3da66fa36a2c171d96a4aad81ae6567",
+    "labestra/kt4/response_schema.py": "a871c6eb898b288c9cf70ebfcd6a0df369e3c0ab030f451e7d736237b11df114",
+    "labestra/kt4/review.py": "f0da8840b743594f9b89a7af97eb6a4f41949792e82f8555ab9a8f42d5691266",
+    "labestra/kt4/rubric.txt": "ca25e3a94b0c9052c9c31fbcf9508536406497dbdb114af0ae7f57f38bb1a562",
+    "labestra/kt4/runner.py": "8e66abc7a277fc59569654cbf9e57ba54629f86098c98b47a262890409d4f484",
+    "labestra/kt4/runtime.py": "896d58f9a5d7ad82aa4179e5e253f8867ce4b4a80550e461ec3b4ffbf998cf51",
+    "labestra/kt4/sdk_model.py": "dab0887cc09aa01f393a35ad88ada2fd3c49649ce9144ddbfb8406219d3deef7",
+    "labestra/kt4/telemetry.py": "5535df7b7cb59b429d47536ecaf491cbcb62946069d401a0da983e23f057ec24",
+    "labestra/kt4/token_audit.py": "b368c68062db061a449ee2553e1a29744fd3d9cb811fd399b85c3dba3a2b8962",
+    "labestra/launch.py": "e4d0ef31cc6c2cb3d8646e231187fbb5eea5d49e1690a3258e65ed29bd64d635",
+    "labestra/llm.py": "a6a424be021e7ae44f0f41658f4628acd8bfa99b01ce0f298f0961278c17a0c2",
+    "labestra/review_ui.py": "c7eafaa64d12d42da9e42b3d0bafa6d18808e7529b1386cf8688eafb729ce154",
+    "labestra/runner.py": "23a96df8f43269d849c6bdf48a189bd82ec9a608cb13e0feeab4a7927d76430d",
+    "labestra/scenarios.py": "69615463d61e02c2d0a5f78d6323460a529278b692cf4082d7d4c671e0121fb4",
+    "labestra/schemas.py": "536cc1b88da285647b55f828778ba4d100c2dab4a0f413f9f3499c6566d9d27d",
+    "labestra/search.py": "a6b6c08f942190b6800f0bd69a166d4b42037498f08f18250416aa8d1dab833d",
+    "labestra/submission.py": "7749fda89577d656d6786da7f4438b9622d60a7814d111ba44c8c9fece5e7561",
+    "labestra/workflow.py": "389e8f1d14d20380bbf4311672df308e987b25f1314ec6c06c2861412a93a37f",
+    "labestra/workflow_demo.py": "38b64c742bd5a904f58cbc8c2f3d4a0598b39b2f8d53e07bb52330b6d6afbd1c",
+    "labestra/workflow_runtime.py": "a44c7fe32174b2232f3855f9aa2c0a5a11ffdad64213354b0fe8972fd02508d2",
+    "prompts/answer.txt": "d59fd4e4537d8d9f40a9abf37c299561c4ab0e5ea42301b5d7e549c6ea53458e",
+    "prompts/plan.txt": "bf516a60eb4bd229edeae87309bc7bd0172ba91bb118e5efadff43dedd87d23b",
+    "pyproject.toml": "70835ed071a34219157c2bf87ce2d0d125ed38158edcd7383218578f0bf165c0",
+    "uv.lock": "d68f46e5d7c6dc90a45e72e611a52f0d22cce6c3314a060ca9d0b6e7a24adc37"
+  },
+  "model_config_content": "{\n  \"mode\": \"live\",\n  \"model\": {\n    \"provider\": \"openrouter\",\n    \"api_format\": \"chat_completions\",\n    \"base_url\": \"https://openrouter.ai/api/v1\",\n    \"model_id\": \"openai/gpt-4.1-mini\",\n    \"structured_output\": \"json_schema\"\n  },\n  \"collection_id\": \"labestra-retrieval-2026-11-v1\",\n  \"limits\": {\n    \"max_steps\": 20,\n    \"max_llm_calls\": 2,\n    \"max_search_calls\": 5,\n    \"max_input_tokens\": 100000,\n    \"max_output_tokens\": 15000,\n    \"timeout_seconds\": 300,\n    \"max_cost\": 0.05,\n    \"currency\": \"USD\"\n  },\n  \"pricing\": {\n    \"currency\": \"USD\",\n    \"input_per_1000\": 0.0004,\n    \"output_per_1000\": 0.0016,\n    \"verified_on\": \"2026-12-15\",\n    \"source\": \"https://openrouter.ai/openai/gpt-4.1-mini\"\n  },\n  \"search\": {\n    \"top_k\": 20,\n    \"timeout_seconds\": 30\n  },\n  \"workflow\": {\n    \"temperature\": 0,\n    \"max_input_tokens_per_call\": 32000,\n    \"max_output_tokens_per_call\": 4000,\n    \"context_window_tokens\": 40000,\n    \"llm_timeout_seconds\": 120,\n    \"token_bound_verified\": true,\n    \"input_bound_policy\": \"UTF-8 byte upper reservation plus framing and native schema; o200k_base preflight verified on dev request samples\"\n  },\n  \"baseline\": {\n    \"human_time_limit_seconds\": 240,\n    \"policy\": \"fixed English query; no LLM; top 20 sources; top 10 fragments, max 3 per source\"\n  },\n  \"session_max_cost\": 0.5,\n  \"observability\": {\n    \"prompt_versions\": {\n      \"plan\": {\n        \"name\": \"labestra-plan\",\n        \"version\": 1,\n        \"sha256\": \"bf516a60eb4bd229edeae87309bc7bd0172ba91bb118e5efadff43dedd87d23b\"\n      },\n      \"answer\": {\n        \"name\": \"labestra-answer\",\n        \"version\": 1,\n        \"sha256\": \"d59fd4e4537d8d9f40a9abf37c299561c4ab0e5ea42301b5d7e549c6ea53458e\"\n      }\n    }\n  }\n}\n",
+  "reviewed_gold_sha256": {
+    "dev": "38ac29c86c87dd86cfc4ad879c377429be8e68fa55a67f7f6083034258114af8",
+    "visible": "a2c2ed0f68f3aec4301260cb8cf3d3834e8cc82334674b38560f900d92851708"
+  },
+  "preregistered_protocol_sha256": "4717f0e470c6074fd0baa815c9de588b8558b06646613812f5c77c86b2e7df9e",
+  "gold_review_approval_sha256": "0dc3a478fe90aeb901a565b622aa87ea7eba930ef2d97c585ac5db574a67ca8e",
+  "technical_amendment": {
+    "registered_at_utc": "2026-12-15T14:00:28.933418+00:00",
+    "reason": "Correct private audit count path to sealed_gold.holdout; solver and rubric unchanged",
+    "changed_code_files": [
+      "labestra/kt4/artifacts.py",
+      "labestra/kt4/experiment.py"
+    ],
+    "original_preregistration_sha256": "4717f0e470c6074fd0baa815c9de588b8558b06646613812f5c77c86b2e7df9e"
+  }
+}

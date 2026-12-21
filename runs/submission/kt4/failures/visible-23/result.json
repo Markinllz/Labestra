@@ -1,0 +1,58 @@
+{
+  "run_id": "kt4-v1-visible-baseline-r1-visible-23",
+  "case_id": "visible-23",
+  "variant": "baseline",
+  "mode": "live",
+  "status": "completed",
+  "answer": "[19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045] We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs.\n\n[1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b] We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\n\n[19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045] The exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length.",
+  "claims": [
+    {
+      "claim_id": "q1",
+      "text": "We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs.",
+      "evidence": [
+        {
+          "fragment_id": "19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "claim_id": "q2",
+      "text": "We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.",
+      "evidence": [
+        {
+          "fragment_id": "1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "claim_id": "q3",
+      "text": "The exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length.",
+      "evidence": [
+        {
+          "fragment_id": "19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045",
+          "relation": "supports"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Дословные цитаты; переформулирование, синтез и смысловая проверка полноты отсутствуют."
+  ],
+  "evidence_status": "not_assessed",
+  "stop_reason": "draft_ready",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "llm_calls": 0,
+    "search_calls": 1,
+    "steps": 2,
+    "cost": 0.0,
+    "currency": "USD"
+  },
+  "duration_seconds": 0.0027819579700008035,
+  "human_active_seconds": null,
+  "retrieved_source_ids": [],
+  "corpus_revision_id": "visible-corpus-f6df0bff3f9c"
+}

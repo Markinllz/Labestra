@@ -1,0 +1,22 @@
+{
+  "case_id": "visible-19",
+  "phase": "J2",
+  "split": "visible",
+  "category": "comparative",
+  "group_id": "vis-context-comparison",
+  "question": "Сопоставь наблюдения FiD об увеличении числа passages и Lost in the Middle о позиции информации. Это одинаковые эксперименты?",
+  "collection_id": "labestra-retrieval-2026-11-v1",
+  "search_query": "passages number relevant position middle",
+  "corpus_revision_id": "visible-corpus-dc3b31a73c09",
+  "history": [],
+  "limits": {
+    "max_steps": 20,
+    "max_llm_calls": 2,
+    "max_search_calls": 5,
+    "max_input_tokens": 100000,
+    "max_output_tokens": 15000,
+    "timeout_seconds": 300,
+    "max_cost": 0.05,
+    "currency": "USD"
+  }
+}

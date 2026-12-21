@@ -1,0 +1,28 @@
+{
+  "session_id": "kt4-v1-visible-system-r1",
+  "run_id": "kt4-v1-visible-system-r1-visible-19",
+  "case_id": "visible-19",
+  "variant": "system",
+  "split": "visible",
+  "repeat_index": 1,
+  "mode": "live",
+  "experiment_id": "kt4-v1",
+  "trace_id": "dd9c44d1a8474c218af686c7e4d42d3c",
+  "status": "failed",
+  "stop_reason": "invalid_model_output",
+  "e2e_seconds": 18.914294750080444,
+  "human_wait_seconds": 0.0,
+  "ttft_seconds": [
+    1.211417124955915,
+    0.8913547500269488
+  ],
+  "steps": 4,
+  "tool_attempts": 2,
+  "tool_errors": 0,
+  "input_tokens": 8382,
+  "output_tokens": 1316,
+  "cost": 0.0054584,
+  "currency": "USD",
+  "usage_complete": true,
+  "escalated": false
+}

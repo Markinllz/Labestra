@@ -1,0 +1,1231 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Labestra · visible-23</title><style>body{font:15px/1.5 system-ui;background:#f4f6fa;color:#17233a;max-width:1100px;margin:32px auto;padding:0 20px}a{color:#2358b7}details{background:white;border:1px solid #d6deea;border-radius:8px;margin:8px 0;padding:10px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 ui-monospace,monospace;background:#f6f8fc;padding:12px}small{color:#58667a}.children{padding-left:18px;border-left:2px solid #d6deea}</style><h1>visible-23 · baseline</h1><p>Trace ID: 1860d6b387fe38b91223577618903fa2 · <a href="https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1860d6b387fe38b91223577618903fa2">Открыть в Langfuse</a></p><p>Оригинальные native-наблюдения сервера. Раскройте шаг, чтобы прочитать input/output, модель, usage, промпт и состояние. Формат JSON в строковых IO развёрнут для чтения; исходный экспорт сохранён рядом в пакете.</p><details><summary>request <small>SPAN · abaa85da0f36e706</small></summary><pre>{
+  &quot;id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.745000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.748000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;91c1e8b6da406dc8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: true,
+  &quot;name&quot;: &quot;request&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;case&quot;: {
+      &quot;case_id&quot;: &quot;visible-23&quot;,
+      &quot;phase&quot;: &quot;J2&quot;,
+      &quot;split&quot;: &quot;visible&quot;,
+      &quot;category&quot;: &quot;insufficient&quot;,
+      &quot;group_id&quot;: &quot;vis-missing-chunks&quot;,
+      &quot;question&quot;: &quot;Какой chunk size в токенах оптимален для любого RAG на основании только этого корпуса?&quot;,
+      &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+      &quot;search_query&quot;: &quot;optimal chunk size tokens&quot;,
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;,
+      &quot;history&quot;: [],
+      &quot;limits&quot;: {
+        &quot;max_steps&quot;: 20,
+        &quot;max_llm_calls&quot;: 2,
+        &quot;max_search_calls&quot;: 5,
+        &quot;max_input_tokens&quot;: 100000,
+        &quot;max_output_tokens&quot;: 15000,
+        &quot;timeout_seconds&quot;: 300,
+        &quot;max_cost&quot;: 0.05,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    },
+    &quot;limits&quot;: {
+      &quot;max_steps&quot;: 20,
+      &quot;max_llm_calls&quot;: 2,
+      &quot;max_search_calls&quot;: 5,
+      &quot;max_input_tokens&quot;: 100000,
+      &quot;max_output_tokens&quot;: 15000,
+      &quot;timeout_seconds&quot;: 300,
+      &quot;max_cost&quot;: 0.05,
+      &quot;currency&quot;: &quot;USD&quot;
+    },
+    &quot;state_read&quot;: {
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: {
+      &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+      &quot;case_id&quot;: &quot;visible-23&quot;,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;mode&quot;: &quot;live&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;answer&quot;: &quot;[19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045] We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs.\n\n[1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b] We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\n\n[19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045] The exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length.&quot;,
+      &quot;claims&quot;: [
+        {
+          &quot;claim_id&quot;: &quot;q1&quot;,
+          &quot;text&quot;: &quot;We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        },
+        {
+          &quot;claim_id&quot;: &quot;q2&quot;,
+          &quot;text&quot;: &quot;We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        },
+        {
+          &quot;claim_id&quot;: &quot;q3&quot;,
+          &quot;text&quot;: &quot;The exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        }
+      ],
+      &quot;limitations&quot;: [
+        &quot;Дословные цитаты; переформулирование, синтез и смысловая проверка полноты отсутствуют.&quot;
+      ],
+      &quot;evidence_status&quot;: &quot;not_assessed&quot;,
+      &quot;stop_reason&quot;: &quot;draft_ready&quot;,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;duration_seconds&quot;: 0.0027819579700008035,
+      &quot;human_active_seconds&quot;: null,
+      &quot;retrieved_source_ids&quot;: [],
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;
+    },
+    &quot;telemetry&quot;: {
+      &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+      &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+      &quot;case_id&quot;: &quot;visible-23&quot;,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;split&quot;: &quot;visible&quot;,
+      &quot;repeat_index&quot;: 1,
+      &quot;mode&quot;: &quot;live&quot;,
+      &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+      &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;stop_reason&quot;: &quot;draft_ready&quot;,
+      &quot;e2e_seconds&quot;: 0.0027819579700008035,
+      &quot;human_wait_seconds&quot;: 0.0,
+      &quot;ttft_seconds&quot;: null,
+      &quot;steps&quot;: 2,
+      &quot;tool_attempts&quot;: 2,
+      &quot;tool_errors&quot;: 0,
+      &quot;input_tokens&quot;: 0,
+      &quot;output_tokens&quot;: 0,
+      &quot;cost&quot;: 0.0,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;usage_complete&quot;: true,
+      &quot;escalated&quot;: false
+    },
+    &quot;state_write&quot;: {
+      &quot;corpora&quot;: []
+    },
+    &quot;resources&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0027977919671684504
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;latency&quot;: 0.003,
+  &quot;trace_name&quot;: &quot;request&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"><details><summary>baseline_policy <small>SPAN · 33f83dd185583b51</small></summary><pre>{
+  &quot;id&quot;: &quot;33f83dd185583b51&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.745000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;baseline_policy&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 0,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 0,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 0,
+        &quot;steps&quot;: 0,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0005424170522019267
+    }
+  },
+  &quot;output&quot;: {
+    &quot;policy&quot;: &quot;extractive-v1&quot;,
+    &quot;source_limit&quot;: 3,
+    &quot;quote_limit&quot;: 3,
+    &quot;max_quote_chars&quot;: 600
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;state&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;latency&quot;: 0.001,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>SPAN · e81823082dd93a7d</small></summary><pre>{
+  &quot;id&quot;: &quot;e81823082dd93a7d&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.001314750057645142
+    }
+  },
+  &quot;output&quot;: [
+    {
+      &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;of 39.8 EM, which suggests that our\nstrategy of training a strong retriever and reader in\nisolation can leverage effectively available supervision, while outperforming a comparable joint training approach with a simpler design (Appendix D).\nOne thing worth noticing is that our reader does\nconsider more passages compared to ORQA, although it is not completely clear how much more\ntime it takes for inference. While DPR processes\nup to 100 passages for each question, the reader\nis able to fit all of them into one batch on a single 32GB GPU, thus the latency remains almost\nidentical to the single passage case (around 20ms).\nThe exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length. We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be\nroughly comparable to ORQA’s 5-passage setup.\n\n7\n\nRelated Work\n\nPassage retrieval has been an important component for open-domain QA (Voorhees, 1999). It\nnot only effectively reduces the search space for\nanswer extraction, but also identifies the support\ncontext for users to verify the answer. Strong sparse\nvector space models like TF-IDF or BM25 have\n\n6776\n\nbeen used as the standard method applied broadly\nto various QA tasks (e.g., Chen et al., 2017; Yang\net al., 2019a,b; Nie et al., 2019; Min et al., 2019a;\nWolfson et al., 2020). Augmenting text-based retrieval with external structured information, such\nas knowledge graph and Wikipedia hyperlinks, has\nalso been explored recently (Min et al., 2019b; Asai\net al., 2020).\nThe use of dense vector representations for retrieval has a long&quot;,
+      &quot;location&quot;: &quot;chars:33932:35726&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;Assume that our collection\ncontains D documents, d1 , d2 , · · · , dD . We first\nsplit each of the documents into text passages of\nequal lengths as the basic retrieval units3 and get M\ntotal passages in our corpus C = {p1 , p2 , . . . , pM },\nwhere each passage pi can be viewed as a sequence\n(i)\n(i)\n(i)\nof tokens w1 , w2 , · · · , w|pi | . Given a question q,\n(i)\n\n(i)\n\n(i)\n\nthe task is to find a span ws , ws+1 , · · · , we from\none of the passages pi that can answer the question.\nNotice that to cover a wide variety of domains, the\ncorpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the Web).\nAs a result, any open-domain QA system needs to\ninclude an efficient retriever component that can select a small set of relevant texts, before applying the\nreader to extract the answer (Chen et al., 2017).4\nFormally speaking, a retriever R : (q, C) → CF\nis a function that takes as input a question q and a\ncorpus C and returns a much smaller filter set of\ntexts CF ⊂ C, where |CF | = k \u001c |C|. For a fixed\nk, a retriever can be evaluated in isolation on top-k\nretrieval accuracy, which is the fraction of questions for which CF contains a span that answers the\nquestion.\n\n3\n\nDense Passage Retriever (DPR)\n\nWe focus our research in this work on improving the retrieval component in open-domain QA.\nGiven a collection of M text passages, the goal of\nour dense passage retriever (DPR) is to index all\nthe passages in a low-dimensional and continuous\nspace, such that it can&quot;,
+      &quot;location&quot;: &quot;chars:6696:8206&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;In practice, how to select negative examples is often overlooked but could be decisive\nfor learning a high-quality encoder. We consider\nthree different types of negatives: (1) Random: any\nrandom passage from the corpus; (2) BM25: top\npassages returned by BM25 which don’t contain\nthe answer but match most question tokens; (3)\nGold: positive passages paired with other questions\nwhich appear in the training set. We will discuss the\nimpact of different types of negative passages and\ntraining schemes in Section 5.2. Our best model\nuses gold passages from the same mini-batch and\none BM25 negative passage. In particular, re-using\ngold passages from the same batch as negatives\ncan make the computation efficient while achieving great performance. We discuss this approach\nbelow.\nIn-batch negatives Assume that we have B\nquestions in a mini-batch and each one is associated with a relevant passage. Let Q and P be the\n(B ×d) matrix of question and passage embeddings\nin a batch of size B. S = QPT is a (B × B) matrix of similarity scores, where each row of which\ncorresponds to a question, paired with B passages.\nIn this way, we reuse computation and effectively\ntrain on B 2 (qi , pj ) question/passage pairs in each\nbatch. Any (qi , pj ) pair is a positive example when\ni = j, and negative otherwise. This creates B training instances in each batch, where there are B − 1\n\n6771\n\nnegative passages for each question.\nThe trick of in-batch negatives has been used in\nthe full batch setting (Yih et al., 2011) and more\nrecently for mini-batch (Henderson et al., 2017;\nGillick et al., 2019). It has been shown to be an\neffective strategy for learning a dual-encoder model\nthat boosts the number of training examples.\n\n4\n\nExperimental Setup\n\nIn&quot;,
+      &quot;location&quot;: &quot;chars:12334:14076&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar et al., 2016) is a reading comprehension dataset. Given a paragraph\nextracted from Wikipedia, annotators were\nasked to write questions, for which the answer\nis a span from the corresponding paragraph.\nFollowing Lee et al. (2019) we use the validation as\ntest, and keep 10% of the training set for validation.\nWe use the Wikipedia dumps from Dec. 20, 2018\nfor NQ and TriviaQA and from Dec. 21, 2016 for\nSQuAD. We apply the same preprocessing as Chen\net al. (2017); Karpukhin et al. (2020), leading to\npassages of 100 words, which do not overlap.\nEvaluation. Predicted answers are evaluated\nwith the standard exact match metric (EM), as introduced by Rajpurkar et al. (2016). A generated\nanswer is considered correct if it matches any answer of the list of acceptable answers after normalization. This normalization step consists in lowercasing and removing articles, punctuation and\nduplicated whitespace.\nTechnical details. We initialize our models with\nthe pretrained T5 models (Raffel et al., 2020), available in the HuggingFace Transformers library.4 We\nconsider two model sizes, base and large, containing respectively 220M and 770M parameters. We\nfine-tune the models on each dataset independently,\nusing Adam (Kingma and Ba, 2014) with a constant learning rate of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training&quot;,
+      &quot;location&quot;: &quot;chars:11431:13248&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training on NaturalQuestions\n4\n\ngithub.com/huggingface/transformers\n\nand SQuAD, we sample the target among the list\nof answers, while for TriviaQA, we use the unique\nhuman-generated answer. For TriviaQA, answers\nin uppercase are normalized by converting all letters in lowercase except the first letter of each word,\nusing the title Python string method. For both\ntraining and testing, we retrieve 100 passages (unless said otherwise), and truncate them to 250 word\npieces. Following the results of Karpukhin et al.\n(2020), passages are retrieved with DPR for NQ\nand TriviaQA, and with BM25 for SQuAD. We\ngenerate answers by using greedy decoding.\nComparison to state-of-the-art. In table 1, we\ncompare the results obtained by Fusion-in-Decoder\nwith existing approaches for open domain question answering. We observe that while conceptually simple, this method outperforms existing work\non the NaturalQuestion and TriviaQA benchmarks.\nIn particular, generative models seem to perform\nwell when evidence from multiple passages need to\nbe aggregated, compared to extractive approaches.\nOur method also performs better than other generative models, showing that scaling to large number\nof passages and processing them jointly leads to\nimprovement in accuracy. Second, we observe that\nusing additional knowledge in generative models\nby using retrieval lead to important performance\ngains. On NaturalQuestions, the closed book T5\nmodel obtains 36.6% accuracy with 11B parameters, while our approach obtains 44.1% with 770M\nparameters plus Wikipedia with BM25 retrieval.\nBoth methods use roughly the same amount of\nmemory to store information, indicating that text\nbased explicit memories are competitive for knowledge retrieval&quot;,
+      &quot;location&quot;: &quot;chars:12991:14962&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;context: before the question, title and text of\neach passage. Finally, the decoder performs atten-\n\ntion over the concatenation of the resulting representations of all the retrieved passages. The model\nthus performs evidence fusion in the decoder only,\nand we refer to it as Fusion-in-Decoder.\nBy processing passages independently in the encoder, but jointly in the decoder, this method differs\nfrom Min et al. (2020) and Lewis et al. (2020b).\nProcessing passages independently in the encoder\nallows to scale to large number of contexts, as it\nonly performs self attention over one context at a\ntime. This means that the computation time of the\nmodel grows linearly with the number of passages,\ninstead of quadratically. On the other hand, processing passages jointly in the decoder allows to\nbetter aggregate evidence from multiple passages.\n\n4\n\nExperiments\n\nIn this section, we report empirical evaluations of\nFusion-in-Decoder for open domain QA.\nDatasets. We consider the following datasets,\nand use the same setting as Lee et al. (2019):\n• NaturalQuestions (Kwiatkowski et al., 2019)\ncontains questions corresponding to Google\nsearch queries. The open-domain version of\nthis dataset is obtained by discarding answers\nwith more than 5 tokens.\n\n1\n\nlucene.apache.org\nspacy.io\n3\ngithub.com/facebookresearch/faiss\n\n• TriviaQA (Joshi et al., 2017) contains questions gathered from trivia and quiz-league\n\n2\n\n876\n\nExact Match\n\n47\n46\n45\n44\n43\n42\n41\n40\n\nNaturalQuestions\n\n5 10 25\n50\n100\nNumber of passages\n\n66\n64\n62\n60\n58\n56\n54\n\nTriviaQA\n\n5 10 25\n50\n100\nNumber of passages\n\n50\n48\n46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar&quot;,
+      &quot;location&quot;: &quot;chars:9855:11723&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;succeeded&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;latency&quot;: 0.001,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>SPAN · 27195e2f11bc8fad</small></summary><pre>{
+  &quot;id&quot;: &quot;27195e2f11bc8fad&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: {
+      &quot;query&quot;: &quot;optimal chunk size tokens&quot;,
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2020.emnlp-main.550&quot;,
+          &quot;acl:2021.eacl-main.74&quot;
+        ]
+      }
+    },
+    &quot;state&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0007132920436561108
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;started&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;output&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>TOOL · 0688bada47fbe54e</small></summary><pre>{
+  &quot;id&quot;: &quot;0688bada47fbe54e&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.746000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;TOOL&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;arguments&quot;: {
+      &quot;query&quot;: &quot;optimal chunk size tokens&quot;,
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2020.emnlp-main.550&quot;,
+          &quot;acl:2021.eacl-main.74&quot;
+        ]
+      }
+    },
+    &quot;state_read&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0008312499849125743
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: [
+      {
+        &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;of 39.8 EM, which suggests that our\nstrategy of training a strong retriever and reader in\nisolation can leverage effectively available supervision, while outperforming a comparable joint training approach with a simpler design (Appendix D).\nOne thing worth noticing is that our reader does\nconsider more passages compared to ORQA, although it is not completely clear how much more\ntime it takes for inference. While DPR processes\nup to 100 passages for each question, the reader\nis able to fit all of them into one batch on a single 32GB GPU, thus the latency remains almost\nidentical to the single passage case (around 20ms).\nThe exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length. We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be\nroughly comparable to ORQA’s 5-passage setup.\n\n7\n\nRelated Work\n\nPassage retrieval has been an important component for open-domain QA (Voorhees, 1999). It\nnot only effectively reduces the search space for\nanswer extraction, but also identifies the support\ncontext for users to verify the answer. Strong sparse\nvector space models like TF-IDF or BM25 have\n\n6776\n\nbeen used as the standard method applied broadly\nto various QA tasks (e.g., Chen et al., 2017; Yang\net al., 2019a,b; Nie et al., 2019; Min et al., 2019a;\nWolfson et al., 2020). Augmenting text-based retrieval with external structured information, such\nas knowledge graph and Wikipedia hyperlinks, has\nalso been explored recently (Min et al., 2019b; Asai\net al., 2020).\nThe use of dense vector representations for retrieval has a long&quot;,
+        &quot;location&quot;: &quot;chars:33932:35726&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;Assume that our collection\ncontains D documents, d1 , d2 , · · · , dD . We first\nsplit each of the documents into text passages of\nequal lengths as the basic retrieval units3 and get M\ntotal passages in our corpus C = {p1 , p2 , . . . , pM },\nwhere each passage pi can be viewed as a sequence\n(i)\n(i)\n(i)\nof tokens w1 , w2 , · · · , w|pi | . Given a question q,\n(i)\n\n(i)\n\n(i)\n\nthe task is to find a span ws , ws+1 , · · · , we from\none of the passages pi that can answer the question.\nNotice that to cover a wide variety of domains, the\ncorpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the Web).\nAs a result, any open-domain QA system needs to\ninclude an efficient retriever component that can select a small set of relevant texts, before applying the\nreader to extract the answer (Chen et al., 2017).4\nFormally speaking, a retriever R : (q, C) → CF\nis a function that takes as input a question q and a\ncorpus C and returns a much smaller filter set of\ntexts CF ⊂ C, where |CF | = k \u001c |C|. For a fixed\nk, a retriever can be evaluated in isolation on top-k\nretrieval accuracy, which is the fraction of questions for which CF contains a span that answers the\nquestion.\n\n3\n\nDense Passage Retriever (DPR)\n\nWe focus our research in this work on improving the retrieval component in open-domain QA.\nGiven a collection of M text passages, the goal of\nour dense passage retriever (DPR) is to index all\nthe passages in a low-dimensional and continuous\nspace, such that it can&quot;,
+        &quot;location&quot;: &quot;chars:6696:8206&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;In practice, how to select negative examples is often overlooked but could be decisive\nfor learning a high-quality encoder. We consider\nthree different types of negatives: (1) Random: any\nrandom passage from the corpus; (2) BM25: top\npassages returned by BM25 which don’t contain\nthe answer but match most question tokens; (3)\nGold: positive passages paired with other questions\nwhich appear in the training set. We will discuss the\nimpact of different types of negative passages and\ntraining schemes in Section 5.2. Our best model\nuses gold passages from the same mini-batch and\none BM25 negative passage. In particular, re-using\ngold passages from the same batch as negatives\ncan make the computation efficient while achieving great performance. We discuss this approach\nbelow.\nIn-batch negatives Assume that we have B\nquestions in a mini-batch and each one is associated with a relevant passage. Let Q and P be the\n(B ×d) matrix of question and passage embeddings\nin a batch of size B. S = QPT is a (B × B) matrix of similarity scores, where each row of which\ncorresponds to a question, paired with B passages.\nIn this way, we reuse computation and effectively\ntrain on B 2 (qi , pj ) question/passage pairs in each\nbatch. Any (qi , pj ) pair is a positive example when\ni = j, and negative otherwise. This creates B training instances in each batch, where there are B − 1\n\n6771\n\nnegative passages for each question.\nThe trick of in-batch negatives has been used in\nthe full batch setting (Yih et al., 2011) and more\nrecently for mini-batch (Henderson et al., 2017;\nGillick et al., 2019). It has been shown to be an\neffective strategy for learning a dual-encoder model\nthat boosts the number of training examples.\n\n4\n\nExperimental Setup\n\nIn&quot;,
+        &quot;location&quot;: &quot;chars:12334:14076&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar et al., 2016) is a reading comprehension dataset. Given a paragraph\nextracted from Wikipedia, annotators were\nasked to write questions, for which the answer\nis a span from the corresponding paragraph.\nFollowing Lee et al. (2019) we use the validation as\ntest, and keep 10% of the training set for validation.\nWe use the Wikipedia dumps from Dec. 20, 2018\nfor NQ and TriviaQA and from Dec. 21, 2016 for\nSQuAD. We apply the same preprocessing as Chen\net al. (2017); Karpukhin et al. (2020), leading to\npassages of 100 words, which do not overlap.\nEvaluation. Predicted answers are evaluated\nwith the standard exact match metric (EM), as introduced by Rajpurkar et al. (2016). A generated\nanswer is considered correct if it matches any answer of the list of acceptable answers after normalization. This normalization step consists in lowercasing and removing articles, punctuation and\nduplicated whitespace.\nTechnical details. We initialize our models with\nthe pretrained T5 models (Raffel et al., 2020), available in the HuggingFace Transformers library.4 We\nconsider two model sizes, base and large, containing respectively 220M and 770M parameters. We\nfine-tune the models on each dataset independently,\nusing Adam (Kingma and Ba, 2014) with a constant learning rate of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training&quot;,
+        &quot;location&quot;: &quot;chars:11431:13248&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training on NaturalQuestions\n4\n\ngithub.com/huggingface/transformers\n\nand SQuAD, we sample the target among the list\nof answers, while for TriviaQA, we use the unique\nhuman-generated answer. For TriviaQA, answers\nin uppercase are normalized by converting all letters in lowercase except the first letter of each word,\nusing the title Python string method. For both\ntraining and testing, we retrieve 100 passages (unless said otherwise), and truncate them to 250 word\npieces. Following the results of Karpukhin et al.\n(2020), passages are retrieved with DPR for NQ\nand TriviaQA, and with BM25 for SQuAD. We\ngenerate answers by using greedy decoding.\nComparison to state-of-the-art. In table 1, we\ncompare the results obtained by Fusion-in-Decoder\nwith existing approaches for open domain question answering. We observe that while conceptually simple, this method outperforms existing work\non the NaturalQuestion and TriviaQA benchmarks.\nIn particular, generative models seem to perform\nwell when evidence from multiple passages need to\nbe aggregated, compared to extractive approaches.\nOur method also performs better than other generative models, showing that scaling to large number\nof passages and processing them jointly leads to\nimprovement in accuracy. Second, we observe that\nusing additional knowledge in generative models\nby using retrieval lead to important performance\ngains. On NaturalQuestions, the closed book T5\nmodel obtains 36.6% accuracy with 11B parameters, while our approach obtains 44.1% with 770M\nparameters plus Wikipedia with BM25 retrieval.\nBoth methods use roughly the same amount of\nmemory to store information, indicating that text\nbased explicit memories are competitive for knowledge retrieval&quot;,
+        &quot;location&quot;: &quot;chars:12991:14962&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;context: before the question, title and text of\neach passage. Finally, the decoder performs atten-\n\ntion over the concatenation of the resulting representations of all the retrieved passages. The model\nthus performs evidence fusion in the decoder only,\nand we refer to it as Fusion-in-Decoder.\nBy processing passages independently in the encoder, but jointly in the decoder, this method differs\nfrom Min et al. (2020) and Lewis et al. (2020b).\nProcessing passages independently in the encoder\nallows to scale to large number of contexts, as it\nonly performs self attention over one context at a\ntime. This means that the computation time of the\nmodel grows linearly with the number of passages,\ninstead of quadratically. On the other hand, processing passages jointly in the decoder allows to\nbetter aggregate evidence from multiple passages.\n\n4\n\nExperiments\n\nIn this section, we report empirical evaluations of\nFusion-in-Decoder for open domain QA.\nDatasets. We consider the following datasets,\nand use the same setting as Lee et al. (2019):\n• NaturalQuestions (Kwiatkowski et al., 2019)\ncontains questions corresponding to Google\nsearch queries. The open-domain version of\nthis dataset is obtained by discarding answers\nwith more than 5 tokens.\n\n1\n\nlucene.apache.org\nspacy.io\n3\ngithub.com/facebookresearch/faiss\n\n• TriviaQA (Joshi et al., 2017) contains questions gathered from trivia and quiz-league\n\n2\n\n876\n\nExact Match\n\n47\n46\n45\n44\n43\n42\n41\n40\n\nNaturalQuestions\n\n5 10 25\n50\n100\nNumber of passages\n\n66\n64\n62\n60\n58\n56\n54\n\nTriviaQA\n\n5 10 25\n50\n100\nNumber of passages\n\n50\n48\n46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar&quot;,
+        &quot;location&quot;: &quot;chars:9855:11723&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      }
+    ],
+    &quot;state_write&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0011792500736191869
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>SPAN · fd3e68d753b64b33</small></summary><pre>{
+  &quot;id&quot;: &quot;fd3e68d753b64b33&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: {
+      &quot;fragment_ids&quot;: [
+        &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+        &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+        &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+        &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+        &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;
+      ],
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2020.emnlp-main.550&quot;,
+          &quot;acl:2021.eacl-main.74&quot;
+        ]
+      }
+    },
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0016630829777568579
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;started&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;output&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>SPAN · f092e492376f96f3</small></summary><pre>{
+  &quot;id&quot;: &quot;f092e492376f96f3&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0020400830544531345
+    }
+  },
+  &quot;output&quot;: [
+    {
+      &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;of 39.8 EM, which suggests that our\nstrategy of training a strong retriever and reader in\nisolation can leverage effectively available supervision, while outperforming a comparable joint training approach with a simpler design (Appendix D).\nOne thing worth noticing is that our reader does\nconsider more passages compared to ORQA, although it is not completely clear how much more\ntime it takes for inference. While DPR processes\nup to 100 passages for each question, the reader\nis able to fit all of them into one batch on a single 32GB GPU, thus the latency remains almost\nidentical to the single passage case (around 20ms).\nThe exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length. We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be\nroughly comparable to ORQA’s 5-passage setup.\n\n7\n\nRelated Work\n\nPassage retrieval has been an important component for open-domain QA (Voorhees, 1999). It\nnot only effectively reduces the search space for\nanswer extraction, but also identifies the support\ncontext for users to verify the answer. Strong sparse\nvector space models like TF-IDF or BM25 have\n\n6776\n\nbeen used as the standard method applied broadly\nto various QA tasks (e.g., Chen et al., 2017; Yang\net al., 2019a,b; Nie et al., 2019; Min et al., 2019a;\nWolfson et al., 2020). Augmenting text-based retrieval with external structured information, such\nas knowledge graph and Wikipedia hyperlinks, has\nalso been explored recently (Min et al., 2019b; Asai\net al., 2020).\nThe use of dense vector representations for retrieval has a long&quot;,
+      &quot;location&quot;: &quot;chars:33932:35726&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;Assume that our collection\ncontains D documents, d1 , d2 , · · · , dD . We first\nsplit each of the documents into text passages of\nequal lengths as the basic retrieval units3 and get M\ntotal passages in our corpus C = {p1 , p2 , . . . , pM },\nwhere each passage pi can be viewed as a sequence\n(i)\n(i)\n(i)\nof tokens w1 , w2 , · · · , w|pi | . Given a question q,\n(i)\n\n(i)\n\n(i)\n\nthe task is to find a span ws , ws+1 , · · · , we from\none of the passages pi that can answer the question.\nNotice that to cover a wide variety of domains, the\ncorpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the Web).\nAs a result, any open-domain QA system needs to\ninclude an efficient retriever component that can select a small set of relevant texts, before applying the\nreader to extract the answer (Chen et al., 2017).4\nFormally speaking, a retriever R : (q, C) → CF\nis a function that takes as input a question q and a\ncorpus C and returns a much smaller filter set of\ntexts CF ⊂ C, where |CF | = k \u001c |C|. For a fixed\nk, a retriever can be evaluated in isolation on top-k\nretrieval accuracy, which is the fraction of questions for which CF contains a span that answers the\nquestion.\n\n3\n\nDense Passage Retriever (DPR)\n\nWe focus our research in this work on improving the retrieval component in open-domain QA.\nGiven a collection of M text passages, the goal of\nour dense passage retriever (DPR) is to index all\nthe passages in a low-dimensional and continuous\nspace, such that it can&quot;,
+      &quot;location&quot;: &quot;chars:6696:8206&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+      &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+      &quot;text&quot;: &quot;In practice, how to select negative examples is often overlooked but could be decisive\nfor learning a high-quality encoder. We consider\nthree different types of negatives: (1) Random: any\nrandom passage from the corpus; (2) BM25: top\npassages returned by BM25 which don’t contain\nthe answer but match most question tokens; (3)\nGold: positive passages paired with other questions\nwhich appear in the training set. We will discuss the\nimpact of different types of negative passages and\ntraining schemes in Section 5.2. Our best model\nuses gold passages from the same mini-batch and\none BM25 negative passage. In particular, re-using\ngold passages from the same batch as negatives\ncan make the computation efficient while achieving great performance. We discuss this approach\nbelow.\nIn-batch negatives Assume that we have B\nquestions in a mini-batch and each one is associated with a relevant passage. Let Q and P be the\n(B ×d) matrix of question and passage embeddings\nin a batch of size B. S = QPT is a (B × B) matrix of similarity scores, where each row of which\ncorresponds to a question, paired with B passages.\nIn this way, we reuse computation and effectively\ntrain on B 2 (qi , pj ) question/passage pairs in each\nbatch. Any (qi , pj ) pair is a positive example when\ni = j, and negative otherwise. This creates B training instances in each batch, where there are B − 1\n\n6771\n\nnegative passages for each question.\nThe trick of in-batch negatives has been used in\nthe full batch setting (Yih et al., 2011) and more\nrecently for mini-batch (Henderson et al., 2017;\nGillick et al., 2019). It has been shown to be an\neffective strategy for learning a dual-encoder model\nthat boosts the number of training examples.\n\n4\n\nExperimental Setup\n\nIn&quot;,
+      &quot;location&quot;: &quot;chars:12334:14076&quot;,
+      &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar et al., 2016) is a reading comprehension dataset. Given a paragraph\nextracted from Wikipedia, annotators were\nasked to write questions, for which the answer\nis a span from the corresponding paragraph.\nFollowing Lee et al. (2019) we use the validation as\ntest, and keep 10% of the training set for validation.\nWe use the Wikipedia dumps from Dec. 20, 2018\nfor NQ and TriviaQA and from Dec. 21, 2016 for\nSQuAD. We apply the same preprocessing as Chen\net al. (2017); Karpukhin et al. (2020), leading to\npassages of 100 words, which do not overlap.\nEvaluation. Predicted answers are evaluated\nwith the standard exact match metric (EM), as introduced by Rajpurkar et al. (2016). A generated\nanswer is considered correct if it matches any answer of the list of acceptable answers after normalization. This normalization step consists in lowercasing and removing articles, punctuation and\nduplicated whitespace.\nTechnical details. We initialize our models with\nthe pretrained T5 models (Raffel et al., 2020), available in the HuggingFace Transformers library.4 We\nconsider two model sizes, base and large, containing respectively 220M and 770M parameters. We\nfine-tune the models on each dataset independently,\nusing Adam (Kingma and Ba, 2014) with a constant learning rate of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training&quot;,
+      &quot;location&quot;: &quot;chars:11431:13248&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training on NaturalQuestions\n4\n\ngithub.com/huggingface/transformers\n\nand SQuAD, we sample the target among the list\nof answers, while for TriviaQA, we use the unique\nhuman-generated answer. For TriviaQA, answers\nin uppercase are normalized by converting all letters in lowercase except the first letter of each word,\nusing the title Python string method. For both\ntraining and testing, we retrieve 100 passages (unless said otherwise), and truncate them to 250 word\npieces. Following the results of Karpukhin et al.\n(2020), passages are retrieved with DPR for NQ\nand TriviaQA, and with BM25 for SQuAD. We\ngenerate answers by using greedy decoding.\nComparison to state-of-the-art. In table 1, we\ncompare the results obtained by Fusion-in-Decoder\nwith existing approaches for open domain question answering. We observe that while conceptually simple, this method outperforms existing work\non the NaturalQuestion and TriviaQA benchmarks.\nIn particular, generative models seem to perform\nwell when evidence from multiple passages need to\nbe aggregated, compared to extractive approaches.\nOur method also performs better than other generative models, showing that scaling to large number\nof passages and processing them jointly leads to\nimprovement in accuracy. Second, we observe that\nusing additional knowledge in generative models\nby using retrieval lead to important performance\ngains. On NaturalQuestions, the closed book T5\nmodel obtains 36.6% accuracy with 11B parameters, while our approach obtains 44.1% with 770M\nparameters plus Wikipedia with BM25 retrieval.\nBoth methods use roughly the same amount of\nmemory to store information, indicating that text\nbased explicit memories are competitive for knowledge retrieval&quot;,
+      &quot;location&quot;: &quot;chars:12991:14962&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;,
+      &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+      &quot;text&quot;: &quot;context: before the question, title and text of\neach passage. Finally, the decoder performs atten-\n\ntion over the concatenation of the resulting representations of all the retrieved passages. The model\nthus performs evidence fusion in the decoder only,\nand we refer to it as Fusion-in-Decoder.\nBy processing passages independently in the encoder, but jointly in the decoder, this method differs\nfrom Min et al. (2020) and Lewis et al. (2020b).\nProcessing passages independently in the encoder\nallows to scale to large number of contexts, as it\nonly performs self attention over one context at a\ntime. This means that the computation time of the\nmodel grows linearly with the number of passages,\ninstead of quadratically. On the other hand, processing passages jointly in the decoder allows to\nbetter aggregate evidence from multiple passages.\n\n4\n\nExperiments\n\nIn this section, we report empirical evaluations of\nFusion-in-Decoder for open domain QA.\nDatasets. We consider the following datasets,\nand use the same setting as Lee et al. (2019):\n• NaturalQuestions (Kwiatkowski et al., 2019)\ncontains questions corresponding to Google\nsearch queries. The open-domain version of\nthis dataset is obtained by discarding answers\nwith more than 5 tokens.\n\n1\n\nlucene.apache.org\nspacy.io\n3\ngithub.com/facebookresearch/faiss\n\n• TriviaQA (Joshi et al., 2017) contains questions gathered from trivia and quiz-league\n\n2\n\n876\n\nExact Match\n\n47\n46\n45\n44\n43\n42\n41\n40\n\nNaturalQuestions\n\n5 10 25\n50\n100\nNumber of passages\n\n66\n64\n62\n60\n58\n56\n54\n\nTriviaQA\n\n5 10 25\n50\n100\nNumber of passages\n\n50\n48\n46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar&quot;,
+      &quot;location&quot;: &quot;chars:9855:11723&quot;,
+      &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;succeeded&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>TOOL · 5e16dd1cded43ad5</small></summary><pre>{
+  &quot;id&quot;: &quot;5e16dd1cded43ad5&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.747000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;TOOL&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;arguments&quot;: {
+      &quot;fragment_ids&quot;: [
+        &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+        &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+        &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+        &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+        &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;
+      ],
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-f6df0bff3f9c&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2020.emnlp-main.550&quot;,
+          &quot;acl:2021.eacl-main.74&quot;
+        ]
+      }
+    },
+    &quot;state_read&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0017785830423235893
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: [
+      {
+        &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;of 39.8 EM, which suggests that our\nstrategy of training a strong retriever and reader in\nisolation can leverage effectively available supervision, while outperforming a comparable joint training approach with a simpler design (Appendix D).\nOne thing worth noticing is that our reader does\nconsider more passages compared to ORQA, although it is not completely clear how much more\ntime it takes for inference. While DPR processes\nup to 100 passages for each question, the reader\nis able to fit all of them into one batch on a single 32GB GPU, thus the latency remains almost\nidentical to the single passage case (around 20ms).\nThe exact impact on throughput is harder to measure: ORQA uses 2-3x longer passages compared\nto DPR (288 word pieces compared to our 100\ntokens) and the computational complexity is superlinear in passage length. We also note that we\nfound k = 50 to be optimal for NQ, and k = 10\nleads to only marginal loss in exact match accuracy (40.8 vs. 41.5 EM on NQ), which should be\nroughly comparable to ORQA’s 5-passage setup.\n\n7\n\nRelated Work\n\nPassage retrieval has been an important component for open-domain QA (Voorhees, 1999). It\nnot only effectively reduces the search space for\nanswer extraction, but also identifies the support\ncontext for users to verify the answer. Strong sparse\nvector space models like TF-IDF or BM25 have\n\n6776\n\nbeen used as the standard method applied broadly\nto various QA tasks (e.g., Chen et al., 2017; Yang\net al., 2019a,b; Nie et al., 2019; Min et al., 2019a;\nWolfson et al., 2020). Augmenting text-based retrieval with external structured information, such\nas knowledge graph and Wikipedia hyperlinks, has\nalso been explored recently (Min et al., 2019b; Asai\net al., 2020).\nThe use of dense vector representations for retrieval has a long&quot;,
+        &quot;location&quot;: &quot;chars:33932:35726&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;78b2ec69cba2871aa02450d5ad167ad42e2784054a73e3bdfced574ea5151168&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;Assume that our collection\ncontains D documents, d1 , d2 , · · · , dD . We first\nsplit each of the documents into text passages of\nequal lengths as the basic retrieval units3 and get M\ntotal passages in our corpus C = {p1 , p2 , . . . , pM },\nwhere each passage pi can be viewed as a sequence\n(i)\n(i)\n(i)\nof tokens w1 , w2 , · · · , w|pi | . Given a question q,\n(i)\n\n(i)\n\n(i)\n\nthe task is to find a span ws , ws+1 , · · · , we from\none of the passages pi that can answer the question.\nNotice that to cover a wide variety of domains, the\ncorpus size can easily range from millions of documents (e.g., Wikipedia) to billions (e.g., the Web).\nAs a result, any open-domain QA system needs to\ninclude an efficient retriever component that can select a small set of relevant texts, before applying the\nreader to extract the answer (Chen et al., 2017).4\nFormally speaking, a retriever R : (q, C) → CF\nis a function that takes as input a question q and a\ncorpus C and returns a much smaller filter set of\ntexts CF ⊂ C, where |CF | = k \u001c |C|. For a fixed\nk, a retriever can be evaluated in isolation on top-k\nretrieval accuracy, which is the fraction of questions for which CF contains a span that answers the\nquestion.\n\n3\n\nDense Passage Retriever (DPR)\n\nWe focus our research in this work on improving the retrieval component in open-domain QA.\nGiven a collection of M text passages, the goal of\nour dense passage retriever (DPR) is to index all\nthe passages in a low-dimensional and continuous\nspace, such that it can&quot;,
+        &quot;location&quot;: &quot;chars:6696:8206&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;db20ded083e25ac3292adfcb0e50a97e3544da8f671f98c51b992a1176942c59&quot;,
+        &quot;source_id&quot;: &quot;acl:2020.emnlp-main.550&quot;,
+        &quot;text&quot;: &quot;In practice, how to select negative examples is often overlooked but could be decisive\nfor learning a high-quality encoder. We consider\nthree different types of negatives: (1) Random: any\nrandom passage from the corpus; (2) BM25: top\npassages returned by BM25 which don’t contain\nthe answer but match most question tokens; (3)\nGold: positive passages paired with other questions\nwhich appear in the training set. We will discuss the\nimpact of different types of negative passages and\ntraining schemes in Section 5.2. Our best model\nuses gold passages from the same mini-batch and\none BM25 negative passage. In particular, re-using\ngold passages from the same batch as negatives\ncan make the computation efficient while achieving great performance. We discuss this approach\nbelow.\nIn-batch negatives Assume that we have B\nquestions in a mini-batch and each one is associated with a relevant passage. Let Q and P be the\n(B ×d) matrix of question and passage embeddings\nin a batch of size B. S = QPT is a (B × B) matrix of similarity scores, where each row of which\ncorresponds to a question, paired with B passages.\nIn this way, we reuse computation and effectively\ntrain on B 2 (qi , pj ) question/passage pairs in each\nbatch. Any (qi , pj ) pair is a positive example when\ni = j, and negative otherwise. This creates B training instances in each batch, where there are B − 1\n\n6771\n\nnegative passages for each question.\nThe trick of in-batch negatives has been used in\nthe full batch setting (Yih et al., 2011) and more\nrecently for mini-batch (Henderson et al., 2017;\nGillick et al., 2019). It has been shown to be an\neffective strategy for learning a dual-encoder model\nthat boosts the number of training examples.\n\n4\n\nExperimental Setup\n\nIn&quot;,
+        &quot;location&quot;: &quot;chars:12334:14076&quot;,
+        &quot;snapshot_sha256&quot;: &quot;5e252db73424df13bf64dfe7ca6abe3f628021a2b228db3c085bc5249bc195fd&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar et al., 2016) is a reading comprehension dataset. Given a paragraph\nextracted from Wikipedia, annotators were\nasked to write questions, for which the answer\nis a span from the corresponding paragraph.\nFollowing Lee et al. (2019) we use the validation as\ntest, and keep 10% of the training set for validation.\nWe use the Wikipedia dumps from Dec. 20, 2018\nfor NQ and TriviaQA and from Dec. 21, 2016 for\nSQuAD. We apply the same preprocessing as Chen\net al. (2017); Karpukhin et al. (2020), leading to\npassages of 100 words, which do not overlap.\nEvaluation. Predicted answers are evaluated\nwith the standard exact match metric (EM), as introduced by Rajpurkar et al. (2016). A generated\nanswer is considered correct if it matches any answer of the list of acceptable answers after normalization. This normalization step consists in lowercasing and removing articles, punctuation and\nduplicated whitespace.\nTechnical details. We initialize our models with\nthe pretrained T5 models (Raffel et al., 2020), available in the HuggingFace Transformers library.4 We\nconsider two model sizes, base and large, containing respectively 220M and 770M parameters. We\nfine-tune the models on each dataset independently,\nusing Adam (Kingma and Ba, 2014) with a constant learning rate of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training&quot;,
+        &quot;location&quot;: &quot;chars:11431:13248&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;2c633f5911986831d31e9d78c9ffe3e97fa83c0e9163950608d7dbae324746f9&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;of 10−4 and a dropout rate of\n10%. We train the model for 10k gradient steps,\nwith a batch size of 64, using 64 Tesla V100 32Gb.\nWe evaluate models every 500 steps and select the\nbest one on the validation set based on the Exact\nMatch score. During training on NaturalQuestions\n4\n\ngithub.com/huggingface/transformers\n\nand SQuAD, we sample the target among the list\nof answers, while for TriviaQA, we use the unique\nhuman-generated answer. For TriviaQA, answers\nin uppercase are normalized by converting all letters in lowercase except the first letter of each word,\nusing the title Python string method. For both\ntraining and testing, we retrieve 100 passages (unless said otherwise), and truncate them to 250 word\npieces. Following the results of Karpukhin et al.\n(2020), passages are retrieved with DPR for NQ\nand TriviaQA, and with BM25 for SQuAD. We\ngenerate answers by using greedy decoding.\nComparison to state-of-the-art. In table 1, we\ncompare the results obtained by Fusion-in-Decoder\nwith existing approaches for open domain question answering. We observe that while conceptually simple, this method outperforms existing work\non the NaturalQuestion and TriviaQA benchmarks.\nIn particular, generative models seem to perform\nwell when evidence from multiple passages need to\nbe aggregated, compared to extractive approaches.\nOur method also performs better than other generative models, showing that scaling to large number\nof passages and processing them jointly leads to\nimprovement in accuracy. Second, we observe that\nusing additional knowledge in generative models\nby using retrieval lead to important performance\ngains. On NaturalQuestions, the closed book T5\nmodel obtains 36.6% accuracy with 11B parameters, while our approach obtains 44.1% with 770M\nparameters plus Wikipedia with BM25 retrieval.\nBoth methods use roughly the same amount of\nmemory to store information, indicating that text\nbased explicit memories are competitive for knowledge retrieval&quot;,
+        &quot;location&quot;: &quot;chars:12991:14962&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;a85324e3bb2e04ad30bd4fb7a5cef8688878cc7fce8dd4a690c63e224ab46525&quot;,
+        &quot;source_id&quot;: &quot;acl:2021.eacl-main.74&quot;,
+        &quot;text&quot;: &quot;context: before the question, title and text of\neach passage. Finally, the decoder performs atten-\n\ntion over the concatenation of the resulting representations of all the retrieved passages. The model\nthus performs evidence fusion in the decoder only,\nand we refer to it as Fusion-in-Decoder.\nBy processing passages independently in the encoder, but jointly in the decoder, this method differs\nfrom Min et al. (2020) and Lewis et al. (2020b).\nProcessing passages independently in the encoder\nallows to scale to large number of contexts, as it\nonly performs self attention over one context at a\ntime. This means that the computation time of the\nmodel grows linearly with the number of passages,\ninstead of quadratically. On the other hand, processing passages jointly in the decoder allows to\nbetter aggregate evidence from multiple passages.\n\n4\n\nExperiments\n\nIn this section, we report empirical evaluations of\nFusion-in-Decoder for open domain QA.\nDatasets. We consider the following datasets,\nand use the same setting as Lee et al. (2019):\n• NaturalQuestions (Kwiatkowski et al., 2019)\ncontains questions corresponding to Google\nsearch queries. The open-domain version of\nthis dataset is obtained by discarding answers\nwith more than 5 tokens.\n\n1\n\nlucene.apache.org\nspacy.io\n3\ngithub.com/facebookresearch/faiss\n\n• TriviaQA (Joshi et al., 2017) contains questions gathered from trivia and quiz-league\n\n2\n\n876\n\nExact Match\n\n47\n46\n45\n44\n43\n42\n41\n40\n\nNaturalQuestions\n\n5 10 25\n50\n100\nNumber of passages\n\n66\n64\n62\n60\n58\n56\n54\n\nTriviaQA\n\n5 10 25\n50\n100\nNumber of passages\n\n50\n48\n46\n44\n42\n40\n38\n36\n34\n\nSQuAD\n\n5 10 25\n50\n100\nNumber of passages\n\nFigure 3: Performance of Fusion-in-Decoder (base) on valid sets as a function of the number of retrieved passages.\n\nwebsites. The unfiltered version of TriviaQA\nis used for open-domain question answering.\n• SQuAD v1.1 (Rajpurkar&quot;,
+        &quot;location&quot;: &quot;chars:9855:11723&quot;,
+        &quot;snapshot_sha256&quot;: &quot;a1ea579d2e669853337136ddf98d9e2b02bcb432bcf28c6afabebe0fc9881535&quot;
+      }
+    ],
+    &quot;state_write&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0019242080161347985
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>extractive_answer <small>SPAN · b64281c2f3e322a7</small></summary><pre>{
+  &quot;id&quot;: &quot;b64281c2f3e322a7&quot;,
+  &quot;trace_id&quot;: &quot;1860d6b387fe38b91223577618903fa2&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.748000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.748000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;abaa85da0f36e706&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;extractive_answer&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.002662750077433884
+    }
+  },
+  &quot;output&quot;: {
+    &quot;quotes&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;q1&quot;,
+        &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;start&quot;: 839,
+        &quot;end&quot;: 967,
+        &quot;score&quot;: 1.791759469228055
+      },
+      {
+        &quot;claim_id&quot;: &quot;q2&quot;,
+        &quot;fragment_id&quot;: &quot;1b25d1226ac7cc193bc8b728a3efa3df2fe218396af57a48b557176e3f7c264b&quot;,
+        &quot;start&quot;: 1595,
+        &quot;end&quot;: 1688,
+        &quot;score&quot;: 1.0986122886681098
+      },
+      {
+        &quot;claim_id&quot;: &quot;q3&quot;,
+        &quot;fragment_id&quot;: &quot;19a353b098af11edee315941926227323fd6760d36696e28fe6809ec76806045&quot;,
+        &quot;start&quot;: 627,
+        &quot;end&quot;: 838,
+        &quot;score&quot;: 1.0986122886681098
+      }
+    ]
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-23&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-23&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;state&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details></div></details></html>

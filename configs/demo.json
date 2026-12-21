@@ -1,0 +1,46 @@
+{
+  "mode": "live",
+  "model": {
+    "provider": "openrouter",
+    "api_format": "chat_completions",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model_id": "openai/gpt-4.1-mini",
+    "structured_output": "json_schema"
+  },
+  "collection_id": "labestra-retrieval-2026-11-v1",
+  "limits": {
+    "max_steps": 20,
+    "max_llm_calls": 2,
+    "max_search_calls": 5,
+    "max_input_tokens": 100000,
+    "max_output_tokens": 15000,
+    "timeout_seconds": 180,
+    "max_cost": 0.05,
+    "currency": "USD"
+  },
+  "pricing": {
+    "currency": "USD",
+    "input_per_1000": 0.0004,
+    "output_per_1000": 0.0016,
+    "verified_on": "2026-12-20",
+    "source": "https://openrouter.ai/openai/gpt-4.1-mini"
+  },
+  "search": {
+    "top_k": 20,
+    "timeout_seconds": 30
+  },
+  "workflow": {
+    "temperature": 0,
+    "max_input_tokens_per_call": 32000,
+    "max_output_tokens_per_call": 4000,
+    "context_window_tokens": 40000,
+    "llm_timeout_seconds": 60,
+    "token_bound_verified": true,
+    "input_bound_policy": "UTF-8 byte upper reservation plus framing and native schema; o200k_base preflight verified on dev request samples"
+  },
+  "baseline": {
+    "human_time_limit_seconds": 240,
+    "policy": "fixed English query; no LLM; top 20 sources; top 10 fragments, max 3 per source"
+  },
+  "session_max_cost": 0.5
+}

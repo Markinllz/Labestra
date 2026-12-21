@@ -1,0 +1,1137 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Labestra · visible-24</title><style>body{font:15px/1.5 system-ui;background:#f4f6fa;color:#17233a;max-width:1100px;margin:32px auto;padding:0 20px}a{color:#2358b7}details{background:white;border:1px solid #d6deea;border-radius:8px;margin:8px 0;padding:10px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 ui-monospace,monospace;background:#f6f8fc;padding:12px}small{color:#58667a}.children{padding-left:18px;border-left:2px solid #d6deea}</style><h1>visible-24 · baseline</h1><p>Trace ID: 0e6e63361d5b74d6be3cb6370a651ae9 · <a href="https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0e6e63361d5b74d6be3cb6370a651ae9">Открыть в Langfuse</a></p><p>Оригинальные native-наблюдения сервера. Раскройте шаг, чтобы прочитать input/output, модель, usage, промпт и состояние. Формат JSON в строковых IO развёрнут для чтения; исходный экспорт сохранён рядом в пакете.</p><details><summary>request <small>SPAN · aa391a159fd095e8</small></summary><pre>{
+  &quot;id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.765000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;bbfb69414018ac71&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: true,
+  &quot;name&quot;: &quot;request&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;case&quot;: {
+      &quot;case_id&quot;: &quot;visible-24&quot;,
+      &quot;phase&quot;: &quot;J2&quot;,
+      &quot;split&quot;: &quot;visible&quot;,
+      &quot;category&quot;: &quot;insufficient&quot;,
+      &quot;group_id&quot;: &quot;vis-missing-clinical&quot;,
+      &quot;question&quot;: &quot;На сколько процентов ARES улучшает выживаемость пациентов в клиническом испытании?&quot;,
+      &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+      &quot;search_query&quot;: &quot;ARES randomized clinical survival patients&quot;,
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;,
+      &quot;history&quot;: [],
+      &quot;limits&quot;: {
+        &quot;max_steps&quot;: 20,
+        &quot;max_llm_calls&quot;: 2,
+        &quot;max_search_calls&quot;: 5,
+        &quot;max_input_tokens&quot;: 100000,
+        &quot;max_output_tokens&quot;: 15000,
+        &quot;timeout_seconds&quot;: 300,
+        &quot;max_cost&quot;: 0.05,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    },
+    &quot;limits&quot;: {
+      &quot;max_steps&quot;: 20,
+      &quot;max_llm_calls&quot;: 2,
+      &quot;max_search_calls&quot;: 5,
+      &quot;max_input_tokens&quot;: 100000,
+      &quot;max_output_tokens&quot;: 15000,
+      &quot;timeout_seconds&quot;: 300,
+      &quot;max_cost&quot;: 0.05,
+      &quot;currency&quot;: &quot;USD&quot;
+    },
+    &quot;state_read&quot;: {
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: {
+      &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+      &quot;case_id&quot;: &quot;visible-24&quot;,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;mode&quot;: &quot;live&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;answer&quot;: &quot;[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS.\n\n[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board.\n\n[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] For PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset.&quot;,
+      &quot;claims&quot;: [
+        {
+          &quot;claim_id&quot;: &quot;q1&quot;,
+          &quot;text&quot;: &quot;The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        },
+        {
+          &quot;claim_id&quot;: &quot;q2&quot;,
+          &quot;text&quot;: &quot;Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        },
+        {
+          &quot;claim_id&quot;: &quot;q3&quot;,
+          &quot;text&quot;: &quot;For PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset.&quot;,
+          &quot;evidence&quot;: [
+            {
+              &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+              &quot;relation&quot;: &quot;supports&quot;
+            }
+          ]
+        }
+      ],
+      &quot;limitations&quot;: [
+        &quot;Дословные цитаты; переформулирование, синтез и смысловая проверка полноты отсутствуют.&quot;
+      ],
+      &quot;evidence_status&quot;: &quot;not_assessed&quot;,
+      &quot;stop_reason&quot;: &quot;draft_ready&quot;,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;duration_seconds&quot;: 0.0023420409997925162,
+      &quot;human_active_seconds&quot;: null,
+      &quot;retrieved_source_ids&quot;: [],
+      &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;
+    },
+    &quot;telemetry&quot;: {
+      &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+      &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+      &quot;case_id&quot;: &quot;visible-24&quot;,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;split&quot;: &quot;visible&quot;,
+      &quot;repeat_index&quot;: 1,
+      &quot;mode&quot;: &quot;live&quot;,
+      &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+      &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;stop_reason&quot;: &quot;draft_ready&quot;,
+      &quot;e2e_seconds&quot;: 0.0023420409997925162,
+      &quot;human_wait_seconds&quot;: 0.0,
+      &quot;ttft_seconds&quot;: null,
+      &quot;steps&quot;: 2,
+      &quot;tool_attempts&quot;: 2,
+      &quot;tool_errors&quot;: 0,
+      &quot;input_tokens&quot;: 0,
+      &quot;output_tokens&quot;: 0,
+      &quot;cost&quot;: 0.0,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;usage_complete&quot;: true,
+      &quot;escalated&quot;: false
+    },
+    &quot;state_write&quot;: {
+      &quot;corpora&quot;: []
+    },
+    &quot;resources&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0023579999106004834
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;latency&quot;: 0.002,
+  &quot;trace_name&quot;: &quot;request&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"><details><summary>baseline_policy <small>SPAN · d2061f683999049d</small></summary><pre>{
+  &quot;id&quot;: &quot;d2061f683999049d&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;baseline_policy&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 0,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 0,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 0,
+        &quot;steps&quot;: 0,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0005302499048411846
+    }
+  },
+  &quot;output&quot;: {
+    &quot;policy&quot;: &quot;extractive-v1&quot;,
+    &quot;source_limit&quot;: 3,
+    &quot;quote_limit&quot;: 3,
+    &quot;max_quote_chars&quot;: 600
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;state&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>TOOL · c9636613f012bffd</small></summary><pre>{
+  &quot;id&quot;: &quot;c9636613f012bffd&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;TOOL&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;arguments&quot;: {
+      &quot;query&quot;: &quot;ARES randomized clinical survival patients&quot;,
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2024.naacl-long.20&quot;
+        ]
+      }
+    },
+    &quot;state_read&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0008449999149888754
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: [
+      {
+        &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;datasets. The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS. Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board. We selected GPT-3.5 instead of GPT-4 due to the lower financial costs required to run.\nFor PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset. The prompts used for the GPT-3.5 judges are included in Sections A.2, A.3, and A.4.\n\nused ARES with human annotation sets ranging\nin size from 25 to 400 and found that 150 is the\nminimum number required (Table 3). Second, we\nexplored whether GPT-4 generations could replace\nhuman annotations entirely, finding that GPT-4 is\nless good than humans in this role, though the idea\narguably has promise (Table 4).\n5.2 ARES Performance on AIS\n\nARES Split Prediction\nCorrect Positive/Negative Split\nARES Judge Accuracy\nEvaluation Set Size\nHuman Preference Data Size\n\nWoW\n\nCNN / DM\n\n0.478\n0.458\n62.5%\n707\n200\n\n0.835\n0.859\n84.0%\n510\n200\n\nTable 2: ARES Results on the AIS benchmark\n\nTo evaluate whether ARES can effectively gauge\nanswer faithfulness in real RAG systems, we tested\nARES on the AIS attribution benchmark (Rashkin\net al., 2022). In AIS, we selected the Wizards\nof Wikipedia (WoW) and CNN/DM datasets; the\n\nother benchmark datasets involve either table reasoning (ToTTo) or focus on passage summarization (QRECC) so we excluded them. In WoW\nand CNN/DM, each evaluation example includes\na query, a retrieved passage, and a generated answer (which is either faithful or non-attributed to\nthe retrieved passage).\nTable 2 summarizes our AIS results. We found\nthat ARES can effectively score the AIS datasets,&quot;,
+        &quot;location&quot;: &quot;chars:28497:30335&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG systems based\non context relevance, answer faithfulness, and answer relevance scores, beating the existing RAGAS\nautomated evaluation framework.\nARES is a flexible framework, and there may\nbe variants of it that are even more powerful than\nthe ones we explored here. Avenues to explore\ninclude GPT-4 as a replacement for human labeling\n(Table 4), more robust techniques for the synthetic\ndatasets used in fine-tuning LLM judges, utilizing\n\n345\n\nlogits in LLM judge prediction to improve PPI\nconfidence intervals, and testing more sophisticated\nLLMs as fine-tuned judges for ARES.\n\n7\n\nAlec Radford, Ilya Sutskever, and Dario Amodei.\n2020. Language models are few-shot learners.\n\nLimitations\n\nARES relies on a small set of annotations in the\nhuman preference validation set (roughly 150-300\ndatapoints but more is better). These annotations\noften require an annotator familiar with the RAG\nsystem’s domain application. While these annotations can be easy to generate for general-domain\napplications, more specialized domains, such as\nlaw, medicine, and finance, may require annotators\nwith specialized expertise.\nThe LLMs used in ARES benefit substantially\nfrom GPU-based hardware with substantial storage. In ARES, DeBERTa-v3-Large (304M) and\nFLAN-T5-XXL (11.3B) required GPUs with about\n32GB of memory to run, taking several hours for\nfine-tuning and generation, respectively. While\ncommercial GPUs are widely available, they are\nnot easily accessible to all NLP researchers and\npractitioners due to their costs.\nAdditionally, all of the datasets used in our evaluation of ARES are in English, a well-resourced\nlanguage with abundant annotations. Future work\nshould explore how ARES can be employed&quot;,
+        &quot;location&quot;: &quot;chars:34862:36890&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;for CodeSearchNet. To test extraction task generalizability, we used T-Rex from\nKILT (Elsahar et al., 2018; Petroni et al., 2021); an\nLLM judge fine-tuned on NQ achieved a Kendall’s\ntau of 0.38 over both context relevance and answer\nrelevance scoring for T-Rex. Each cross-domain\nshift requires in-domain passages and few-shot\nquery examples for reconfiguring ARES judges.\n\n6\n\n5.4 Strengths and Limits of Cross-Domain\nApplications\nThe generalizability of the LLM judge used in\nARES is critical for deploying our framework in\nspecialized domains, particularly domains where\nin-domain queries, documents, and answers are difficult to gather. Therefore, we wanted to test how\nthe LLM judges used in ARES would be affected\nby three domain shifts: change in query type from\ntraining to test (e.g. NQ to FEVER), change in\ndocument type from training to test (e.g. NQ to\nMultiRC), and change in both query and document\ntype (e.g. NQ to ReCoRD).\nIn Table 6, we found that the fine-tuned LLM\njudges used in ARES proved successful in crossdomain applications. Across all settings, we found\nthat LLM judges in ARES had strong generalizability, even when only using 300 datapoints in our\nhuman preference validation set for PPI. Furthermore, we found that even when the LLM judge’s accuracy suffered in cross-domain applications, PPI\nhelped mitigate the loss in accuracy and still allow\n\nConclusion\n\nIn this work, we present ARES, a novel automated\nevaluation framework for retrieval-augmented generation (RAG). ARES offers a novel training\npipeline for fine-tuning lightweight LLM judges\non synthetically generated queries and answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG&quot;,
+        &quot;location&quot;: &quot;chars:33246:35191&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      }
+    ],
+    &quot;state_write&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.001194707932882011
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;latency&quot;: 0.001,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>SPAN · 1d3ea75959ee73e6</small></summary><pre>{
+  &quot;id&quot;: &quot;1d3ea75959ee73e6&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.763000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: {
+      &quot;query&quot;: &quot;ARES randomized clinical survival patients&quot;,
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2024.naacl-long.20&quot;
+        ]
+      }
+    },
+    &quot;state&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0007221249397844076
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;started&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;output&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>SPAN · e2be00f96d0d5a96</small></summary><pre>{
+  &quot;id&quot;: &quot;e2be00f96d0d5a96&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: {
+      &quot;fragment_ids&quot;: [
+        &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+        &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;
+      ],
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2024.naacl-long.20&quot;
+        ]
+      }
+    },
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0014553749933838844
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;started&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;output&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>search_fragments <small>SPAN · e1df93bdac84a7aa</small></summary><pre>{
+  &quot;id&quot;: &quot;e1df93bdac84a7aa&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;search_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 1,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 0,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 1,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0012831249041482806
+    }
+  },
+  &quot;output&quot;: [
+    {
+      &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;datasets. The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS. Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board. We selected GPT-3.5 instead of GPT-4 due to the lower financial costs required to run.\nFor PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset. The prompts used for the GPT-3.5 judges are included in Sections A.2, A.3, and A.4.\n\nused ARES with human annotation sets ranging\nin size from 25 to 400 and found that 150 is the\nminimum number required (Table 3). Second, we\nexplored whether GPT-4 generations could replace\nhuman annotations entirely, finding that GPT-4 is\nless good than humans in this role, though the idea\narguably has promise (Table 4).\n5.2 ARES Performance on AIS\n\nARES Split Prediction\nCorrect Positive/Negative Split\nARES Judge Accuracy\nEvaluation Set Size\nHuman Preference Data Size\n\nWoW\n\nCNN / DM\n\n0.478\n0.458\n62.5%\n707\n200\n\n0.835\n0.859\n84.0%\n510\n200\n\nTable 2: ARES Results on the AIS benchmark\n\nTo evaluate whether ARES can effectively gauge\nanswer faithfulness in real RAG systems, we tested\nARES on the AIS attribution benchmark (Rashkin\net al., 2022). In AIS, we selected the Wizards\nof Wikipedia (WoW) and CNN/DM datasets; the\n\nother benchmark datasets involve either table reasoning (ToTTo) or focus on passage summarization (QRECC) so we excluded them. In WoW\nand CNN/DM, each evaluation example includes\na query, a retrieved passage, and a generated answer (which is either faithful or non-attributed to\nthe retrieved passage).\nTable 2 summarizes our AIS results. We found\nthat ARES can effectively score the AIS datasets,&quot;,
+      &quot;location&quot;: &quot;chars:28497:30335&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG systems based\non context relevance, answer faithfulness, and answer relevance scores, beating the existing RAGAS\nautomated evaluation framework.\nARES is a flexible framework, and there may\nbe variants of it that are even more powerful than\nthe ones we explored here. Avenues to explore\ninclude GPT-4 as a replacement for human labeling\n(Table 4), more robust techniques for the synthetic\ndatasets used in fine-tuning LLM judges, utilizing\n\n345\n\nlogits in LLM judge prediction to improve PPI\nconfidence intervals, and testing more sophisticated\nLLMs as fine-tuned judges for ARES.\n\n7\n\nAlec Radford, Ilya Sutskever, and Dario Amodei.\n2020. Language models are few-shot learners.\n\nLimitations\n\nARES relies on a small set of annotations in the\nhuman preference validation set (roughly 150-300\ndatapoints but more is better). These annotations\noften require an annotator familiar with the RAG\nsystem’s domain application. While these annotations can be easy to generate for general-domain\napplications, more specialized domains, such as\nlaw, medicine, and finance, may require annotators\nwith specialized expertise.\nThe LLMs used in ARES benefit substantially\nfrom GPU-based hardware with substantial storage. In ARES, DeBERTa-v3-Large (304M) and\nFLAN-T5-XXL (11.3B) required GPUs with about\n32GB of memory to run, taking several hours for\nfine-tuning and generation, respectively. While\ncommercial GPUs are widely available, they are\nnot easily accessible to all NLP researchers and\npractitioners due to their costs.\nAdditionally, all of the datasets used in our evaluation of ARES are in English, a well-resourced\nlanguage with abundant annotations. Future work\nshould explore how ARES can be employed&quot;,
+      &quot;location&quot;: &quot;chars:34862:36890&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;for CodeSearchNet. To test extraction task generalizability, we used T-Rex from\nKILT (Elsahar et al., 2018; Petroni et al., 2021); an\nLLM judge fine-tuned on NQ achieved a Kendall’s\ntau of 0.38 over both context relevance and answer\nrelevance scoring for T-Rex. Each cross-domain\nshift requires in-domain passages and few-shot\nquery examples for reconfiguring ARES judges.\n\n6\n\n5.4 Strengths and Limits of Cross-Domain\nApplications\nThe generalizability of the LLM judge used in\nARES is critical for deploying our framework in\nspecialized domains, particularly domains where\nin-domain queries, documents, and answers are difficult to gather. Therefore, we wanted to test how\nthe LLM judges used in ARES would be affected\nby three domain shifts: change in query type from\ntraining to test (e.g. NQ to FEVER), change in\ndocument type from training to test (e.g. NQ to\nMultiRC), and change in both query and document\ntype (e.g. NQ to ReCoRD).\nIn Table 6, we found that the fine-tuned LLM\njudges used in ARES proved successful in crossdomain applications. Across all settings, we found\nthat LLM judges in ARES had strong generalizability, even when only using 300 datapoints in our\nhuman preference validation set for PPI. Furthermore, we found that even when the LLM judge’s accuracy suffered in cross-domain applications, PPI\nhelped mitigate the loss in accuracy and still allow\n\nConclusion\n\nIn this work, we present ARES, a novel automated\nevaluation framework for retrieval-augmented generation (RAG). ARES offers a novel training\npipeline for fine-tuning lightweight LLM judges\non synthetically generated queries and answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG&quot;,
+      &quot;location&quot;: &quot;chars:33246:35191&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;succeeded&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>TOOL · bd4d15bdd6f8509f</small></summary><pre>{
+  &quot;id&quot;: &quot;bd4d15bdd6f8509f&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;TOOL&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;arguments&quot;: {
+      &quot;fragment_ids&quot;: [
+        &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+        &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;
+      ],
+      &quot;corpus&quot;: {
+        &quot;corpus_revision_id&quot;: &quot;visible-corpus-ac4933dbbdde&quot;,
+        &quot;collection_id&quot;: &quot;labestra-retrieval-2026-11-v1&quot;,
+        &quot;source_ids&quot;: [
+          &quot;acl:2024.naacl-long.20&quot;
+        ]
+      }
+    },
+    &quot;state_read&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0015633750008419156
+    }
+  },
+  &quot;output&quot;: {
+    &quot;result&quot;: [
+      {
+        &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;datasets. The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS. Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board. We selected GPT-3.5 instead of GPT-4 due to the lower financial costs required to run.\nFor PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset. The prompts used for the GPT-3.5 judges are included in Sections A.2, A.3, and A.4.\n\nused ARES with human annotation sets ranging\nin size from 25 to 400 and found that 150 is the\nminimum number required (Table 3). Second, we\nexplored whether GPT-4 generations could replace\nhuman annotations entirely, finding that GPT-4 is\nless good than humans in this role, though the idea\narguably has promise (Table 4).\n5.2 ARES Performance on AIS\n\nARES Split Prediction\nCorrect Positive/Negative Split\nARES Judge Accuracy\nEvaluation Set Size\nHuman Preference Data Size\n\nWoW\n\nCNN / DM\n\n0.478\n0.458\n62.5%\n707\n200\n\n0.835\n0.859\n84.0%\n510\n200\n\nTable 2: ARES Results on the AIS benchmark\n\nTo evaluate whether ARES can effectively gauge\nanswer faithfulness in real RAG systems, we tested\nARES on the AIS attribution benchmark (Rashkin\net al., 2022). In AIS, we selected the Wizards\nof Wikipedia (WoW) and CNN/DM datasets; the\n\nother benchmark datasets involve either table reasoning (ToTTo) or focus on passage summarization (QRECC) so we excluded them. In WoW\nand CNN/DM, each evaluation example includes\na query, a retrieved passage, and a generated answer (which is either faithful or non-attributed to\nthe retrieved passage).\nTable 2 summarizes our AIS results. We found\nthat ARES can effectively score the AIS datasets,&quot;,
+        &quot;location&quot;: &quot;chars:28497:30335&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG systems based\non context relevance, answer faithfulness, and answer relevance scores, beating the existing RAGAS\nautomated evaluation framework.\nARES is a flexible framework, and there may\nbe variants of it that are even more powerful than\nthe ones we explored here. Avenues to explore\ninclude GPT-4 as a replacement for human labeling\n(Table 4), more robust techniques for the synthetic\ndatasets used in fine-tuning LLM judges, utilizing\n\n345\n\nlogits in LLM judge prediction to improve PPI\nconfidence intervals, and testing more sophisticated\nLLMs as fine-tuned judges for ARES.\n\n7\n\nAlec Radford, Ilya Sutskever, and Dario Amodei.\n2020. Language models are few-shot learners.\n\nLimitations\n\nARES relies on a small set of annotations in the\nhuman preference validation set (roughly 150-300\ndatapoints but more is better). These annotations\noften require an annotator familiar with the RAG\nsystem’s domain application. While these annotations can be easy to generate for general-domain\napplications, more specialized domains, such as\nlaw, medicine, and finance, may require annotators\nwith specialized expertise.\nThe LLMs used in ARES benefit substantially\nfrom GPU-based hardware with substantial storage. In ARES, DeBERTa-v3-Large (304M) and\nFLAN-T5-XXL (11.3B) required GPUs with about\n32GB of memory to run, taking several hours for\nfine-tuning and generation, respectively. While\ncommercial GPUs are widely available, they are\nnot easily accessible to all NLP researchers and\npractitioners due to their costs.\nAdditionally, all of the datasets used in our evaluation of ARES are in English, a well-resourced\nlanguage with abundant annotations. Future work\nshould explore how ARES can be employed&quot;,
+        &quot;location&quot;: &quot;chars:34862:36890&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      },
+      {
+        &quot;fragment_id&quot;: &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;,
+        &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+        &quot;text&quot;: &quot;for CodeSearchNet. To test extraction task generalizability, we used T-Rex from\nKILT (Elsahar et al., 2018; Petroni et al., 2021); an\nLLM judge fine-tuned on NQ achieved a Kendall’s\ntau of 0.38 over both context relevance and answer\nrelevance scoring for T-Rex. Each cross-domain\nshift requires in-domain passages and few-shot\nquery examples for reconfiguring ARES judges.\n\n6\n\n5.4 Strengths and Limits of Cross-Domain\nApplications\nThe generalizability of the LLM judge used in\nARES is critical for deploying our framework in\nspecialized domains, particularly domains where\nin-domain queries, documents, and answers are difficult to gather. Therefore, we wanted to test how\nthe LLM judges used in ARES would be affected\nby three domain shifts: change in query type from\ntraining to test (e.g. NQ to FEVER), change in\ndocument type from training to test (e.g. NQ to\nMultiRC), and change in both query and document\ntype (e.g. NQ to ReCoRD).\nIn Table 6, we found that the fine-tuned LLM\njudges used in ARES proved successful in crossdomain applications. Across all settings, we found\nthat LLM judges in ARES had strong generalizability, even when only using 300 datapoints in our\nhuman preference validation set for PPI. Furthermore, we found that even when the LLM judge’s accuracy suffered in cross-domain applications, PPI\nhelped mitigate the loss in accuracy and still allow\n\nConclusion\n\nIn this work, we present ARES, a novel automated\nevaluation framework for retrieval-augmented generation (RAG). ARES offers a novel training\npipeline for fine-tuning lightweight LLM judges\non synthetically generated queries and answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG&quot;,
+        &quot;location&quot;: &quot;chars:33246:35191&quot;,
+        &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+      }
+    ],
+    &quot;state_write&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0016833329573273659
+    }
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>read_fragments <small>SPAN · a84f03cae42503c2</small></summary><pre>{
+  &quot;id&quot;: &quot;a84f03cae42503c2&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.764000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;read_fragments&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.0017595409881323576
+    }
+  },
+  &quot;output&quot;: [
+    {
+      &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;datasets. The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS. Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board. We selected GPT-3.5 instead of GPT-4 due to the lower financial costs required to run.\nFor PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset. The prompts used for the GPT-3.5 judges are included in Sections A.2, A.3, and A.4.\n\nused ARES with human annotation sets ranging\nin size from 25 to 400 and found that 150 is the\nminimum number required (Table 3). Second, we\nexplored whether GPT-4 generations could replace\nhuman annotations entirely, finding that GPT-4 is\nless good than humans in this role, though the idea\narguably has promise (Table 4).\n5.2 ARES Performance on AIS\n\nARES Split Prediction\nCorrect Positive/Negative Split\nARES Judge Accuracy\nEvaluation Set Size\nHuman Preference Data Size\n\nWoW\n\nCNN / DM\n\n0.478\n0.458\n62.5%\n707\n200\n\n0.835\n0.859\n84.0%\n510\n200\n\nTable 2: ARES Results on the AIS benchmark\n\nTo evaluate whether ARES can effectively gauge\nanswer faithfulness in real RAG systems, we tested\nARES on the AIS attribution benchmark (Rashkin\net al., 2022). In AIS, we selected the Wizards\nof Wikipedia (WoW) and CNN/DM datasets; the\n\nother benchmark datasets involve either table reasoning (ToTTo) or focus on passage summarization (QRECC) so we excluded them. In WoW\nand CNN/DM, each evaluation example includes\na query, a retrieved passage, and a generated answer (which is either faithful or non-attributed to\nthe retrieved passage).\nTable 2 summarizes our AIS results. We found\nthat ARES can effectively score the AIS datasets,&quot;,
+      &quot;location&quot;: &quot;chars:28497:30335&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;99d596950a22fce926c7cd5c88ddb67d1a561ad0d01135df6c3ccb881081ff03&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG systems based\non context relevance, answer faithfulness, and answer relevance scores, beating the existing RAGAS\nautomated evaluation framework.\nARES is a flexible framework, and there may\nbe variants of it that are even more powerful than\nthe ones we explored here. Avenues to explore\ninclude GPT-4 as a replacement for human labeling\n(Table 4), more robust techniques for the synthetic\ndatasets used in fine-tuning LLM judges, utilizing\n\n345\n\nlogits in LLM judge prediction to improve PPI\nconfidence intervals, and testing more sophisticated\nLLMs as fine-tuned judges for ARES.\n\n7\n\nAlec Radford, Ilya Sutskever, and Dario Amodei.\n2020. Language models are few-shot learners.\n\nLimitations\n\nARES relies on a small set of annotations in the\nhuman preference validation set (roughly 150-300\ndatapoints but more is better). These annotations\noften require an annotator familiar with the RAG\nsystem’s domain application. While these annotations can be easy to generate for general-domain\napplications, more specialized domains, such as\nlaw, medicine, and finance, may require annotators\nwith specialized expertise.\nThe LLMs used in ARES benefit substantially\nfrom GPU-based hardware with substantial storage. In ARES, DeBERTa-v3-Large (304M) and\nFLAN-T5-XXL (11.3B) required GPUs with about\n32GB of memory to run, taking several hours for\nfine-tuning and generation, respectively. While\ncommercial GPUs are widely available, they are\nnot easily accessible to all NLP researchers and\npractitioners due to their costs.\nAdditionally, all of the datasets used in our evaluation of ARES are in English, a well-resourced\nlanguage with abundant annotations. Future work\nshould explore how ARES can be employed&quot;,
+      &quot;location&quot;: &quot;chars:34862:36890&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    },
+    {
+      &quot;fragment_id&quot;: &quot;4984dca30df7b7834b9e11ff3c39360829c1efda150e074b7c28bd3b26da82e7&quot;,
+      &quot;source_id&quot;: &quot;acl:2024.naacl-long.20&quot;,
+      &quot;text&quot;: &quot;for CodeSearchNet. To test extraction task generalizability, we used T-Rex from\nKILT (Elsahar et al., 2018; Petroni et al., 2021); an\nLLM judge fine-tuned on NQ achieved a Kendall’s\ntau of 0.38 over both context relevance and answer\nrelevance scoring for T-Rex. Each cross-domain\nshift requires in-domain passages and few-shot\nquery examples for reconfiguring ARES judges.\n\n6\n\n5.4 Strengths and Limits of Cross-Domain\nApplications\nThe generalizability of the LLM judge used in\nARES is critical for deploying our framework in\nspecialized domains, particularly domains where\nin-domain queries, documents, and answers are difficult to gather. Therefore, we wanted to test how\nthe LLM judges used in ARES would be affected\nby three domain shifts: change in query type from\ntraining to test (e.g. NQ to FEVER), change in\ndocument type from training to test (e.g. NQ to\nMultiRC), and change in both query and document\ntype (e.g. NQ to ReCoRD).\nIn Table 6, we found that the fine-tuned LLM\njudges used in ARES proved successful in crossdomain applications. Across all settings, we found\nthat LLM judges in ARES had strong generalizability, even when only using 300 datapoints in our\nhuman preference validation set for PPI. Furthermore, we found that even when the LLM judge’s accuracy suffered in cross-domain applications, PPI\nhelped mitigate the loss in accuracy and still allow\n\nConclusion\n\nIn this work, we present ARES, a novel automated\nevaluation framework for retrieval-augmented generation (RAG). ARES offers a novel training\npipeline for fine-tuning lightweight LLM judges\non synthetically generated queries and answers.\nARES can evaluate each component of a RAG system separately to help improve system understanding and create targeted solutions, and it requires\nonly minimal human annotations. For the eight different datasets in KILT, SuperGLUE, and AIS requiring RAG-based solutions, we found that ARES\ncan accurately score and rank RAG&quot;,
+      &quot;location&quot;: &quot;chars:33246:35191&quot;,
+      &quot;snapshot_sha256&quot;: &quot;3b68be73b7e1285b8f3944e009af3d9ec67d021646b4321033b1ebd1f6cfe445&quot;
+    }
+  ],
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;succeeded&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details><details><summary>extractive_answer <small>SPAN · e9c834f500d1f808</small></summary><pre>{
+  &quot;id&quot;: &quot;e9c834f500d1f808&quot;,
+  &quot;trace_id&quot;: &quot;0e6e63361d5b74d6be3cb6370a651ae9&quot;,
+  &quot;start_time&quot;: &quot;2026-12-15T14:01:46.765000Z&quot;,
+  &quot;end_time&quot;: &quot;2026-12-15T14:01:46.765000Z&quot;,
+  &quot;project_id&quot;: &quot;[REDACTED]&quot;,
+  &quot;parent_observation_id&quot;: &quot;aa391a159fd095e8&quot;,
+  &quot;type&quot;: &quot;SPAN&quot;,
+  &quot;is_root_observation&quot;: false,
+  &quot;name&quot;: &quot;extractive_answer&quot;,
+  &quot;level&quot;: &quot;DEFAULT&quot;,
+  &quot;status_message&quot;: &quot;&quot;,
+  &quot;version&quot;: &quot;&quot;,
+  &quot;environment&quot;: &quot;default&quot;,
+  &quot;bookmarked&quot;: false,
+  &quot;public&quot;: false,
+  &quot;user_id&quot;: &quot;&quot;,
+  &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-15T14:01:47.633000Z&quot;,
+  &quot;input&quot;: {
+    &quot;input&quot;: null,
+    &quot;state&quot;: {
+      &quot;steps&quot;: 2,
+      &quot;llm_calls&quot;: 0,
+      &quot;search_calls&quot;: 1,
+      &quot;read_calls&quot;: 1,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 0,
+        &quot;llm_calls&quot;: 0,
+        &quot;search_calls&quot;: 1,
+        &quot;steps&quot;: 2,
+        &quot;cost&quot;: 0.0,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      &quot;measurement_complete&quot;: true,
+      &quot;duration_seconds&quot;: 0.002221332979388535
+    }
+  },
+  &quot;output&quot;: {
+    &quot;quotes&quot;: [
+      {
+        &quot;claim_id&quot;: &quot;q1&quot;,
+        &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;start&quot;: 10,
+        &quot;end&quot;: 163,
+        &quot;score&quot;: 0.6931471805599453
+      },
+      {
+        &quot;claim_id&quot;: &quot;q2&quot;,
+        &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;start&quot;: 164,
+        &quot;end&quot;: 329,
+        &quot;score&quot;: 0.6931471805599453
+      },
+      {
+        &quot;claim_id&quot;: &quot;q3&quot;,
+        &quot;fragment_id&quot;: &quot;48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94&quot;,
+        &quot;start&quot;: 417,
+        &quot;end&quot;: 531,
+        &quot;score&quot;: 0.6931471805599453
+      }
+    ]
+  },
+  &quot;metadata&quot;: {
+    &quot;experiment_id&quot;: &quot;kt4-v1&quot;,
+    &quot;mode&quot;: &quot;live&quot;,
+    &quot;repeat_index&quot;: 1,
+    &quot;split&quot;: &quot;visible&quot;,
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;case_id&quot;: &quot;visible-24&quot;,
+    &quot;run_id&quot;: &quot;kt4-v1-visible-baseline-r1-visible-24&quot;,
+    &quot;session_id&quot;: &quot;kt4-v1-visible-baseline-r1&quot;,
+    &quot;event_type&quot;: &quot;state&quot;,
+    &quot;scope.attributes.public_key&quot;: &quot;[REDACTED]&quot;,
+    &quot;scope.version&quot;: &quot;5.3.0&quot;,
+    &quot;scope.name&quot;: &quot;langfuse-sdk&quot;,
+    &quot;resourceAttributes.service.name&quot;: &quot;unknown_service:python&quot;,
+    &quot;resourceAttributes.service.instance.id&quot;: &quot;b8fa1e19-45f1-41f5-80a2-3838971b8e8c&quot;,
+    &quot;resourceAttributes.telemetry.sdk.version&quot;: &quot;1.46.1&quot;,
+    &quot;resourceAttributes.telemetry.sdk.name&quot;: &quot;opentelemetry&quot;,
+    &quot;resourceAttributes.telemetry.sdk.language&quot;: &quot;python&quot;
+  },
+  &quot;model&quot;: &quot;&quot;,
+  &quot;internal_model_id&quot;: &quot;&quot;,
+  &quot;model_parameters&quot;: {},
+  &quot;usage_details&quot;: {},
+  &quot;cost_details&quot;: {},
+  &quot;prompt_id&quot;: &quot;&quot;,
+  &quot;prompt_name&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    &quot;kt4-v1&quot;,
+    &quot;mode:live&quot;,
+    &quot;split:visible&quot;,
+    &quot;variant:baseline&quot;
+  ],
+  &quot;release&quot;: &quot;&quot;,
+  &quot;input_usage&quot;: 0,
+  &quot;output_usage&quot;: 0,
+  &quot;total_usage&quot;: 0,
+  &quot;completion_start_time&quot;: null,
+  &quot;total_cost&quot;: null,
+  &quot;usage_pricing_tier_name&quot;: null,
+  &quot;prompt_version&quot;: null,
+  &quot;latency&quot;: null,
+  &quot;time_to_first_token&quot;: null,
+  &quot;model_id&quot;: null,
+  &quot;input_price&quot;: null,
+  &quot;output_price&quot;: null,
+  &quot;total_price&quot;: null,
+  &quot;trace_name&quot;: null,
+  &quot;input_cost&quot;: null,
+  &quot;output_cost&quot;: null,
+  &quot;usage_pricing_tier_id&quot;: null
+}</pre><div class="children"></div></details></div></details></html>

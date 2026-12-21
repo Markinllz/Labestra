@@ -1,0 +1,17 @@
+[project]
+name = "labestra"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+kt4 = [
+    "openai",
+    "pydantic",
+    "langfuse",
+    "ir-measures",
+    "tiktoken",
+    "tenacity",
+]
+
+demo = ["openai", "pydantic", "langfuse", "ir-measures", "tiktoken", "tenacity", "streamlit==1.68.0"]

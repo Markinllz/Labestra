@@ -4,7 +4,7 @@ export default function ({parentElement, data}) {
   const info = parentElement.querySelector(".info")
   root.replaceChildren()
   const {steps, papers} = data
-  const h = Math.max(330, papers.length * 61 + 50)
+  const h = Math.max(330, Math.max(steps.length, papers.length) * 61 + 50)
   root.style.height = h + "px"
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
   svg.setAttribute("viewBox", "0 0 800 " + h)

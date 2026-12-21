@@ -2,8 +2,8 @@
 title: Labestra
 description: Локальное исследование литературы и проверка научных источников.
 references:
-  "docs/RUNNING.md": "93847f39269b3ccb69a873bba6b2f98aaadf28cb69db4b5f6fbb78761b2816ab"
-  "pyproject.toml": "0181d5e16d146ea1bd8beaaf1a2ac6f68ce66b2be3eee8bb170a5f006e1e789b"
+  "docs/RUNNING.md": "27c9b043f3a3254f5c3979a2d1c5357274bbbfce4f563d6be575d9cd3db84f65"
+  "pyproject.toml": "8fcbd1ff6b523fcd02e4e899eee443122c918a94a8ca5a1464df0c1b278caf88"
   "run.sh": "f3e1acc0e171592f1de5cb5296e73c1b413fb69b30cdc58ca50680d1d3a70ab9"
 ---
 
@@ -55,7 +55,10 @@ uv sync --locked --extra demo
 ./run.sh demo
 ```
 
-Откройте `http://localhost:8501`, выберите в боковом меню «Сегментация видео»
+Для обзора с моделью выберите в боковом меню **Deep Research · Qwen**.
+[Настройка OpenRouter, источники и лимиты](docs/RUNNING.md#deep-research-на-qwen).
+
+Для локального обзора откройте адрес из терминала, выберите «Сегментация видео»
 и нажмите **Deep Research**. Либо задайте свой вопрос и английские ключевые слова.
 
 - Сверьте обзор с цитатами. В графе выберите запрос или статью, чтобы увидеть связи.
@@ -69,6 +72,12 @@ uv sync --locked --extra demo
 
 Воспроизводимые эксперименты КТ3 и КТ4 используют исходную коллекцию ACL.
 Веб-библиотека расширена отдельно. Показатели ниже относятся к исходным экспериментам.
+
+## Примеры ответов Qwen
+
+[25 вопросов, ответов и оценок](examples/Qwen-25-примеров.md) из DeepResearch Bench,
+ResearchQA и ScholarQA-CS2. Подборка получена в отдельном эксперименте.
+Оценки относятся к приведённым ответам и не измеряют качество режима Qwen в Labestra.
 
 ## Результаты
 

@@ -508,6 +508,7 @@ source = { virtual = "." }
 
 [package.optional-dependencies]
 demo = [
+    { name = "httpx" },
     { name = "ir-measures" },
     { name = "langfuse" },
     { name = "openai" },
@@ -527,6 +528,7 @@ kt4 = [
 
 [package.metadata]
 requires-dist = [
+    { name = "httpx", marker = "extra == 'demo'" },
     { name = "ir-measures", marker = "extra == 'demo'" },
     { name = "ir-measures", marker = "extra == 'kt4'" },
     { name = "langfuse", marker = "extra == 'demo'" },

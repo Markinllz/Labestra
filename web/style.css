@@ -1,0 +1,23 @@
+<style>
+.stMainBlockContainer {max-width:1170px; padding:4.7rem 3rem 4rem}
+[data-testid="stSidebar"] {background:#f1f5f3;border-right:1px solid #dfe9e6}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:2rem}
+[data-testid="stForm"] {background:white;border:1px solid #d3e1df;box-shadow:0 4px 15px #173e3d06;padding:1.3rem;border-radius:16px}
+[data-testid="stForm"] label p {font-weight:550;color:#324d4d}
+.stApp h1 {font-size:2.65rem;letter-spacing:-.045em;font-weight:650;color:#112f34;line-height:1.12}
+.stApp h2,.stApp h3 {letter-spacing:-.025em;color:#14393b}
+.query {color:#526d69;font-size:14px;overflow-wrap:anywhere}
+.brand:before {content:"";display:inline-block;width:28px;height:28px;background:radial-gradient(circle at 34% 63%,#fff 2px,transparent 3px),radial-gradient(circle at 67% 63%,#fff 2px,transparent 3px),radial-gradient(circle at 50% 35%,#b3f5dd 3px,transparent 4px),#0e605a;border-radius:8px}
+.brand {display:flex;align-items:center;gap:10px;color:#103c3b;font-size:24px;letter-spacing:-1px;font-weight:700;margin-bottom:16px}
+.eyebrow {letter-spacing:1.7px;font-size:11px;font-weight:700;color:#08796b;text-transform:uppercase;margin-bottom:4px}
+.statline {display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.statline>div {border-left:2px solid #69b5a7;padding:0 18px 0 12px;flex:1;min-width:98px;font-size:13px;color:#556c6b}
+.statline b {font-size:24px;display:block;color:#103c3b;line-height:1.25}
+.stTabs [role=tablist] {gap:22px}
+.stTabs button[role=tab] p {font-weight:550;font-size:15px}
+@media(max-width:740px) {
+.stMainBlockContainer {padding:4.5rem 1rem}
+.stApp h1 {font-size:2rem}
+.stTabs [role=tablist] {gap:12px}
+}
+</style>

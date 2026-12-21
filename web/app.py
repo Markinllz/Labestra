@@ -1,11 +1,11 @@
-"""Web entrypoint: real local search, manual corpus selection, bounded J2."""
+"""Local paper research, lab notebook and optional bounded J2 answers."""
 
 import atexit
-from dataclasses import asdict
 import hmac
 import json
 import os
 from pathlib import Path
+from html import escape
 import sys
 from urllib.parse import urlsplit
 
@@ -13,7 +13,11 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from labestra.demo import LiveBudget, bundle, execute, open_data, saved_example
+from labestra.demo import LiveBudget, bundle, execute, saved_example
+from labestra.library import library
+from labestra.notebook import start, restore
+from labestra.research import Request, research
+from web import workspace as ui
 from labestra.kt4.telemetry import client_from_env
 from labestra.schemas import ToolFailure
 from labestra.runner import ROOT, publish
@@ -51,6 +55,7 @@ def clear_results():
 def remember(record):
     variant = record['result']['variant']
     st.session_state.setdefault('records', {})[variant] = record
+    current()[0].log('Ответ', f"{variant} · {record['result']['status']} · {record['result']['run_id']}")
     try:
         publish(ROOT / 'runs/local/web' / record['result']['run_id'], record['payload'])
     except OSError:
@@ -106,79 +111,34 @@ def show_record(record):
             st.write(event['name'], event.get('event_type', ''), event.get('output') or event.get('error') or '')
 
 
-st.title('Labestra')
-st.write('Найдите научные статьи, выберите источники и проверьте основания ответа.')
-st.caption('Поиск работает по локальной коллекции. Статьи на английском; поисковую фразу задаём явно.')
-
-raw = None
-try:
-    raw, corpora, cases, sources, manifest, warnings = open_data()
-    source_map = {s.source_id: s for s in sources}
-    example = next(c for c in cases if c.case_id == 'dev-04')
-    st.session_state.setdefault('records', {})
-    if 'record' in st.session_state:
-        previous = st.session_state.pop('record')
-        st.session_state['records'][previous['result']['variant']] = previous
-    st.session_state.setdefault('question', example.question)
-    st.session_state.setdefault('query', example.search_query)
-    with st.form('search'):
-        st.text_area('Вопрос', key='question', max_chars=10000)
-        st.text_input('Поисковая фраза на английском', key='query', max_chars=2000)
-        submitted = st.form_submit_button('Найти статьи', type='primary')
-    if submitted:
-        clear_results()
-        st.session_state.pop('selected_sources', None)
-        if not st.session_state.query.strip() or not st.session_state.question.strip():
-            st.warning('Введите вопрос и поисковую фразу.')
-            st.session_state.pop('search_result', None)
-        else:
-            hits = raw.search_sources(st.session_state.query, {}, manifest['collection_id'])
-            st.session_state.search_result = {
-                'question': st.session_state.question.strip(), 'query': st.session_state.query.strip(),
-                'ids': [s.source_id for s in hits]}
-    search = st.session_state.get('search_result')
-    if search:
-        st.subheader('Источники')
-        st.caption('Выберите статьи для ответа. Сохраните корпус, чтобы повторно использовать тот же набор.')
-        if not search['ids']:
-            st.info('По этой фразе источники не найдены. Уточните запрос.')
-        else:
-            availability = {'full_text': 'полный текст', 'abstract': 'только аннотация', 'metadata': 'только метаданные'}
-            chosen = st.multiselect('Корпус ответа', search['ids'], default=search['ids'][:1],
-                format_func=lambda sid: source_map[sid].title + ' · ' + availability[source_map[sid].availability],
-                key='selected_sources', on_change=clear_results)
-            with st.expander('Порядок найденных статей'):
-                for rank, sid in enumerate(search['ids'], 1):
-                    source = source_map[sid]
-                    st.write(f'{rank}. {source.title}')
-                    st.caption(sid + ' · ' + availability[source.availability])
-                    source_link(asdict(source))
-            st.download_button('Скачать выбранный корпус', json.dumps({
-                'collection_id': manifest['collection_id'], 'source_ids': chosen,
-                'question': search['question'], 'search_query': search['query']}, ensure_ascii=False, indent=2),
-                file_name='labestra-corpus.json', mime='application/json', disabled=not chosen)
-            st.subheader('Ответ по выбранным источникам')
-            if st.button('Получить цитаты', disabled=not chosen):
-                with st.spinner('Читаем фрагменты…'):
-                    remember(execute(search['question'], search['query'], chosen))
-            with st.expander('Подготовить ответ с моделью'):
-                configured = all(os.environ.get(n) for n in ('LABESTRA_API_KEY', 'LANGFUSE_BASE_URL',
-                    'LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE'))
-                st.caption('Ответ требует проверки человеком. Лимит одного запуска — $0.05; максимум два вызова, включая исправление.')
-                access = st.text_input('Код доступа к генерации', type='password', key='live_access', max_chars=256)
-                if not configured:
-                    st.info('Live-генерация не подключена. Поиск, цитаты и сохранённый пример доступны.')
-                if st.button('Подготовить ответ', disabled=not chosen or not configured):
-                    if not hmac.compare_digest(access.encode(), os.environ.get('LABESTRA_DEMO_ACCESS_CODE', '').encode()):
-                        st.error('Неверный код доступа.')
-                    else:
-                        client = telemetry_client()
-                        try:
-                            with st.spinner('Готовим ответ и сохраняем trace…'):
-                                remember(execute(search['question'], search['query'], chosen,
-                                    live=True, client=client, budget=live_budget()))
-                        finally:
-                            client.flush()
+def answers(request, chosen):
+    st.download_button('Скачать выбранный корпус', json.dumps({
+        'collection_id': library().collection_id, 'source_ids': chosen,
+        'question': request.question, 'search_query': request.query}, ensure_ascii=False, indent=2),
+        file_name='labestra-corpus.json', mime='application/json', disabled=not chosen)
+    st.subheader('Ответ по выбранным источникам')
+    if st.button('Получить цитаты', disabled=not chosen):
+        with st.spinner('Читаем фрагменты…'):
+            remember(execute(request.question, request.query, chosen))
+    with st.expander('Подготовить ответ с моделью'):
+        configured = all(os.environ.get(n) for n in ('LABESTRA_API_KEY', 'LANGFUSE_BASE_URL',
+            'LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE'))
+        st.caption('Эта кнопка отправляет вопрос и фрагменты настроенной модели и в Langfuse. '
+                   'Ответ требует проверки человеком. Лимит одного запуска — $0.05; максимум два вызова, включая исправление.')
+        access = st.text_input('Код доступа к генерации', type='password', key='live_access', max_chars=256)
+        if not configured:
+            st.info('Live-генерация не подключена. Поиск, цитаты и сохранённый пример доступны.')
+        if st.button('Подготовить ответ', disabled=not chosen or not configured):
+            if not hmac.compare_digest(access.encode(), os.environ.get('LABESTRA_DEMO_ACCESS_CODE', '').encode()):
+                st.error('Неверный код доступа.')
+            else:
+                client = telemetry_client()
+                try:
+                    with st.spinner('Готовим ответ и сохраняем trace…'):
+                        remember(execute(request.question, request.query, chosen,
+                            live=True, client=client, budget=live_budget()))
+                finally:
+                    client.flush()
     records = st.session_state['records']
     if len(records) == 2:
         model_column, quote_column = st.columns(2)
@@ -191,8 +151,165 @@ try:
     with st.expander('Сохранённый пример ответа модели'):
         if st.button('Открыть сохранённый dev-пример'):
             show_record(saved_example())
+
+
+state = st.session_state
+SCOPES = {'all': 'Вся библиотека', 'arxiv': 'Computer vision', 'acl': 'NLP и поиск'}
+EXAMPLES = [
+    ('Стратегии RocketQA', 'Какие три стратегии обучения предлагает RocketQA?',
+     'RocketQA technical contributions', 'acl'),
+    ('Сегментация видео', 'Как сохранить точность масок при перекрытии объектов в видео?',
+     'video object segmentation motion memory', 'arxiv'),
+    ('Генерация видео', 'Как оценить согласованность кадров при генерации видео?',
+     'video generation temporal consistency diffusion', 'arxiv'),
+    ('Оценка RAG', 'Какие метрики используют для оценки достоверности RAG?',
+     'RAG faithfulness evaluation', 'acl'),
+]
+
+
+def current():
+    return state.studies[state.active]
+
+
+def fill(question, query, scope):
+    state.question, state.query, state.scope = question, query, scope
+
+
+def activate(index):
+    if state.get('active') is not None:
+        state.outputs[state.active] = state.records
+    state.active = index
+    state.records = state.outputs.get(index, {})
+    project, _ = current()
+    state.selected_sources = project.selected.copy()
+    req = project.request
+    fill(req.question, req.query, req.scope)
+    # Drop transient controls so one project cannot inherit another project’s decisions.
+    for key in list(state):
+        if key.startswith(('task-', 'state-', 'why-', 'journal-', 'reader-', 'scenario-')):
+            state.pop(key)
+
+
+def select_project():
+    activate(state.picker)
+
+
+def add_project(pair):
+    state.studies.append(pair)
+    activate(len(state.studies) - 1)
+    state.picker = state.active
+
+
+def update_sources():
+    project, _ = current()
+    project.log('Корпус', ', '.join(state.selected_sources) or 'Выбор снят')
+    project.selected = state.selected_sources.copy()
+    clear_results()
+
+
+def sidebar():
+    with st.sidebar:
+        st.html('<div class="brand">Labestra</div>')
+        data = library()
+        ui.stats([(len(data.sources), 'статей'), (len(data.authors), 'по CV')])
+        if state.studies:
+            labels = [f'{i+1}. ' + study[0].request.question[:70] for i, study in enumerate(state.studies)]
+            st.selectbox('Исследования в сессии', list(range(len(state.studies))),
+                         format_func=labels.__getitem__,
+                         key='picker', on_change=select_project)
+        with st.expander('Открыть проект'):
+            upload = st.file_uploader('Файл Labestra', type='json', max_upload_size=8)
+            if st.button('Восстановить', disabled=not upload):
+                try:
+                    state.pending = restore(upload.getvalue())
+                    st.rerun()
+                except (ValueError, ToolFailure):
+                    st.error('Проверьте формат файла и версию коллекции.')
+        st.divider()
+        st.caption('ПРИМЕРЫ ИССЛЕДОВАНИЙ')
+        for label, question, query, scope in EXAMPLES:
+            st.button(label, on_click=fill, args=(question, query, scope), width='stretch')
+        st.caption('Поиск выполняется локально. Примеры подставляют вопрос и ключевые слова.')
+
+
+def main():
+    st.html((ROOT / 'web/style.css').read_text())
+    state.setdefault('studies', [])
+    state.setdefault('outputs', {})
+    state.setdefault('records', {})
+    if 'question' not in state:
+        fill(*EXAMPLES[0][1:3], 'all')
+    if 'pending' in state:
+        add_project(state.pop('pending'))
+    sidebar()
+    st.html('<div class="eyebrow">Локальная библиотека</div>')
+    if not state.studies:
+        st.title('Исследование литературы')
+        st.write('Соберите обзор по статьям, сопоставьте результаты и наметьте следующую проверку.')
+    with st.expander('Новый поиск', expanded=not state.studies or state.question != current()[0].request.question):
+        with st.form('search', border=False):
+            st.text_input('Исследовательский вопрос', key='question', max_chars=10000)
+            a, b = st.columns([2, 1])
+            a.text_input('Ключевые слова на английском', key='query', max_chars=1000)
+            b.selectbox('Коллекция', list(SCOPES), format_func=SCOPES.get, key='scope')
+            with st.container(horizontal=True):
+                deep = st.form_submit_button('Deep Research', type='primary', icon=':material/hub:')
+                quick = st.form_submit_button('Найти статьи', icon=':material/search:')
+            st.caption('Deep Research расширяет запрос по названиям статей и ищет ограничения. '
+                       'Обычный поиск выполняет один запрос.')
+    if quick or deep:
+        try:
+            request = Request(question=state.question, query=state.query, deep=deep, scope=state.scope)
+            with st.spinner('Сопоставляем статьи и проверяем фрагменты…'):
+                review = research(request)
+            state.pending = (start(review), review)
+            st.rerun()
+        except (ValueError, ToolFailure):
+            st.warning('Введите вопрос и поисковую фразу до 100 слов.')
+            return
+    if not state.studies:
+        st.subheader('В библиотеке')
+        st.caption('Откройте раздел и выберите работу, чтобы найти связанные публикации.')
+        for scope, name in [('arxiv', 'Computer vision'), ('acl', 'NLP и поиск')]:
+            papers = [s for s in library().sources.values() if s.source_id.startswith(scope + ':')]
+            with st.expander(f'{name} · {len(papers)}'):
+                for s in papers:
+                    st.button(s.title, key=s.source_id, type='tertiary', on_click=fill,
+                              args=('Какие методы и ограничения описаны в работе «' + s.title + '»?',
+                                    s.title, scope))
+        return
+    project, review = current()
+    st.html('<h3>' + escape(project.request.question) + '</h3>')
+    mode = 'Deep Research' if project.request.deep else 'Поиск'
+    st.html('<div class="query">' + mode + ' · ' + SCOPES[project.request.scope] +
+            ' · ' + escape(project.request.query) + '</div>')
+    if review.ids:
+        with st.expander(f'Изменить корпус · выбрано {len(project.selected)} из {len(review.ids)} работ'):
+            st.multiselect('Работы для анализа', review.ids, format_func=ui.title,
+                           key='selected_sources', on_change=update_sources)
+        tabs = st.tabs(['Обзор', 'Граф поиска', 'Сравнение', 'Гипотезы', 'Журнал лаборанта', 'Ответ и цитаты', 'Чтение'],
+                       key='views-' + str(state.active))
+        with tabs[0]:
+            ui.overview(project, review)
+        with tabs[1]:
+            ui.graph(project, review)
+        with tabs[2]:
+            ui.compare(project, review)
+        with tabs[3]:
+            ui.hypotheses(project, review)
+        with tabs[5]:
+            answers(project.request, project.selected)
+        with tabs[6]:
+            ui.reader(project, review)
+        with tabs[4]:
+            ui.journal(project, review)
+    else:
+        st.info('Совпадений нет. Попробуйте другие ключевые слова или расширьте коллекцию.')
+        ui.journal(project, review)
+    ui.downloads(project, review)
+
+
+try:
+    main()
 except (ValueError, OSError, ToolFailure):
-    st.error('Не удалось выполнить операцию. Проверьте данные, настройки и доступность API; секреты не выводятся.')
-finally:
-    if raw is not None:
-        raw.close()
+    st.error('Операция не выполнена. Проверьте настройки и данные. Содержимое секретов скрыто.')

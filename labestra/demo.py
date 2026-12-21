@@ -13,8 +13,9 @@ from threading import Lock
 import uuid
 import zipfile
 
-from .data import load_fragments
-from .runner import ROOT, encoded, prepare
+from .data import load_cases
+from .library import library
+from .runner import ROOT, encoded
 from .schemas import Case, Corpus, Limits
 from .kt4.contracts import RunMetadata
 from .kt4.runner import run_one
@@ -26,7 +27,10 @@ def configuration():
 
 
 def open_data():
-    return prepare(ROOT, configuration(), 'eval/dev/tasks.jsonl')
+    data = library()
+    cases = load_cases(ROOT / 'eval/dev/tasks.jsonl')
+    return (data.index(configuration()['search']), {}, cases, list(data.sources.values()),
+            {'collection_id': data.collection_id}, [])
 
 
 def selected_corpus(source_ids, sources, collection_id):
@@ -90,8 +94,9 @@ def execute(question, query, source_ids, *, live=False, client=None, budget=None
         finally:
             if live:
                 budget.settle(reservation, cost)
-        fragments = {f.fragment_id: asdict(f) for f in load_fragments(ROOT / 'data/fragments.jsonl')}
         evidence_ids = {e.fragment_id for c in result.claims for e in c.evidence}
+        fragments = {f.fragment_id: asdict(f) for sid in source_ids
+                     for f in library().passages.get(sid, []) if f.fragment_id in evidence_ids}
         payload['evidence.json'] = encoded({fid: fragments[fid] for fid in evidence_ids})
         payload['sources.json'] = encoded({s.source_id: asdict(s) for s in sources if s.source_id in source_ids})
         payload['demo.json'] = encoded({'purpose': 'interactive demonstration; not the frozen KT4 experiment',

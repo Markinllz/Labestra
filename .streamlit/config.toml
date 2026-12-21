@@ -6,4 +6,7 @@ headless = true
 
 [theme]
 base = "light"
-primaryColor = "#087E8B"
+primaryColor = "#08796B"
+textColor = "#173536"
+backgroundColor = "#FCFDFB"
+secondaryBackgroundColor = "#F1F5F3"

@@ -126,7 +126,7 @@ def saved_example():
 def launch():
     """Load only server settings from the local .env, without shell expansion."""
     allowed = {'LABESTRA_API_KEY', 'LANGFUSE_BASE_URL', 'LANGFUSE_PUBLIC_KEY',
-               'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE'}
+               'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE', 'LABESTRA_QWEN_MODEL', 'LABESTRA_S2_KEY'}
     env = ROOT / '.env'
     if env.is_file():
         for line in env.read_text(encoding='utf-8').splitlines():

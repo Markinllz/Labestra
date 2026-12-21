@@ -26,7 +26,7 @@ st.set_page_config(page_title='Labestra — научные источники', 
 
 # Only server-controlled settings are copied; user input never selects an endpoint/key.
 for name in ('LABESTRA_API_KEY', 'LANGFUSE_BASE_URL', 'LANGFUSE_PUBLIC_KEY',
-             'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE'):
+             'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE', 'LABESTRA_QWEN_MODEL', 'LABESTRA_S2_KEY'):
     try:
         value = st.secrets.get(name)
     except (FileNotFoundError, st.errors.StreamlitSecretNotFoundError):
@@ -209,7 +209,6 @@ def update_sources():
 
 def sidebar():
     with st.sidebar:
-        st.html('<div class="brand">Labestra</div>')
         data = library()
         ui.stats([(len(data.sources), 'статей'), (len(data.authors), 'по CV')])
         if state.studies:
@@ -241,6 +240,17 @@ def main():
         fill(*EXAMPLES[0][1:3], 'all')
     if 'pending' in state:
         add_project(state.pop('pending'))
+    with st.sidebar:
+        st.html('<div class="brand">Labestra</div>')
+        mode = st.radio('Режим', ['Локальная библиотека', 'Deep Research · Qwen'])
+    if mode == 'Deep Research · Qwen':
+        from web.deep import page
+        # Streamlit removes widget state when the local form is hidden.
+        for name in ('question', 'query', 'scope', 'picker', 'selected_sources'):
+            if name in state:
+                state[name] = state[name]
+        page(state.question)
+        return
     sidebar()
     st.html('<div class="eyebrow">Локальная библиотека</div>')
     if not state.studies:

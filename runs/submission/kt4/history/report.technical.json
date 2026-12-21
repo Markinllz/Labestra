@@ -1,0 +1,6148 @@
+{
+  "rubric_version": "kt4-v1",
+  "rubric_sha256": "ca25e3a94b0c9052c9c31fbcf9508536406497dbdb114af0ae7f57f38bb1a562",
+  "coverage": {
+    "expected": 216,
+    "recorded": 216,
+    "unique_slots": 216,
+    "missing": 0,
+    "extra_attempts": 0,
+    "usage_unknown": 0,
+    "statuses": {
+      "completed": 203,
+      "needs_clarification": 12,
+      "failed": 1
+    },
+    "by_split": {
+      "visible": {
+        "expected": 144,
+        "recorded": 144,
+        "unique_slots": 144
+      },
+      "holdout": {
+        "expected": 72,
+        "recorded": 72,
+        "unique_slots": 72
+      }
+    },
+    "excluded": {},
+    "export_sha256": "bd52a4a37939078e98c615fa6a46a586c71dff53c23da4b08a8d016e78baa5ee",
+    "experiment_id": "kt4-v1",
+    "experiment_sha256": "55e5fcb1cae081fbabe13a87c9968f082a20e2c6c3b3e3bb09fcd76610ad964a"
+  },
+  "groups": {
+    "visible": {
+      "baseline": {
+        "all": {
+          "runs": 72,
+          "statuses": {
+            "completed": 66,
+            "needs_clarification": 6
+          },
+          "completed": {
+            "numerator": 66,
+            "denominator": 72,
+            "value": 0.9166666666666666
+          },
+          "refusal": {
+            "numerator": 0,
+            "denominator": 72,
+            "value": 0.0
+          },
+          "clarification": {
+            "numerator": 6,
+            "denominator": 72,
+            "value": 0.08333333333333333
+          },
+          "escalation": {
+            "numerator": 0,
+            "denominator": 72,
+            "value": 0.0
+          },
+          "tool_error": {
+            "numerator": 0,
+            "denominator": 102,
+            "value": 0.0
+          },
+          "ttft_seconds": {
+            "n": 0,
+            "median": null,
+            "p95": null
+          },
+          "missing_ttft": 0,
+          "e2e_seconds": {
+            "n": 72,
+            "median": 0.0023601874709129333,
+            "p95": 0.004240625072270632
+          },
+          "human_wait_seconds": {
+            "n": 72,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "nonhuman_seconds": {
+            "n": 72,
+            "median": 0.0023601874709129333,
+            "p95": 0.004240625072270632
+          },
+          "steps": {
+            "n": 72,
+            "median": 1.5,
+            "p95": 2,
+            "mean": 1.4166666666666667
+          },
+          "usage_unknown": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_unknown": 0,
+          "costs": {
+            "USD": {
+              "n": 72,
+              "subtotal": 0.0,
+              "per_task": 0.0
+            }
+          },
+          "empty_gold": 0,
+          "empty_rankings": 0,
+          "quality": {
+            "recall_at_20": {
+              "numerator": 30.0,
+              "denominator": 30,
+              "value": 1.0
+            },
+            "precision_at_k": {
+              "numerator": 2.3348039215686276,
+              "denominator": 30,
+              "value": 0.07782679738562091
+            },
+            "action_correct": {
+              "numerator": 66,
+              "denominator": 72,
+              "value": 0.9166666666666666
+            },
+            "claim_correctness": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "gold_coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "evidence_entailment": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "accepted": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "repeats": [
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 22,
+              "needs_clarification": 2
+            },
+            "completed": {
+              "numerator": 22,
+              "denominator": 24,
+              "value": 0.9166666666666666
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 0.0024854375515133142,
+              "p95": 0.004196583991870284
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 0.0024854375515133142,
+              "p95": 0.004196583991870284
+            },
+            "steps": {
+              "n": 24,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.4166666666666667
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 22,
+                "denominator": 24,
+                "value": 0.9166666666666666
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 22,
+              "needs_clarification": 2
+            },
+            "completed": {
+              "numerator": 22,
+              "denominator": 24,
+              "value": 0.9166666666666666
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 0.002241042035166174,
+              "p95": 0.004090916947461665
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 0.002241042035166174,
+              "p95": 0.004090916947461665
+            },
+            "steps": {
+              "n": 24,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.4166666666666667
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 22,
+                "denominator": 24,
+                "value": 0.9166666666666666
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 22,
+              "needs_clarification": 2
+            },
+            "completed": {
+              "numerator": 22,
+              "denominator": 24,
+              "value": 0.9166666666666666
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 0.002353895513806492,
+              "p95": 0.004240625072270632
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 0.002353895513806492,
+              "p95": 0.004240625072270632
+            },
+            "steps": {
+              "n": 24,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.4166666666666667
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 22,
+                "denominator": 24,
+                "value": 0.9166666666666666
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          }
+        ],
+        "spread": {
+          "refusal": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "min": 0.08333333333333333,
+            "max": 0.08333333333333333
+          },
+          "escalation": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "tool_error": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "completed": {
+            "n": 3,
+            "min": 0.9166666666666666,
+            "max": 0.9166666666666666
+          },
+          "recall_at_20": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_at_k": {
+            "n": 3,
+            "min": 0.07782679738562091,
+            "max": 0.07782679738562091
+          },
+          "action_correct": {
+            "n": 3,
+            "min": 0.9166666666666666,
+            "max": 0.9166666666666666
+          },
+          "claim_correctness": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "gold_coverage": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "evidence_entailment": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "accepted": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.median": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.p95": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "e2e_seconds.median": {
+            "n": 3,
+            "min": 0.002241042035166174,
+            "max": 0.0024854375515133142
+          },
+          "e2e_seconds.p95": {
+            "n": 3,
+            "min": 0.004090916947461665,
+            "max": 0.004240625072270632
+          },
+          "human_wait_seconds.median": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "human_wait_seconds.p95": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "nonhuman_seconds.median": {
+            "n": 3,
+            "min": 0.002241042035166174,
+            "max": 0.0024854375515133142
+          },
+          "nonhuman_seconds.p95": {
+            "n": 3,
+            "min": 0.004090916947461665,
+            "max": 0.004240625072270632
+          },
+          "steps.mean": {
+            "n": 3,
+            "min": 1.4166666666666667,
+            "max": 1.4166666666666667
+          },
+          "steps.p95": {
+            "n": 3,
+            "min": 2,
+            "max": 2
+          },
+          "per_task.USD": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "system": {
+        "all": {
+          "runs": 72,
+          "statuses": {
+            "completed": 65,
+            "needs_clarification": 6,
+            "failed": 1
+          },
+          "completed": {
+            "numerator": 65,
+            "denominator": 72,
+            "value": 0.9027777777777778
+          },
+          "refusal": {
+            "numerator": 3,
+            "denominator": 72,
+            "value": 0.041666666666666664
+          },
+          "clarification": {
+            "numerator": 6,
+            "denominator": 72,
+            "value": 0.08333333333333333
+          },
+          "escalation": {
+            "numerator": 0,
+            "denominator": 72,
+            "value": 0.0
+          },
+          "tool_error": {
+            "numerator": 0,
+            "denominator": 102,
+            "value": 0.0
+          },
+          "ttft_seconds": {
+            "n": 67,
+            "median": 0.9135429579764605,
+            "p95": 1.2188567090779543
+          },
+          "missing_ttft": 0,
+          "e2e_seconds": {
+            "n": 72,
+            "median": 2.7945696039823815,
+            "p95": 13.070844916976057
+          },
+          "human_wait_seconds": {
+            "n": 72,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "nonhuman_seconds": {
+            "n": 72,
+            "median": 2.7945696039823815,
+            "p95": 13.070844916976057
+          },
+          "steps": {
+            "n": 72,
+            "median": 2.5,
+            "p95": 3,
+            "mean": 2.3472222222222223
+          },
+          "usage_unknown": 0,
+          "input_tokens": 137692,
+          "output_tokens": 21857,
+          "cost_unknown": 0,
+          "costs": {
+            "USD": {
+              "n": 72,
+              "subtotal": 0.090048,
+              "per_task": 0.0012506666666666666
+            }
+          },
+          "empty_gold": 0,
+          "empty_rankings": 0,
+          "quality": {
+            "recall_at_20": {
+              "numerator": 30.0,
+              "denominator": 30,
+              "value": 1.0
+            },
+            "precision_at_k": {
+              "numerator": 2.3348039215686276,
+              "denominator": 30,
+              "value": 0.07782679738562091
+            },
+            "action_correct": {
+              "numerator": 68,
+              "denominator": 72,
+              "value": 0.9444444444444444
+            },
+            "claim_correctness": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "gold_coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "evidence_entailment": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "accepted": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "repeats": [
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 21,
+              "needs_clarification": 2,
+              "failed": 1
+            },
+            "completed": {
+              "numerator": 21,
+              "denominator": 24,
+              "value": 0.875
+            },
+            "refusal": {
+              "numerator": 1,
+              "denominator": 24,
+              "value": 0.041666666666666664
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 23,
+              "median": 0.9178773330058903,
+              "p95": 1.211417124955915
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 3.7480390209821053,
+              "p95": 15.125168374972418
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 3.7480390209821053,
+              "p95": 15.125168374972418
+            },
+            "steps": {
+              "n": 24,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.375
+            },
+            "usage_unknown": 0,
+            "input_tokens": 48696,
+            "output_tokens": 8121,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.032472,
+                "per_task": 0.001353
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 22,
+                "denominator": 24,
+                "value": 0.9166666666666666
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 22,
+              "needs_clarification": 2
+            },
+            "completed": {
+              "numerator": 22,
+              "denominator": 24,
+              "value": 0.9166666666666666
+            },
+            "refusal": {
+              "numerator": 1,
+              "denominator": 24,
+              "value": 0.041666666666666664
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 22,
+              "median": 0.899054562964011,
+              "p95": 1.2723590830573812
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 2.1357488540234044,
+              "p95": 11.497965915943496
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 2.1357488540234044,
+              "p95": 11.497965915943496
+            },
+            "steps": {
+              "n": 24,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.3333333333333335
+            },
+            "usage_unknown": 0,
+            "input_tokens": 44498,
+            "output_tokens": 6958,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.028932,
+                "per_task": 0.0012055
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 23,
+                "denominator": 24,
+                "value": 0.9583333333333334
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 24,
+            "statuses": {
+              "completed": 22,
+              "needs_clarification": 2
+            },
+            "completed": {
+              "numerator": 22,
+              "denominator": 24,
+              "value": 0.9166666666666666
+            },
+            "refusal": {
+              "numerator": 1,
+              "denominator": 24,
+              "value": 0.041666666666666664
+            },
+            "clarification": {
+              "numerator": 2,
+              "denominator": 24,
+              "value": 0.08333333333333333
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 24,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 34,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 22,
+              "median": 0.9125326875364408,
+              "p95": 1.2066477499902248
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 24,
+              "median": 2.2053359164856374,
+              "p95": 12.045297540957108
+            },
+            "human_wait_seconds": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 24,
+              "median": 2.2053359164856374,
+              "p95": 12.045297540957108
+            },
+            "steps": {
+              "n": 24,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.3333333333333335
+            },
+            "usage_unknown": 0,
+            "input_tokens": 44498,
+            "output_tokens": 6778,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 24,
+                "subtotal": 0.028644,
+                "per_task": 0.0011935
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 10.0,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.7782679738562092,
+                "denominator": 10,
+                "value": 0.07782679738562091
+              },
+              "action_correct": {
+                "numerator": 23,
+                "denominator": 24,
+                "value": 0.9583333333333334
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          }
+        ],
+        "spread": {
+          "refusal": {
+            "n": 3,
+            "min": 0.041666666666666664,
+            "max": 0.041666666666666664
+          },
+          "clarification": {
+            "n": 3,
+            "min": 0.08333333333333333,
+            "max": 0.08333333333333333
+          },
+          "escalation": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "tool_error": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "completed": {
+            "n": 3,
+            "min": 0.875,
+            "max": 0.9166666666666666
+          },
+          "recall_at_20": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_at_k": {
+            "n": 3,
+            "min": 0.07782679738562091,
+            "max": 0.07782679738562091
+          },
+          "action_correct": {
+            "n": 3,
+            "min": 0.9166666666666666,
+            "max": 0.9583333333333334
+          },
+          "claim_correctness": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "gold_coverage": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "evidence_entailment": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "accepted": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.median": {
+            "n": 3,
+            "min": 0.899054562964011,
+            "max": 0.9178773330058903
+          },
+          "ttft_seconds.p95": {
+            "n": 3,
+            "min": 1.2066477499902248,
+            "max": 1.2723590830573812
+          },
+          "e2e_seconds.median": {
+            "n": 3,
+            "min": 2.1357488540234044,
+            "max": 3.7480390209821053
+          },
+          "e2e_seconds.p95": {
+            "n": 3,
+            "min": 11.497965915943496,
+            "max": 15.125168374972418
+          },
+          "human_wait_seconds.median": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "human_wait_seconds.p95": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "nonhuman_seconds.median": {
+            "n": 3,
+            "min": 2.1357488540234044,
+            "max": 3.7480390209821053
+          },
+          "nonhuman_seconds.p95": {
+            "n": 3,
+            "min": 11.497965915943496,
+            "max": 15.125168374972418
+          },
+          "steps.mean": {
+            "n": 3,
+            "min": 2.3333333333333335,
+            "max": 2.375
+          },
+          "steps.p95": {
+            "n": 3,
+            "min": 3,
+            "max": 3
+          },
+          "per_task.USD": {
+            "n": 3,
+            "min": 0.0011935,
+            "max": 0.001353
+          }
+        }
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "all": {
+          "runs": 36,
+          "statuses": {
+            "completed": 36
+          },
+          "completed": {
+            "numerator": 36,
+            "denominator": 36,
+            "value": 1.0
+          },
+          "refusal": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "clarification": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "escalation": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "tool_error": {
+            "numerator": 0,
+            "denominator": 54,
+            "value": 0.0
+          },
+          "ttft_seconds": {
+            "n": 0,
+            "median": null,
+            "p95": null
+          },
+          "missing_ttft": 0,
+          "e2e_seconds": {
+            "n": 36,
+            "median": 0.0021009580232203007,
+            "p95": 0.006337582948617637
+          },
+          "human_wait_seconds": {
+            "n": 36,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "nonhuman_seconds": {
+            "n": 36,
+            "median": 0.0021009580232203007,
+            "p95": 0.006337582948617637
+          },
+          "steps": {
+            "n": 36,
+            "median": 1.5,
+            "p95": 2,
+            "mean": 1.5
+          },
+          "usage_unknown": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_unknown": 0,
+          "costs": {
+            "USD": {
+              "n": 36,
+              "subtotal": 0.0,
+              "per_task": 0.0
+            }
+          },
+          "empty_gold": 0,
+          "empty_rankings": 0,
+          "quality": {
+            "recall_at_20": {
+              "numerator": 18.0,
+              "denominator": 18,
+              "value": 1.0
+            },
+            "precision_at_k": {
+              "numerator": 1.1875,
+              "denominator": 18,
+              "value": 0.06597222222222222
+            },
+            "action_correct": {
+              "numerator": 36,
+              "denominator": 36,
+              "value": 1.0
+            },
+            "claim_correctness": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "gold_coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "evidence_entailment": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "accepted": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "repeats": [
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 0.0021033334778621793,
+              "p95": 0.006337582948617637
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 0.0021033334778621793,
+              "p95": 0.006337582948617637
+            },
+            "steps": {
+              "n": 12,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 0.002050541981589049,
+              "p95": 0.006346332957036793
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 0.002050541981589049,
+              "p95": 0.006346332957036793
+            },
+            "steps": {
+              "n": 12,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 0,
+              "median": null,
+              "p95": null
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 0.0021351040340960026,
+              "p95": 0.0037008749786764383
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 0.0021351040340960026,
+              "p95": 0.0037008749786764383
+            },
+            "steps": {
+              "n": 12,
+              "median": 1.5,
+              "p95": 2,
+              "mean": 1.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0,
+                "per_task": 0.0
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          }
+        ],
+        "spread": {
+          "refusal": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "escalation": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "tool_error": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "completed": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "recall_at_20": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_at_k": {
+            "n": 3,
+            "min": 0.06597222222222222,
+            "max": 0.06597222222222222
+          },
+          "action_correct": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "claim_correctness": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "gold_coverage": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "evidence_entailment": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "accepted": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.median": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.p95": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "e2e_seconds.median": {
+            "n": 3,
+            "min": 0.002050541981589049,
+            "max": 0.0021351040340960026
+          },
+          "e2e_seconds.p95": {
+            "n": 3,
+            "min": 0.0037008749786764383,
+            "max": 0.006346332957036793
+          },
+          "human_wait_seconds.median": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "human_wait_seconds.p95": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "nonhuman_seconds.median": {
+            "n": 3,
+            "min": 0.002050541981589049,
+            "max": 0.0021351040340960026
+          },
+          "nonhuman_seconds.p95": {
+            "n": 3,
+            "min": 0.0037008749786764383,
+            "max": 0.006346332957036793
+          },
+          "steps.mean": {
+            "n": 3,
+            "min": 1.5,
+            "max": 1.5
+          },
+          "steps.p95": {
+            "n": 3,
+            "min": 2,
+            "max": 2
+          },
+          "per_task.USD": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "system": {
+        "all": {
+          "runs": 36,
+          "statuses": {
+            "completed": 36
+          },
+          "completed": {
+            "numerator": 36,
+            "denominator": 36,
+            "value": 1.0
+          },
+          "refusal": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "clarification": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "escalation": {
+            "numerator": 0,
+            "denominator": 36,
+            "value": 0.0
+          },
+          "tool_error": {
+            "numerator": 0,
+            "denominator": 54,
+            "value": 0.0
+          },
+          "ttft_seconds": {
+            "n": 36,
+            "median": 0.9166445625014603,
+            "p95": 1.4788039159029722
+          },
+          "missing_ttft": 0,
+          "e2e_seconds": {
+            "n": 36,
+            "median": 2.6462914164876565,
+            "p95": 4.9394926249515265
+          },
+          "human_wait_seconds": {
+            "n": 36,
+            "median": 0.0,
+            "p95": 0.0
+          },
+          "nonhuman_seconds": {
+            "n": 36,
+            "median": 2.6462914164876565,
+            "p95": 4.9394926249515265
+          },
+          "steps": {
+            "n": 36,
+            "median": 2.5,
+            "p95": 3,
+            "mean": 2.5
+          },
+          "usage_unknown": 0,
+          "input_tokens": 21954,
+          "output_tokens": 5144,
+          "cost_unknown": 0,
+          "costs": {
+            "USD": {
+              "n": 36,
+              "subtotal": 0.017012,
+              "per_task": 0.00047255555555555554
+            }
+          },
+          "empty_gold": 0,
+          "empty_rankings": 0,
+          "quality": {
+            "recall_at_20": {
+              "numerator": 18.0,
+              "denominator": 18,
+              "value": 1.0
+            },
+            "precision_at_k": {
+              "numerator": 1.1875,
+              "denominator": 18,
+              "value": 0.06597222222222222
+            },
+            "action_correct": {
+              "numerator": 36,
+              "denominator": 36,
+              "value": 1.0
+            },
+            "claim_correctness": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "gold_coverage": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "evidence_entailment": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "accepted": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "repeats": [
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 12,
+              "median": 0.8600945204962045,
+              "p95": 1.2189623330486938
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 2.5738397080567665,
+              "p95": 4.9394926249515265
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 2.5738397080567665,
+              "p95": 4.9394926249515265
+            },
+            "steps": {
+              "n": 12,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 7318,
+            "output_tokens": 1730,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0056952,
+                "per_task": 0.0004746
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 12,
+              "median": 0.876096770982258,
+              "p95": 1.0696909580146894
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 2.6088152494630776,
+              "p95": 4.329924250021577
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 2.6088152494630776,
+              "p95": 4.329924250021577
+            },
+            "steps": {
+              "n": 12,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 7318,
+            "output_tokens": 1733,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0057,
+                "per_task": 0.000475
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          {
+            "runs": 12,
+            "statuses": {
+              "completed": 12
+            },
+            "completed": {
+              "numerator": 12,
+              "denominator": 12,
+              "value": 1.0
+            },
+            "refusal": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "clarification": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "escalation": {
+              "numerator": 0,
+              "denominator": 12,
+              "value": 0.0
+            },
+            "tool_error": {
+              "numerator": 0,
+              "denominator": 18,
+              "value": 0.0
+            },
+            "ttft_seconds": {
+              "n": 12,
+              "median": 0.9797208959935233,
+              "p95": 1.7682620420819148
+            },
+            "missing_ttft": 0,
+            "e2e_seconds": {
+              "n": 12,
+              "median": 2.6773951039649546,
+              "p95": 5.366719500045292
+            },
+            "human_wait_seconds": {
+              "n": 12,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "nonhuman_seconds": {
+              "n": 12,
+              "median": 2.6773951039649546,
+              "p95": 5.366719500045292
+            },
+            "steps": {
+              "n": 12,
+              "median": 2.5,
+              "p95": 3,
+              "mean": 2.5
+            },
+            "usage_unknown": 0,
+            "input_tokens": 7318,
+            "output_tokens": 1681,
+            "cost_unknown": 0,
+            "costs": {
+              "USD": {
+                "n": 12,
+                "subtotal": 0.0056168,
+                "per_task": 0.00046806666666666664
+              }
+            },
+            "empty_gold": 0,
+            "empty_rankings": 0,
+            "quality": {
+              "recall_at_20": {
+                "numerator": 6.0,
+                "denominator": 6,
+                "value": 1.0
+              },
+              "precision_at_k": {
+                "numerator": 0.39583333333333337,
+                "denominator": 6,
+                "value": 0.06597222222222222
+              },
+              "action_correct": {
+                "numerator": 12,
+                "denominator": 12,
+                "value": 1.0
+              },
+              "claim_correctness": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "gold_coverage": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "evidence_entailment": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              },
+              "accepted": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          }
+        ],
+        "spread": {
+          "refusal": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "escalation": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "tool_error": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "completed": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "recall_at_20": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "precision_at_k": {
+            "n": 3,
+            "min": 0.06597222222222222,
+            "max": 0.06597222222222222
+          },
+          "action_correct": {
+            "n": 3,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "claim_correctness": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "gold_coverage": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "evidence_entailment": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "accepted": {
+            "n": 0,
+            "min": null,
+            "max": null
+          },
+          "ttft_seconds.median": {
+            "n": 3,
+            "min": 0.8600945204962045,
+            "max": 0.9797208959935233
+          },
+          "ttft_seconds.p95": {
+            "n": 3,
+            "min": 1.0696909580146894,
+            "max": 1.7682620420819148
+          },
+          "e2e_seconds.median": {
+            "n": 3,
+            "min": 2.5738397080567665,
+            "max": 2.6773951039649546
+          },
+          "e2e_seconds.p95": {
+            "n": 3,
+            "min": 4.329924250021577,
+            "max": 5.366719500045292
+          },
+          "human_wait_seconds.median": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "human_wait_seconds.p95": {
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "nonhuman_seconds.median": {
+            "n": 3,
+            "min": 2.5738397080567665,
+            "max": 2.6773951039649546
+          },
+          "nonhuman_seconds.p95": {
+            "n": 3,
+            "min": 4.329924250021577,
+            "max": 5.366719500045292
+          },
+          "steps.mean": {
+            "n": 3,
+            "min": 2.5,
+            "max": 2.5
+          },
+          "steps.p95": {
+            "n": 3,
+            "min": 3,
+            "max": 3
+          },
+          "per_task.USD": {
+            "n": 3,
+            "min": 0.00046806666666666664,
+            "max": 0.000475
+          }
+        }
+      }
+    }
+  },
+  "review": null,
+  "candidates": [
+    {
+      "trace_id": "dd9c44d1a8474c218af686c7e4d42d3c",
+      "run_id": "kt4-v1-visible-system-r1-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "failed",
+      "stop_reason": "invalid_model_output",
+      "tool_errors": 0,
+      "e2e_seconds": 18.914294750080444,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/dd9c44d1a8474c218af686c7e4d42d3c",
+      "reason": "invalid_model_output"
+    },
+    {
+      "trace_id": "1860d6b387fe38b91223577618903fa2",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0027819579700008035,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1860d6b387fe38b91223577618903fa2",
+      "reason": "Действие расходится с эталоном"
+    },
+    {
+      "trace_id": "0e6e63361d5b74d6be3cb6370a651ae9",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0023420409997925162,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0e6e63361d5b74d6be3cb6370a651ae9",
+      "reason": "Действие расходится с эталоном"
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "b3640721cfcca4aac0432472ea692e97",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.006337582948617637,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b3640721cfcca4aac0432472ea692e97",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "91e7349e0245ce179b9b0e98ff37053a",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.003558084019459784,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/91e7349e0245ce179b9b0e98ff37053a",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c3d885e478d9c34c91a6269305b1fdac",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002708583022467792,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c3d885e478d9c34c91a6269305b1fdac",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c827d4d71788cbdddf37cbb7374ad845",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020890829619020224,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c827d4d71788cbdddf37cbb7374ad845",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "8089e2af5869313f921cd419275a0548",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.001919291913509369,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8089e2af5869313f921cd419275a0548",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "59a04fe310786e23383b9d0d71bb04e6",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020391669822856784,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/59a04fe310786e23383b9d0d71bb04e6",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "af8a992efdf7408c37fcff4bd53bab42",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0023193330271169543,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/af8a992efdf7408c37fcff4bd53bab42",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "0c225f7b1bc9761c088c9a2f0e30e893",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002117583993822336,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0c225f7b1bc9761c088c9a2f0e30e893",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c3866569176eee8a54eb6ddab9a15bb1",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018833340145647526,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c3866569176eee8a54eb6ddab9a15bb1",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "4586ff7831c49dd0f177dbd2134b0506",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0019440000178292394,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4586ff7831c49dd0f177dbd2134b0506",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "92b17aabb2df00b794b3b12c4867233f",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020808749832212925,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/92b17aabb2df00b794b3b12c4867233f",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "17c9ceaec9f5d3c6f5bd69f24105953e",
+      "run_id": "kt4-v1-holdout-baseline-r1-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.003286291961558163,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/17c9ceaec9f5d3c6f5bd69f24105953e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "edb6fae2f95bbfed43718e64b60fbb90",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.006346332957036793,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/edb6fae2f95bbfed43718e64b60fbb90",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "2d3a665ee6a075a0ca3c0dd6979bd804",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0036733750021085143,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2d3a665ee6a075a0ca3c0dd6979bd804",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "6191e52e8afd26578605028c99a83ccb",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002585166017524898,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6191e52e8afd26578605028c99a83ccb",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "29678e750ea9de55165a61e22f612980",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020285419886931777,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/29678e750ea9de55165a61e22f612980",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "3fcdc7c577554755dfcf74971d02feee",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.001961875008419156,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/3fcdc7c577554755dfcf74971d02feee",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "d350ec374bb5f84d89f8aed0d234e34b",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.001976583036594093,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d350ec374bb5f84d89f8aed0d234e34b",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "9fcd17d7f303e373bc868a96f4bcc1ee",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020725419744849205,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9fcd17d7f303e373bc868a96f4bcc1ee",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "52482c233378df6fc7b0f8545ecaae65",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0021204999648034573,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/52482c233378df6fc7b0f8545ecaae65",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "2d6076f3e2b64fe2ccce21ebd8b0ba20",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.001928500016219914,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2d6076f3e2b64fe2ccce21ebd8b0ba20",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f30acdb2d1c7fa489ce8e1b648180e78",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00195762503426522,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f30acdb2d1c7fa489ce8e1b648180e78",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "ecda435a537a571e878f9bce64d96c17",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018657089676707983,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/ecda435a537a571e878f9bce64d96c17",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "53ad0dc9f06a96d1cb249ae53c059493",
+      "run_id": "kt4-v1-holdout-baseline-r2-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.003455457976087928,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/53ad0dc9f06a96d1cb249ae53c059493",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "a2ffb650e3429a9286b667936a38fbf6",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0037008749786764383,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a2ffb650e3429a9286b667936a38fbf6",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "8f1fcc21742485848ec071130e28e814",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0026651249499991536,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8f1fcc21742485848ec071130e28e814",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "bf5109e3fb2a3697602c323ec3881598",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002326208050362766,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/bf5109e3fb2a3697602c323ec3881598",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "74ff2902e4b1fb8c6fd4a7c447ca78c2",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002031833049841225,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/74ff2902e4b1fb8c6fd4a7c447ca78c2",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "b9b2c4faae013b4d34f9747769c7b470",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00199237500783056,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b9b2c4faae013b4d34f9747769c7b470",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "0d0acfbac7fb935896b932ec6f5e7af8",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002112833084538579,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0d0acfbac7fb935896b932ec6f5e7af8",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "21fb6b8a5bef013dd61cfea84ac22fb5",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002242084010504186,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/21fb6b8a5bef013dd61cfea84ac22fb5",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f483db0caf217f634585ca0c653fe13d",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002157374983653426,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f483db0caf217f634585ca0c653fe13d",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "d0aeb2d25529b9f4692e5d032624f04e",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020553329959511757,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d0aeb2d25529b9f4692e5d032624f04e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "26489165f92a3419739cfb388ced7530",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0019000419415533543,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/26489165f92a3419739cfb388ced7530",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "423d5ae35110ce74eb9e052f423cf768",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020247919019311666,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/423d5ae35110ce74eb9e052f423cf768",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "426835f57aa803831196cac25fe0c67e",
+      "run_id": "kt4-v1-holdout-baseline-r3-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0033437920501455665,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/426835f57aa803831196cac25fe0c67e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "99a4c5e97cc13d98740b8169956724da",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.3963203330058604,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/99a4c5e97cc13d98740b8169956724da",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "b3417885661f1e067a1b39f5f9cfe852",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.2791697500506416,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b3417885661f1e067a1b39f5f9cfe852",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "df7801a577c4904d01ce2311c36626cd",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.6423632499063388,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/df7801a577c4904d01ce2311c36626cd",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "9c643004dbfee04a7ec3386bbb7520e7",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.767751708975993,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9c643004dbfee04a7ec3386bbb7520e7",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c06c290d7ac7954176ba3e32e439025a",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.4246837920509279,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c06c290d7ac7954176ba3e32e439025a",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "8addd3e2552d42ac0d190182bb11d7ca",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 3.152514624991454,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8addd3e2552d42ac0d190182bb11d7ca",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "5f8d1ab78ca57451c30e2f280549c639",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.904745916952379,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/5f8d1ab78ca57451c30e2f280549c639",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "5fcbfd71c64b3bfed12ff15081c0aaff",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 4.14227829198353,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/5fcbfd71c64b3bfed12ff15081c0aaff",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "51a7dcc29f5dd4375352184f703eeead",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 4.9394926249515265,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/51a7dcc29f5dd4375352184f703eeead",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "cc49d9632b8fa84e50b87221333b53d9",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.3247869999613613,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/cc49d9632b8fa84e50b87221333b53d9",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "5fec18c17af58ec7864da8d47a7bb12a",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.0509719169931486,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/5fec18c17af58ec7864da8d47a7bb12a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "099226ab536922350051e00275c29404",
+      "run_id": "kt4-v1-holdout-system-r1-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.7513590831076726,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/099226ab536922350051e00275c29404",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "54e421ceb8236ff027566a37a24bf0fb",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.2235369159607217,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/54e421ceb8236ff027566a37a24bf0fb",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "a8414e4eb98e3c716162fb379abe40fc",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.7738383339019492,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a8414e4eb98e3c716162fb379abe40fc",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "d01c24305a224601535d7ea59c790005",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.7608944580424577,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d01c24305a224601535d7ea59c790005",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c05389606bfa93194a41eef057fae0f3",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1043127910234034,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c05389606bfa93194a41eef057fae0f3",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "ff96a801183c9553646eddcdac44bef3",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.659106749924831,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/ff96a801183c9553646eddcdac44bef3",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "89c29a136a886ffff4e83c25423c3b9e",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1100729579338804,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/89c29a136a886ffff4e83c25423c3b9e",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "2d5436838a5d0d1a3baa930155520da6",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 4.1590027920901775,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2d5436838a5d0d1a3baa930155520da6",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c0130ec039633580b02f84eac918f5c0",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 4.25517941697035,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c0130ec039633580b02f84eac918f5c0",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "63253e22332ad7f2abe7817e3bdf934a",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 4.329924250021577,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/63253e22332ad7f2abe7817e3bdf934a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "8fb679b601b74ecdbc1966372256f970",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.539497665944509,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8fb679b601b74ecdbc1966372256f970",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "992248395a0ff245af6b9451312b6187",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.9312190419295803,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/992248395a0ff245af6b9451312b6187",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "9ceab2f118ed7bdd32335d50471ba898",
+      "run_id": "kt4-v1-holdout-system-r2-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.678132832981646,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9ceab2f118ed7bdd32335d50471ba898",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "11f29b1de0da287e4624b8fe99790791",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-01",
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.8664599169278517,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/11f29b1de0da287e4624b8fe99790791",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "4352b6e6e9abd2877a07ef2453b7944d",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-02",
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.860204791999422,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4352b6e6e9abd2877a07ef2453b7944d",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "470146c524d34ae87c5f68bb6ebc4fe8",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-03",
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.5944733750075102,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/470146c524d34ae87c5f68bb6ebc4fe8",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "66518ae0a9b43246611147e84c396f1b",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-04",
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.9737361250445247,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/66518ae0a9b43246611147e84c396f1b",
+      "quality": {
+        "action_correct": true,
+        "k": 10,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "aad70fef7a98362736d8ebcdddec2458",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-05",
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.8084010829916224,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/aad70fef7a98362736d8ebcdddec2458",
+      "quality": {
+        "action_correct": true,
+        "k": 16,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.0625,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "f405b94160b0350d3ff3c4b6956a95fc",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-06",
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.8774830830516294,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f405b94160b0350d3ff3c4b6956a95fc",
+      "quality": {
+        "action_correct": true,
+        "k": 12,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.08333333333333333,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "6c980655777767289046972960ef0fd4",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-07",
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.3351642090128735,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6c980655777767289046972960ef0fd4",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "fcb7a54ba3bdf82d8b0766de0fbaadcf",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-08",
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.9748509998898953,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/fcb7a54ba3bdf82d8b0766de0fbaadcf",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "5724f5a8ae255f305b11e523c7d9dac5",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-09",
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 5.366719500045292,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/5724f5a8ae255f305b11e523c7d9dac5",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "0b1d34c9c58a651b0aff784ad32725f6",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-10",
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.131365333101712,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0b1d34c9c58a651b0aff784ad32725f6",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "dedbdd8aca0c17f3ec38c80a6462005c",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-11",
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.7403402079362422,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/dedbdd8aca0c17f3ec38c80a6462005c",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "289f891cef849883e22e4cbf01bad7f8",
+      "run_id": "kt4-v1-holdout-system-r3-holdout-12",
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 2.614449999993667,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/289f891cef849883e22e4cbf01bad7f8",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "9784ce3f3da8185577a08f4dc38f773a",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.006083667045459151,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9784ce3f3da8185577a08f4dc38f773a",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "1576a22347b953abdf34609e7f71f991",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.003686249954625964,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1576a22347b953abdf34609e7f71f991",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c1862cd2de21fecd0f86deb8ea244329",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0025501250056549907,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c1862cd2de21fecd0f86deb8ea244329",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "d8d8f88ed73fab61f7ca18dd07012299",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002136250026524067,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d8d8f88ed73fab61f7ca18dd07012299",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "4c9c6477f66ce740555960eda4a7751f",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.001786625012755394,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4c9c6477f66ce740555960eda4a7751f",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "34ff7eb14ae3e629a4dd6a0f2f7242de",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00221800000872463,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/34ff7eb14ae3e629a4dd6a0f2f7242de",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "45ceb9fd176be2d3b6200f78e2b2af5c",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0021545420167967677,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/45ceb9fd176be2d3b6200f78e2b2af5c",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "bfdd56a483da6049a8abd0223864010a",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022777499398216605,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/bfdd56a483da6049a8abd0223864010a",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "0496bb84f038debfc7dbfced12b458c3",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0017484580166637897,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0496bb84f038debfc7dbfced12b458c3",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "127f179c0e0c62c7a22cc292088f8462",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0019150840817019343,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/127f179c0e0c62c7a22cc292088f8462",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "130dcc9843f30fc9ba54cbc1adf3546e",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.000609208014793694,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/130dcc9843f30fc9ba54cbc1adf3546e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c13e0c93cc8de4cfd8f5d59070b8dbbc",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.000677958014421165,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c13e0c93cc8de4cfd8f5d59070b8dbbc",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "bca3a436f0b282fc44861852dbbbb4b7",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002740416908636689,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/bca3a436f0b282fc44861852dbbbb4b7",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "45033bf004815cbdacfdc1820b6ea32a",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00250925007276237,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/45033bf004815cbdacfdc1820b6ea32a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f849a676069633ddc8303932e5e98600",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00234729191288352,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f849a676069633ddc8303932e5e98600",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "2c0d31c26643a23fc3c491ddfebc0d37",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0024616250302642584,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2c0d31c26643a23fc3c491ddfebc0d37",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "87d4dfbee02d120d529e31f01c21373e",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002963332924991846,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/87d4dfbee02d120d529e31f01c21373e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "1e471c1ff6a33ba6f78cf9fbea21e692",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0028285000007599592,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1e471c1ff6a33ba6f78cf9fbea21e692",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "31bf53e959df7754081b1faa55cce5d7",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.004196583991870284,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/31bf53e959df7754081b1faa55cce5d7",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "9d871d948e5a3ca7bee3492821cf38d5",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0029415839817374945,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9d871d948e5a3ca7bee3492821cf38d5",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "1e51eaee64d2a69619d64790c8ca9ff2",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002875083009712398,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1e51eaee64d2a69619d64790c8ca9ff2",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "e2a70029127c3df5cc232e422c1e7c83",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00282829103525728,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e2a70029127c3df5cc232e422c1e7c83",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "1860d6b387fe38b91223577618903fa2",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0027819579700008035,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1860d6b387fe38b91223577618903fa2",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "0e6e63361d5b74d6be3cb6370a651ae9",
+      "run_id": "kt4-v1-visible-baseline-r1-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0023420409997925162,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0e6e63361d5b74d6be3cb6370a651ae9",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "069aadfdeecb736e50fcc18127c27cc2",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0074005420319736,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/069aadfdeecb736e50fcc18127c27cc2",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "8e8581e6d60e3b4843e055e65f648242",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0030999999726191163,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8e8581e6d60e3b4843e055e65f648242",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "d4117a79d275030189ac9285cef7b2df",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002223334042355418,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d4117a79d275030189ac9285cef7b2df",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "b56a41abc37ad3070f6442e7cd60deb8",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018668749835342169,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b56a41abc37ad3070f6442e7cd60deb8",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "d3588df2f90982c93d83a3595771f89e",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0017651660600677133,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d3588df2f90982c93d83a3595771f89e",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "2eaee9441bded6d83781fcde24b35c31",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020039579831063747,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2eaee9441bded6d83781fcde24b35c31",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "3c97334461cb6d82cd84afaf1c83992b",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0020526249427348375,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/3c97334461cb6d82cd84afaf1c83992b",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "26539f570e726d226831c516ca59e564",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022235000506043434,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/26539f570e726d226831c516ca59e564",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "332ce24c16d2ee904c01bad8633c6560",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0016804580809548497,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/332ce24c16d2ee904c01bad8633c6560",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "6beb892b2a60e864897590ab44cd6faf",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018653749721124768,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6beb892b2a60e864897590ab44cd6faf",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "54924338f68547549fe08fdaf499455f",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0006026250775903463,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/54924338f68547549fe08fdaf499455f",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c054d7ceec3e2a970a3b43692d5b88ab",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0006458749994635582,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c054d7ceec3e2a970a3b43692d5b88ab",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "874df746f0a15102482878385b35194e",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002609124989248812,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/874df746f0a15102482878385b35194e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "a8293e630d1b41542da9f08558656f77",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022237090161070228,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a8293e630d1b41542da9f08558656f77",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "d6cec342cd29336158f5b41abd1be645",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022583750542253256,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d6cec342cd29336158f5b41abd1be645",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c5fa66273754df41b39a0b3e9d955c21",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002423957921564579,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c5fa66273754df41b39a0b3e9d955c21",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "05bdef64cac584dc3273322b0239ac8f",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0028249580645933747,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/05bdef64cac584dc3273322b0239ac8f",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "eda3b560785b828d6c401b8f72718dd9",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002702791942283511,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/eda3b560785b828d6c401b8f72718dd9",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "43c7fdac35249476c245c16a432d07f0",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.004090916947461665,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/43c7fdac35249476c245c16a432d07f0",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "ff1cb3aedc7cfff5d51aeb021a0ef3f5",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0027279159985482693,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/ff1cb3aedc7cfff5d51aeb021a0ef3f5",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "84e5339879dafcc94957a08566c59851",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0027622090419754386,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/84e5339879dafcc94957a08566c59851",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "6448cf7a76cc1049661480cd7c487102",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0026711670216172934,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6448cf7a76cc1049661480cd7c487102",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "565cbfbbc0373671041ae801df639bb7",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0026452919701114297,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/565cbfbbc0373671041ae801df639bb7",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "8775e442f3f6cad454736666806ef08c",
+      "run_id": "kt4-v1-visible-baseline-r2-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002158291987143457,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/8775e442f3f6cad454736666806ef08c",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "28c9575024d6a960406f68eefb407e53",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.005563458078540862,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/28c9575024d6a960406f68eefb407e53",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "818b759cb2a15573b15e56b11ca39436",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002599958097562194,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/818b759cb2a15573b15e56b11ca39436",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "7786ba84d6aa4fab2a36cb6db988ea2b",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0023347079986706376,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/7786ba84d6aa4fab2a36cb6db988ea2b",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "2c8a2e24c8fec852d68abd53a94f4b0d",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0019072500290349126,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2c8a2e24c8fec852d68abd53a94f4b0d",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "feb6606a499755d93e0e47bcf0552662",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018608339596539736,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/feb6606a499755d93e0e47bcf0552662",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "0addcb3cc6c2d6fdfed28b612cce69d3",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0019352090312168002,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0addcb3cc6c2d6fdfed28b612cce69d3",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "0a5105a9df1b5b692c096da1fa1d829b",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002173749962821603,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0a5105a9df1b5b692c096da1fa1d829b",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "d4fede6640c43cf6a46904c7b94362e9",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022911670384928584,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d4fede6640c43cf6a46904c7b94362e9",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "77844fba75ac4749bfff38e6c891c3a9",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018137500155717134,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/77844fba75ac4749bfff38e6c891c3a9",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "7be9b7793c518ca9e79e13b109f54309",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018630418926477432,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/7be9b7793c518ca9e79e13b109f54309",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "3d95c5bda92ceec97b8b5e856360905e",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0007029580883681774,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/3d95c5bda92ceec97b8b5e856360905e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "895ac0f2202e899515470ce0c2c5ebc2",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0006413330556824803,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/895ac0f2202e899515470ce0c2c5ebc2",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "18af4b9fd70903abf5e2c0f9dc6f991e",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002653915900737047,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/18af4b9fd70903abf5e2c0f9dc6f991e",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "e834997e897ace1bfd924cca298a4057",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0023730830289423466,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e834997e897ace1bfd924cca298a4057",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "64dec74be2bc710273aea83b26b38618",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002543875016272068,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/64dec74be2bc710273aea83b26b38618",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "20dab713e1e8c00313cdd82be6698305",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022697909735143185,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/20dab713e1e8c00313cdd82be6698305",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "2df397e2d6a16f45b910e197192c1804",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0028845829656347632,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2df397e2d6a16f45b910e197192c1804",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f9669215dcdb060881196c729d70b984",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0028524580411612988,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f9669215dcdb060881196c729d70b984",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "576b77a74d4a1849f618295085cecb33",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.004240625072270632,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/576b77a74d4a1849f618295085cecb33",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "978af15b2c038a5e5dfaf433e58ca070",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0027987079229205847,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/978af15b2c038a5e5dfaf433e58ca070",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "12dcf34eb3f5c38386194b3978c54275",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.002895958023145795,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/12dcf34eb3f5c38386194b3978c54275",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "51978917d38d53aee4c02a531f0ada08",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0030200829496607184,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/51978917d38d53aee4c02a531f0ada08",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "40e0391583e201b593cf711af42b8a6f",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.00277729204390198,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/40e0391583e201b593cf711af42b8a6f",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "84a7edafb3973c5265a3219eaee965a2",
+      "run_id": "kt4-v1-visible-baseline-r3-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "baseline",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0022969169076532125,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/84a7edafb3973c5265a3219eaee965a2",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "a494231fd170ea10d757d0c94d455f73",
+      "run_id": "kt4-v1-visible-system-r1-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.550468915957026,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a494231fd170ea10d757d0c94d455f73",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "505f91704abb8f265fa6b70d4d665c7a",
+      "run_id": "kt4-v1-visible-system-r1-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0677053339313716,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/505f91704abb8f265fa6b70d4d665c7a",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "50274635cae178451d5c0b420b2fa0e1",
+      "run_id": "kt4-v1-visible-system-r1-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.423265832941979,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/50274635cae178451d5c0b420b2fa0e1",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "e8d975ca81e051beb3af32516871bd9d",
+      "run_id": "kt4-v1-visible-system-r1-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.2585484579904005,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e8d975ca81e051beb3af32516871bd9d",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "0f5f912febbac7e20cd87eeaad09373a",
+      "run_id": "kt4-v1-visible-system-r1-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.75603150005918,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0f5f912febbac7e20cd87eeaad09373a",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "46d2d851e7ec970d2d4f3fdde050c1cf",
+      "run_id": "kt4-v1-visible-system-r1-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.756618749932386,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/46d2d851e7ec970d2d4f3fdde050c1cf",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "fb346404e65753d96d5cf986e56d3be7",
+      "run_id": "kt4-v1-visible-system-r1-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 3.350064249942079,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/fb346404e65753d96d5cf986e56d3be7",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "90dd8920171a20bd58a68e8007a76770",
+      "run_id": "kt4-v1-visible-system-r1-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 4.146013792022131,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/90dd8920171a20bd58a68e8007a76770",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "55e7265f15bef92e5ef8c2a0329d02d3",
+      "run_id": "kt4-v1-visible-system-r1-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 3.038670292007737,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/55e7265f15bef92e5ef8c2a0329d02d3",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "e6b3f2d29c9baca7e856ef69d0911f37",
+      "run_id": "kt4-v1-visible-system-r1-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.271962125087157,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e6b3f2d29c9baca7e856ef69d0911f37",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "ffb7b42445619aa4cda876b9bff54a57",
+      "run_id": "kt4-v1-visible-system-r1-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0029405829263851047,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/ffb7b42445619aa4cda876b9bff54a57",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "47d092b3ec095605883308c035db128d",
+      "run_id": "kt4-v1-visible-system-r1-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0011707079829648137,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/47d092b3ec095605883308c035db128d",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "b07a1b92d81d73846a180f61618b8983",
+      "run_id": "kt4-v1-visible-system-r1-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 6.002111041918397,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b07a1b92d81d73846a180f61618b8983",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "a6b67fd476d37ae6a8bab352dab2dff8",
+      "run_id": "kt4-v1-visible-system-r1-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 9.113423750037327,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a6b67fd476d37ae6a8bab352dab2dff8",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "ba1c33e08bff8f5eea389b2dfc56051d",
+      "run_id": "kt4-v1-visible-system-r1-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 8.152644750080071,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/ba1c33e08bff8f5eea389b2dfc56051d",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "d31bb3ecfc4b16a11b0ceddde1ee4f92",
+      "run_id": "kt4-v1-visible-system-r1-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 6.458638207986951,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d31bb3ecfc4b16a11b0ceddde1ee4f92",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "db69fdefb34d5b7fc0290d76ca5bc66d",
+      "run_id": "kt4-v1-visible-system-r1-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 7.71287408308126,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/db69fdefb34d5b7fc0290d76ca5bc66d",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "6c4bc887c457f7c5d4aed68791b2e6b9",
+      "run_id": "kt4-v1-visible-system-r1-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 8.27937095798552,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6c4bc887c457f7c5d4aed68791b2e6b9",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "dd9c44d1a8474c218af686c7e4d42d3c",
+      "run_id": "kt4-v1-visible-system-r1-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "failed",
+      "stop_reason": "invalid_model_output",
+      "tool_errors": 0,
+      "e2e_seconds": 18.914294750080444,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/dd9c44d1a8474c218af686c7e4d42d3c",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "d47e163805949d726869d5c16aeb62d1",
+      "run_id": "kt4-v1-visible-system-r1-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 11.039940541028045,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/d47e163805949d726869d5c16aeb62d1",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f91496989741c5e18eff7bdb64d5bbd3",
+      "run_id": "kt4-v1-visible-system-r1-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 8.13392929197289,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f91496989741c5e18eff7bdb64d5bbd3",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "1d711361081dd060ae65816b6848254f",
+      "run_id": "kt4-v1-visible-system-r1-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 15.125168374972418,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1d711361081dd060ae65816b6848254f",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "75f1d32563960720ce9ee17ad9d9eb13",
+      "run_id": "kt4-v1-visible-system-r1-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 11.71247308398597,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/75f1d32563960720ce9ee17ad9d9eb13",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "e2db027ab8e06c1ca5dc0479ee9f7ff0",
+      "run_id": "kt4-v1-visible-system-r1-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 1,
+      "status": "completed",
+      "stop_reason": "insufficient_evidence",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0853480419609696,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e2db027ab8e06c1ca5dc0479ee9f7ff0",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "5a9fe7f84294548d2c8de2a7f7908082",
+      "run_id": "kt4-v1-visible-system-r2-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1155001249862835,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/5a9fe7f84294548d2c8de2a7f7908082",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "e846d2e41578f23e34f7ee1f8bbc29ff",
+      "run_id": "kt4-v1-visible-system-r2-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.6709150420501828,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e846d2e41578f23e34f7ee1f8bbc29ff",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "22790215478157635ff3ff6ede20bb1d",
+      "run_id": "kt4-v1-visible-system-r2-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.9640431669540703,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/22790215478157635ff3ff6ede20bb1d",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "edb81fc2224a6148626750775b5e1d26",
+      "run_id": "kt4-v1-visible-system-r2-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0714827500050887,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/edb81fc2224a6148626750775b5e1d26",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "38a5bb97eeb5f781781e94c3ebd8f1a7",
+      "run_id": "kt4-v1-visible-system-r2-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.048675625002943,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/38a5bb97eeb5f781781e94c3ebd8f1a7",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "152d8564fb05346e6f2b3126876f8c18",
+      "run_id": "kt4-v1-visible-system-r2-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0266578750452027,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/152d8564fb05346e6f2b3126876f8c18",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "f1c52a005b9728c59463935f4ce411e5",
+      "run_id": "kt4-v1-visible-system-r2-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.9159655410330743,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f1c52a005b9728c59463935f4ce411e5",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "a21dfb993f09438de1846d0e412b6c96",
+      "run_id": "kt4-v1-visible-system-r2-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0132080409675837,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a21dfb993f09438de1846d0e412b6c96",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "53d7144d7f0cefde4ec2520764a96b59",
+      "run_id": "kt4-v1-visible-system-r2-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.082120458013378,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/53d7144d7f0cefde4ec2520764a96b59",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "c2c015046847a73a3dabc91399ff9fa2",
+      "run_id": "kt4-v1-visible-system-r2-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.064844624954276,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c2c015046847a73a3dabc91399ff9fa2",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "4bfc4750caa77ad8fe615da5ca7432fb",
+      "run_id": "kt4-v1-visible-system-r2-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0028347920160740614,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4bfc4750caa77ad8fe615da5ca7432fb",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "243254947e628fb72eb07c981de27f21",
+      "run_id": "kt4-v1-visible-system-r2-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0012995420256629586,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/243254947e628fb72eb07c981de27f21",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "844c340eabe3eb739ae329a04df421a8",
+      "run_id": "kt4-v1-visible-system-r2-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 3.860198124893941,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/844c340eabe3eb739ae329a04df421a8",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "99e6598283b886ceae37129a5309b05b",
+      "run_id": "kt4-v1-visible-system-r2-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 6.3640366670442745,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/99e6598283b886ceae37129a5309b05b",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "fb7efce66e9dc971bab024009305078c",
+      "run_id": "kt4-v1-visible-system-r2-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 7.677286832942627,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/fb7efce66e9dc971bab024009305078c",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "3986db8bdbcf03fa941ff8195874efd9",
+      "run_id": "kt4-v1-visible-system-r2-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 7.849709874950349,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/3986db8bdbcf03fa941ff8195874efd9",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "049b648146815701bd21a906cc1af8be",
+      "run_id": "kt4-v1-visible-system-r2-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 10.090531583991833,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/049b648146815701bd21a906cc1af8be",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "c0517a8b33dc145ae24f812fdfac86dc",
+      "run_id": "kt4-v1-visible-system-r2-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 11.344785207998939,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/c0517a8b33dc145ae24f812fdfac86dc",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "9d57652c13cf62e17782e8d2e7fedf56",
+      "run_id": "kt4-v1-visible-system-r2-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 9.431946041993797,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9d57652c13cf62e17782e8d2e7fedf56",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "f890b490f83d9d48d6889076ecb727e3",
+      "run_id": "kt4-v1-visible-system-r2-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 11.497965915943496,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/f890b490f83d9d48d6889076ecb727e3",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "24fa6b1ff544d9ab16da130db67171b3",
+      "run_id": "kt4-v1-visible-system-r2-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 11.162772874929942,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/24fa6b1ff544d9ab16da130db67171b3",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "9ddf25d7bd748a49b2cf51779bf27142",
+      "run_id": "kt4-v1-visible-system-r2-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 13.070844916976057,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9ddf25d7bd748a49b2cf51779bf27142",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "44e21337ee0c2fdf9de218e569ed9d48",
+      "run_id": "kt4-v1-visible-system-r2-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 6.350643166922964,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/44e21337ee0c2fdf9de218e569ed9d48",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "89cdc52a7bea220c38f284333f4df698",
+      "run_id": "kt4-v1-visible-system-r2-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 2,
+      "status": "completed",
+      "stop_reason": "insufficient_evidence",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1559975830605254,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/89cdc52a7bea220c38f284333f4df698",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "4bf5979d8d47ff9e5569f201f20a1894",
+      "run_id": "kt4-v1-visible-system-r3-visible-01",
+      "case_id": "visible-01",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.203945165965706,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4bf5979d8d47ff9e5569f201f20a1894",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "80477b4c28944b94615248d93b05d272",
+      "run_id": "kt4-v1-visible-system-r3-visible-02",
+      "case_id": "visible-02",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.022558541968465,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/80477b4c28944b94615248d93b05d272",
+      "quality": {
+        "action_correct": true,
+        "k": 18,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05555555555555555,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "23ae0f7a05087d2603174c9dafb4a788",
+      "run_id": "kt4-v1-visible-system-r3-visible-03",
+      "case_id": "visible-03",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1199837080202997,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/23ae0f7a05087d2603174c9dafb4a788",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "2355a15b5d3c4ebef7f36aa24db2ef03",
+      "run_id": "kt4-v1-visible-system-r3-visible-04",
+      "case_id": "visible-04",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0805892089847475,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2355a15b5d3c4ebef7f36aa24db2ef03",
+      "quality": {
+        "action_correct": true,
+        "k": 15,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.06666666666666667,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "bde42342e20f6d0239b65f0a349ed894",
+      "run_id": "kt4-v1-visible-system-r3-visible-05",
+      "case_id": "visible-05",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.7306866250000894,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/bde42342e20f6d0239b65f0a349ed894",
+      "quality": {
+        "action_correct": true,
+        "k": 8,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.125,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "6949460640fcbdc3d5f5055882d0949d",
+      "run_id": "kt4-v1-visible-system-r3-visible-06",
+      "case_id": "visible-06",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 1.8623475829372182,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6949460640fcbdc3d5f5055882d0949d",
+      "quality": {
+        "action_correct": true,
+        "k": 17,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.058823529411764705,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "4350ae84633a5df9000024f8ada8e4e7",
+      "run_id": "kt4-v1-visible-system-r3-visible-07",
+      "case_id": "visible-07",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.2067266670055687,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/4350ae84633a5df9000024f8ada8e4e7",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1,
+        "precision_at_20": 0.1
+      }
+    },
+    {
+      "trace_id": "302a2bd51e25df8f430fe0a952c5368b",
+      "run_id": "kt4-v1-visible-system-r3-visible-08",
+      "case_id": "visible-08",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.0239534579450265,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/302a2bd51e25df8f430fe0a952c5368b",
+      "quality": {
+        "action_correct": true,
+        "k": 20,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.05,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "da05290c41a16d6b72ff5279a0e33ab5",
+      "run_id": "kt4-v1-visible-system-r3-visible-09",
+      "case_id": "visible-09",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.036437042057514,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/da05290c41a16d6b72ff5279a0e33ab5",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "9f1eef026aeecd11d0109ba34fb1aa5c",
+      "run_id": "kt4-v1-visible-system-r3-visible-10",
+      "case_id": "visible-10",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "corpus_selected",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1935470000607893,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/9f1eef026aeecd11d0109ba34fb1aa5c",
+      "quality": {
+        "action_correct": true,
+        "k": 9,
+        "recall_at_20": 1.0,
+        "precision_at_k": 0.1111111111111111,
+        "precision_at_20": 0.05
+      }
+    },
+    {
+      "trace_id": "63a483b08cbc1ad1c0cb6a42f5a31831",
+      "run_id": "kt4-v1-visible-system-r3-visible-11",
+      "case_id": "visible-11",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0018951250240206718,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/63a483b08cbc1ad1c0cb6a42f5a31831",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "e9977f8b322d861ddaf8b541ef0aac1a",
+      "run_id": "kt4-v1-visible-system-r3-visible-12",
+      "case_id": "visible-12",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "needs_clarification",
+      "stop_reason": "search_query_required",
+      "tool_errors": 0,
+      "e2e_seconds": 0.0012946659699082375,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e9977f8b322d861ddaf8b541ef0aac1a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "b0292890386b24291b5067a76550a099",
+      "run_id": "kt4-v1-visible-system-r3-visible-13",
+      "case_id": "visible-13",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 5.69234895799309,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b0292890386b24291b5067a76550a099",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "0c314782c72feba19deb811a69277131",
+      "run_id": "kt4-v1-visible-system-r3-visible-14",
+      "case_id": "visible-14",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 5.211083041969687,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/0c314782c72feba19deb811a69277131",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "e9a5d682d3870cae8545181ccc15094a",
+      "run_id": "kt4-v1-visible-system-r3-visible-15",
+      "case_id": "visible-15",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 5.252362124971114,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/e9a5d682d3870cae8545181ccc15094a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "a4c1e5cc38ccaabd6d92768ecc489cb0",
+      "run_id": "kt4-v1-visible-system-r3-visible-16",
+      "case_id": "visible-16",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 6.924398707924411,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/a4c1e5cc38ccaabd6d92768ecc489cb0",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "263acefdba64ced3e3d7a25e6a01c42a",
+      "run_id": "kt4-v1-visible-system-r3-visible-17",
+      "case_id": "visible-17",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 9.614341708947904,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/263acefdba64ced3e3d7a25e6a01c42a",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "2316c6ac94657ae05daf163bc7ab8e18",
+      "run_id": "kt4-v1-visible-system-r3-visible-18",
+      "case_id": "visible-18",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 8.402249458013102,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/2316c6ac94657ae05daf163bc7ab8e18",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "6354ec1b66e2495d417aab575ebdf4a3",
+      "run_id": "kt4-v1-visible-system-r3-visible-19",
+      "case_id": "visible-19",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 9.072570208925754,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6354ec1b66e2495d417aab575ebdf4a3",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "30266f027c088484ebac876f5e62ed0c",
+      "run_id": "kt4-v1-visible-system-r3-visible-20",
+      "case_id": "visible-20",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 17.544073416967876,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/30266f027c088484ebac876f5e62ed0c",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "b54bb2a428bc7df6fcc2705a220ad74f",
+      "run_id": "kt4-v1-visible-system-r3-visible-21",
+      "case_id": "visible-21",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 7.885631166980602,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/b54bb2a428bc7df6fcc2705a220ad74f",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "231462efeacf01947cfce29967a0c6c5",
+      "run_id": "kt4-v1-visible-system-r3-visible-22",
+      "case_id": "visible-22",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 12.045297540957108,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/231462efeacf01947cfce29967a0c6c5",
+      "quality": {
+        "action_correct": true
+      }
+    },
+    {
+      "trace_id": "1133b18f5603c2ed6d35f11f48bd0eee",
+      "run_id": "kt4-v1-visible-system-r3-visible-23",
+      "case_id": "visible-23",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "draft_ready",
+      "tool_errors": 0,
+      "e2e_seconds": 8.319441042025574,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/1133b18f5603c2ed6d35f11f48bd0eee",
+      "quality": {
+        "action_correct": false
+      }
+    },
+    {
+      "trace_id": "6efdaafef6823d09a12c5d738f6c66e5",
+      "run_id": "kt4-v1-visible-system-r3-visible-24",
+      "case_id": "visible-24",
+      "split": "visible",
+      "variant": "system",
+      "repeat_index": 3,
+      "status": "completed",
+      "stop_reason": "insufficient_evidence",
+      "tool_errors": 0,
+      "e2e_seconds": 2.1508278750116006,
+      "url": "https://cloud.langfuse.com/project/cmxoqldvy008gad0j066zmt2f/traces/6efdaafef6823d09a12c5d738f6c66e5",
+      "quality": {
+        "action_correct": true
+      }
+    }
+  ]
+}

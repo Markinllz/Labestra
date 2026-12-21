@@ -93,7 +93,7 @@ class RunResult:
     run_id: str
     case_id: str
     variant: Literal["baseline", "system"]
-    mode: Literal["live", "fixture"]
+    mode: Literal["live", "fixture", "replay"]
     status: Literal["completed", "needs_clarification", "failed", "budget_exceeded", "cancelled"]
     answer: str
     claims: list[Claim]

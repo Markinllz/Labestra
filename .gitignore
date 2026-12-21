@@ -12,3 +12,5 @@ runs/local/
 *.sqlite*
 configs/local*.json
 runs/*.zip
+
+.streamlit/secrets.toml

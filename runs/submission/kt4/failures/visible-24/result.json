@@ -1,0 +1,58 @@
+{
+  "run_id": "kt4-v1-visible-baseline-r1-visible-24",
+  "case_id": "visible-24",
+  "variant": "baseline",
+  "mode": "live",
+  "status": "completed",
+  "answer": "[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS.\n\n[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board.\n\n[48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94] For PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset.",
+  "claims": [
+    {
+      "claim_id": "q1",
+      "text": "The Kendall’s tau for ARES was 0.065 higher on average for scoring\ncontext relevance and 0.132 higher on average for scoring answer relevance than RAGAS.",
+      "evidence": [
+        {
+          "fragment_id": "48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "claim_id": "q2",
+      "text": "Additionally, we include\nthe Kendall’s taus for the ARES LLM Judge without PPI and found that PPI further boosted the ranking accuracy of\nthe judge across the board.",
+      "evidence": [
+        {
+          "fragment_id": "48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94",
+          "relation": "supports"
+        }
+      ]
+    },
+    {
+      "claim_id": "q3",
+      "text": "For PPI in both ARES and the GPT-3.5 judge, we used 300 human annotations for our human preference validation\nset.",
+      "evidence": [
+        {
+          "fragment_id": "48f2d802c66919448463e9b1048d8c31df7fc74bfbc6b14253bd81ccebbbdf94",
+          "relation": "supports"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Дословные цитаты; переформулирование, синтез и смысловая проверка полноты отсутствуют."
+  ],
+  "evidence_status": "not_assessed",
+  "stop_reason": "draft_ready",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "llm_calls": 0,
+    "search_calls": 1,
+    "steps": 2,
+    "cost": 0.0,
+    "currency": "USD"
+  },
+  "duration_seconds": 0.0023420409997925162,
+  "human_active_seconds": null,
+  "retrieved_source_ids": [],
+  "corpus_revision_id": "visible-corpus-ac4933dbbdde"
+}

@@ -1,0 +1,50 @@
+{
+  "j1": {
+    "matched": true,
+    "source_manifest_sha256": "516a71da5f292872979a8adf2491c0ac74a7529ba827d9ff33cdb019028271d0",
+    "fields": [
+      "status",
+      "answer",
+      "claims",
+      "limitations",
+      "evidence_status",
+      "stop_reason",
+      "retrieved_source_ids",
+      "corpus_revision_id",
+      "usage"
+    ],
+    "network_calls": 0
+  },
+  "failure": {
+    "matched": true,
+    "source_manifest_sha256": "58a6b63f54a2043e599424796c90874979b5e443af9d79715ee2c31ebf774816",
+    "fields": [
+      "status",
+      "answer",
+      "claims",
+      "limitations",
+      "evidence_status",
+      "stop_reason",
+      "retrieved_source_ids",
+      "corpus_revision_id",
+      "usage"
+    ],
+    "network_calls": 0
+  },
+  "j2": {
+    "matched": true,
+    "source_manifest_sha256": "e0eef6034f5a6681959bab13c85d75c7653347744f6e686027e2d548b0c12d0c",
+    "fields": [
+      "status",
+      "answer",
+      "claims",
+      "limitations",
+      "evidence_status",
+      "stop_reason",
+      "retrieved_source_ids",
+      "corpus_revision_id",
+      "usage"
+    ],
+    "network_calls": 0
+  }
+}

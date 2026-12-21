@@ -1,0 +1,17 @@
+.map {position:relative;background:radial-gradient(#cfdddb 0.8px,transparent 1px) 0 0 / 16px 16px;border-radius:12px}
+svg {position:absolute;width:100%;height:100%;inset:0}
+path {fill:none;stroke:#c6d5d5;stroke-width:1.5}
+path.active {stroke:#058678;stroke-width:2.6}
+button {position:absolute;transform:translateY(-50%);text-align:left;padding:7px 11px;background:#fff;border:1px solid #baccca;border-radius:9px;color:#183d43;font:inherit;cursor:pointer}
+button:hover,button:focus-visible {border-color:#087e76;box-shadow:0 1px 6px #15413f26}
+button[aria-pressed=true] {background:#103f42;color:white}
+button[aria-pressed=true] small {color:#9be2cd}
+.step {left:0;width:32%;background:#e1f3ee}
+.paper {right:0;width:42%}
+.dim {opacity:.63}
+span,small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+span {font-size:14px;font-weight:500}
+small {font-size:11px;color:#107466;margin-bottom:3px;font-weight:600}
+.info {font-size:15px;line-height:1.5;color:#183d43;border-left:3px solid #158473;padding:8px 16px;background:#f3f8f6}
+p {margin:6px 0}
+a {color:#006c66}

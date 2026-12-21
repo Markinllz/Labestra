@@ -125,7 +125,11 @@ class WebTests(unittest.TestCase):
 
     def test_live_request_stays_disabled_without_server_credentials(self):
         with patch.dict('os.environ', {}, clear=True):
-            app = AppTest.from_file(str(ROOT / 'web/app.py'), default_timeout=30).run()
+            app = AppTest.from_file(str(ROOT / 'web/app.py'), default_timeout=30)
+            # Override local Secrets so this scenario also works on configured machines.
+            app.secrets = {name: '' for name in ('LABESTRA_API_KEY', 'LANGFUSE_BASE_URL',
+                'LANGFUSE_PUBLIC_KEY', 'LANGFUSE_SECRET_KEY', 'LABESTRA_DEMO_ACCESS_CODE')}
+            app.run()
             next(b for b in app.button if b.label == 'Найти статьи').click().run()
             button = next(b for b in app.button if b.label == 'Подготовить ответ')
             self.assertTrue(button.disabled)
